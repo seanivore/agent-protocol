@@ -6,6 +6,22 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.7.2 — 2026-11-29 — README fixes, a softer profile line, and an invented compact-arg example
+
+**Why**: a cold read of the README, as a stranger would read it, found two slips, and the compact-arg template was a verbatim session from a real project.
+
+  - The README said the always-on portion was ~2,950 words. `AGENTS.md` alone is now about 4,000 words.
+  - The README's install line used `>`, which overwrites an existing `~/.claude/CLAUDE.md`.
+  - `templates/COMPACT_ARG_example.md` carried project-specific details, and its RULES line told agents to add `Co-Authored-By` trailers, which contradicts § IX.
+
+**What changed**
+
+  - README: the word count states the current `wc -w` of `AGENTS.md`, rounded. The install line runs `mkdir -p ~/.claude` and appends with `>>`.
+  - `templates/COMPACT_ARG_example.md`: replaced with an invented session in the same shape (ROLE, HARD RULE, STATE, the work, TOOLING LEARNED, REMAINING, RULES, LIKELY NEXT). It has no client names, no credentials, and no trailer instruction. Its intro is restyled to the writing standard with the same content.
+  - `DEVELOPER_PROFILE.md`: the opening line is shorter and keeps the systems-first point.
+
+**Not done on purpose**: no license was added; that's Sean's decision. `AGENTS.md` is unchanged, and the rest of `DEVELOPER_PROFILE.md` is unchanged.
+
 ## v5.7.1 — 2026-10-27 — Release steps: annotated tags, tag every production push, return to dev
 
 **Why**: Sean shipped a one-entry copy fix to production by following the guides and hit three gaps. The step 4 commands said `main`, but 360-design's production branch is `design-360`, so the push failed. Nothing said how to write the description GitHub shows next to a tag. And no guide said to switch back to `dev`, which leaves the next edit sitting on production. It was also unclear whether a content-only release deserved a tag at all.
