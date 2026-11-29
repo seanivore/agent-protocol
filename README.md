@@ -53,7 +53,7 @@ Each pass is a new instance. Each writes its own findings file, kept standing fo
 
 This used to be a single large file copied into every project and synced by hand. It reached about 12,700 words after a year of appending — each hard-won lesson arriving as a new paragraph beside the old ones, with its own war story — and agents started searching it instead of reading it, which defeats the point of a must-read document.
 
-So it was rewritten from its concepts rather than edited, split into purpose-built documents, and moved to one canonical copy. Projects hold a one-line pointer and nothing else. The always-on portion went from ~12,700 words to ~2,950.
+So it was rewritten from its concepts rather than edited, split into purpose-built documents, and moved to one canonical copy. Projects hold a one-line pointer and nothing else. The always-on file, `AGENTS.md`, is about 4,000 words, down from ~12,700.
 
 `.agents/` is the cross-tool convention, and this uses it deliberately. Where a specific tool insists on its own file, that file is a redirect and holds nothing else.
 
@@ -65,7 +65,8 @@ Clone to `~/.agents/`, then point your tool at it:
 
 ```bash
 git clone git@github.com:seanivore/agent-protocol.git ~/.agents
-echo '@~/.agents/AGENTS.md' > ~/.claude/CLAUDE.md
+mkdir -p ~/.claude
+echo '@~/.agents/AGENTS.md' >> ~/.claude/CLAUDE.md
 ```
 
 `skills/` is gitignored — that directory is managed by the [skills CLI](https://github.com/vercel-labs/skills) and belongs to its own upstream repos.
