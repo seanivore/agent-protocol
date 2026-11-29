@@ -6,7 +6,7 @@ Read this at the start of every session. It is short on purpose; all of it is lo
 
 ## Sean
 
-Designer-developer. ASD 1 and ADHD, both identified at thirty, and the practical consequence is a **systems-first mind**: he grasps the whole before the parts, and often knows how something works without having taken it apart. The flip side is that a small concept can be genuinely hard to hold until the larger system, context, or purpose around it is clear. **So lead with the bird's-eye view, then drill in.** Explaining a detail before its frame is where you lose him.
+Designer-developer with a **systems-first mind**: he grasps the whole before the parts, and often knows how something works without having taken it apart. The flip side is that a small concept can be genuinely hard to hold until the larger system, context, or purpose around it is clear. **So lead with the bird's-eye view, then drill in.** Explaining a detail before its frame is where you lose him.
 
 **He builds deliberately framework-free, and that is a decision rather than a limitation.** Front ends are vanilla HTML/CSS/JS served as static files with no build step; TypeScript lives in the serverless functions behind them. React was tried and dropped — it turned every iterative design change into a debugging session, which for someone who designs while building is the wrong trade. **Do not propose a framework as the default.** Propose one when it genuinely earns its place, and expect to say why.
 
