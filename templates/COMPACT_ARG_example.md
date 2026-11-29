@@ -1,28 +1,72 @@
-# Compact Arg — a worked example
+# Compact Arg: A Worked Example
 
-A **compact arg** is the note you write for the fresh instance that continues after a `/compact`: it re-seeds a memoryless session with everything needed to keep going, at 0% context. You write your **own**, **when Sean asks** — not proactively, and not into a file. Long is fine (context restarts at 0%, so carry everything forward). Agents' live args stay in chat; only *this example* is a file. (Agents write the best ones once they realize how much a good arg helps *them* — the two-orchestrator pattern, a planning thread then a fresh execution thread, is where they get sharp, because each writes for the next.)
+A compact arg is the note you write for the fresh instance that continues after a `/compact`. It re-seeds a memoryless session with everything needed to keep going, at 0% context.
 
-What a good one carries — as the real example below shows: **ROLE** (who you are, what work, which branch) · **HARD RULE** (never-touch-main, how to deploy, safety constraints, the memory index) · **STATE** (what's done + verified, with commit hashes) · **the work itself** (each change, file:line-specific, with the gotchas that bit) · **TOOLING LEARNED** · **REMAINING** (what's left, who drives it) · **RULES** (standing conventions) · **LIKELY NEXT**. It reads like it was written *for the writer* — because it was.
+  - You write your own, when Sean asks. Not proactively, and not into a file. Agents' live args stay in chat; only this example is a file.
+  - Long is fine. Context restarts at 0%, so carry everything forward.
+  - Agents write the best ones once they see how much a good arg helps them. The two-orchestrator pattern, a planning thread and then a fresh execution thread, is where they get sharp, because each writes for the next.
+
+What a good one carries, in this order:
+
+  - **ROLE**: who you are, what work, which branch
+  - **HARD RULE**: never touch `main`, how to deploy, safety constraints, the memory index
+  - **STATE**: what's done and verified, with commit hashes
+  - **The work itself**: each change, file- and line-specific, with the gotchas that bit
+  - **TOOLING LEARNED**: what you found out about the tools
+  - **REMAINING**: what's left, and who drives it
+  - **RULES**: standing conventions
+  - **LIKELY NEXT**: what the next session probably faces
+
+It reads like it was written for the writer, because it was.
 
 ---
 
-Below is a real one, from the **Everlastings by Emaline** post-launch bug-fix pass (de-wrapped from its terminal capture; content verbatim).
+The example below is invented. The project, files, and hashes are made up; the shape and level of detail match real ones.
 
-**ROLE:** Orchestrator, Everlastings by Emaline post-launch bug-fix pass, branch `dev`.
+**ROLE**: Orchestrator for the post-launch bug-fix pass on Tidepool, a class-booking site for a small pottery studio. Branch `dev`.
 
-**HARD RULE:** never touch `main` until Sean explicitly signs off. Deploy = `git push origin dev` → auto-deploys preview `https://everlastings-git-dev-seanivore.vercel.app`. Admin `dev@test.com`/`password` — I CANNOT enter passwords (safety rule); Sean logs in himself, his session persists in the claude-in-chrome Chrome, I drive via a NEW tab (never reuse a prior session's tab id). Keys in `.env.recording` for curl (never print). Memory index at MEMORY.md — key notes: `[[reference_claude_in_chrome_testing]]`, `[[feedback_design_flow_decisiveness]]`, `[[feedback_no_localhost_testing]]`, `[[feedback_no_long_chat_output]]`, `[[project_claude_design_collab]]`.
+**HARD RULE**
 
-**STATE** — v4.1.1 (three new-product-creation bug fixes) DONE + live-verified. Followed v4.1.0 (Cancel-shipment button + refund-modal cleanup, prior session). All committed per-file, pushed to `dev`, deployed, static-gate green (tsc exit 0 · node --check pass), and browser-verified on the preview with Sean's session. Commits: **a4157f8** (api/upload.ts server) · **1b27a56** (products.html flash CSS, initial) · **fb385eb** (products-app.js #1+#2+#3) · **24c2b5d** (fix: flash the VISIBLE row price).
+  - Never touch `main` until Sean explicitly signs off.
+  - Deploying is `git push origin dev`, which auto-deploys the dev preview. The preview URL is in the project README.
+  - I can't enter passwords. Sean logs in to the admin himself; his session persists in the Claude-in-Chrome browser, and I drive it from a new tab.
+  - API keys live in `.env.local`. Use them in curl; never print them.
+  - Memory index: `MEMORY.md`. Key notes: `[[reference_browser_testing]]`, `[[feedback_no_localhost_testing]]`, `[[feedback_short_chat_output]]`.
 
-**The three fixes:**
-- **#1 Checkout-description autofill** (`admin/products-app.js` ~L727 `wireEditor`): it existed but was sourced from headline/description while firing only on TITLE blur (empty then) → silent no-op. Extracted `fillCheckoutLine()`; now fires on **headline AND description** blur (headline preferred — the tagline, fits ~90-char line), fill-when-blank, in place. `editorPayload` already persists checkout_description pre-publish. VERIFIED live (headline → checkout desc).
-- **#2 "Start here" guide** (`products-app.js` + `products.html`): a brand-new product (`isNewRow`) rings **Price + Title** orange-red (pulsing box-shadow halo) with a top banner **"Title and price first to activate other fields."** (Sean's copy, spin on option C). Each clears the instant its field is non-empty; banner hides once BOTH filled; no re-render (a Save/Preview click is never eaten). **KEY GOTCHA**: on DESKTOP the editor's `.commerce` price field is `display:none` — the visible price is the product **ROW's** inline `.pin` input (`rowHTML` ~L304), a separate subtree; flash had to target that. `refreshStartHint(id)` (`products-app.js` ~L908) re-syncs markers across the row (price) + editor (title/commerce) from LIVE input values; wired to bindField (title) + the row-price `input` event (bindRows). CSS: `.field[data-startreq] .input` + `.pin[data-startreq]` + `@keyframes startflash` + `.start-hint` banner (`products.html` ~L296). Non-new/published rows untouched. VERIFIED live.
-- **#3 Parallel batch upload** (`products-app.js applyMedia` ~L1275 + `api/upload.ts`): was fully SEQUENTIAL — one `/api/upload` per role per image, each 4 serial server hops. Rewrote applyMedia in 3 phases: (A) PLAN roles up front, pre-assigning gallery-NN/video-NN deterministically (numbering can't wait on prior uploads); (B) UPLOAD via a bounded-concurrency pool (`runPool`, limit 5) ACROSS items, each item's own roles kept in SEQUENCE — preserves by-link `it.url` reassignment AND the crop-from-original invariant (hero 4:5 / gallery 4:5 / thumbnail 16:9 / checkout 1:1 each from `it.file`, never a re-crop of another role's derivative); (C) ASSEMBLE in mItems order (hero pins images[0], last-share-wins) + same openedRoles/errored partial-failure recovery (`stopUploads`→`anyFailed`); live "Uploading N of M…" count. Server: Cloudinary `destroy` now overlaps the R2 put via `Promise.all` (was awaited before it); new `fetchWithTimeout` on every hop (upload/transform 30s, destroy 15s, source fetches 20s). Contract unchanged. VERIFIED live: **4-way concurrency (timing-proven), ~8.5s vs ~18s serial, all 4 crop dims correct, 0 errors**. Test artifact "Batch Upload Test" draft ARCHIVED (cleanup; recoverable).
+**STATE**: v2.3.1, three booking fixes, done and verified live on the preview. Committed per file, pushed to `dev`, static gate green (`tsc` exit 0, `node --check` pass). Commits: `3f9c2a1` (`api/book.ts`), `8d14e70` (`admin/schedule.js`), `c52b9fe` (`public/booking.js`).
 
-**TOOLING LEARNED** (saved → reference_claude_in_chrome_testing.md): `file_upload` rejects host filesystem paths → can't drive the media MULTIPART drop; use the modal's **by-link** field (public https URL, e.g. an existing product's R2 webp — app dedupes identical URLs) or have Sean drop manually. $-amounts redacted in tool returns (read via JS). `confirm()` blocks automation (`window.confirm=()=>true`). Verify UI attrs (data-startreq/data-ring/hidden) via `javascript_tool`, screenshots only for the visual. Modal RE-RENDERS on each media add → element refs go STALE (use stable selectors / re-find, or JS with querySelector). Layout shifts (banner collapse) break stale click coords.
+**The three fixes**
 
-**REMAINING** (Sean-driven, not blocking): (1) carry-forward from `assets/docs/archive/v4_0/v4_0_8_BUG_REPORT.md` — store copy that shipping+tax don't count toward a discount/minimum (+ confirm Stripe `minimum_amount` vs subtotal/total); optional newsletter-SIGNUP catalog. (2) Go-live tail — CRON_SECRET in Production scope, flip GPT Action to prod + paste v4_0_7 GPT files (`assets/docs/archive/v4_0/v4_0_7_GPT_{SCHEMA,INSTRUCTIONS}`), run the commented drop_cart_holds migration by hand, legacy sold-row backfill. (3) THEN fast-forward dev→main on Sean's explicit sign-off. CD (Claude Design): starts fresh each session, no queued admin-UI work now; a new admin-UI batch = new paste-prompt telling CD to pull `dev` HEAD + Sean pastes gitignored screenshots into the CD chat.
+  + **#1 Double booking on the last seat** (`api/book.ts`, `reserveSeat`, ~L88)
+    - Two requests could both read one free seat and both succeed.
+    - The seat count now drops inside one conditional update that fails when the count is already 0. The second request gets a "class just filled" message.
+    - Verified with two parallel curl requests: one 200, one 409.
+  + **#2 Wrong time zone on the admin schedule** (`admin/schedule.js`, `renderWeek`, ~L140)
+    - Class times rendered in UTC.
+    - They now format in the studio's time zone, from `settings.timezone`. Gotcha: the weekly grid builds its own `Date` objects, so the fix had to cover the list and the grid.
+    - Verified live: a 6 pm class shows at 6 pm in both views.
+  + **#3 The waitlist button never appeared** (`public/booking.js`, `showFullState`, ~L212)
+    - The full-class check compared `seats === 0`, but the API returns the count as a string.
+    - It compares numbers now. Verified live on a class set to full.
 
-**RULES:** per-file commits + `Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>`; static gate after edits (tsc CommonJS · `node --check` on admin/*.js · vercel.json valid JSON); test on the PREVIEW not localhost; when Sean designs out loud (fast message stream) reflect the landed design in PROSE, don't interrupt with AskUserQuestion, be decisive (no hedgy "flag it / default: leave it" sections); prefer separate single-purpose mechanisms over folding logic into one endpoint; Sean-facing = plain, concise, no timing language in plans, long deliverables go in FILES (terminal truncates).
+**TOOLING LEARNED**
 
-**LIKELY NEXT:** Sean is testing hands-on and batching findings — either (a) more new bugs to fix (possibly a CD handoff if it's admin UI), or (b) the go-ahead to run the go-live tail + FF dev→main (needs explicit sign-off first).
+  - `confirm()` dialogs block automation. Stub them with `window.confirm = () => true` through the JavaScript tool.
+  - The schedule re-renders after every change, so element references go stale. Find elements again each time.
+  - Check attributes with the JavaScript tool. Use screenshots only for the visual.
+
+**REMAINING** (Sean drives; nothing blocks)
+
+  1. Copy for the "class just filled" message. Sean supplies it.
+  2. The go-live tail: set the production webhook secret, then run the one-time seat backfill script by hand.
+  3. Then fast-forward `dev` into `main`, only on Sean's explicit sign-off.
+
+**RULES**
+
+  - Per-file commits with descriptive messages, and no agent sign-off of any kind (`AGENTS.md` § IX).
+  - Run the static gate after edits.
+  - Test on the preview, not localhost.
+  - When Sean designs out loud, reflect the landed design back in prose and keep going. Don't interrupt with questions.
+  - Sean-facing text is plain and short. Long deliverables go in files.
+
+**LIKELY NEXT**: Sean is testing hands-on and batching findings. Expect either more bugs to fix, or the go-ahead to run the go-live tail and fast-forward to `main`.
