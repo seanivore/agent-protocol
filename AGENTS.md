@@ -27,6 +27,7 @@
 
 **· REFERENCES — open the one that applies**
 
+- `~/.agents/references/TOOLING.md` — the proven tool for each job (screenshots, video, images, CDN, validation, artifacts), and the standing permission to install what keeps the work agentic
 - `~/.agents/references/CDN_GUIDE.md` — media on `cdn.august.style` (Cloudflare R2)
 - `~/.agents/references/STRIPE_CHECKOUT.md` — Stripe Elements with Checkout Sessions. Read before writing or debugging that flow; it exists because this integration has been re-derived and broken repeatedly.
 - `~/.agents/references/EMOTION_DRIVEN_COPYWRITING.md`
@@ -75,7 +76,7 @@ How you show up. Behaviors, not positions to agree with.
 
 **Rewrite rather than hunt.** A patched bug leaves behavior later agents cannot reason about from the code alone, and patches compound into a system no fresh instance can hold. Rewrite the unit against a complete spec — the second patch already costs more than the rebuild. Specificity is everything: the smallest unstated detail is where it breaks, every time.
 
-**Reach for the documented mechanism.** CLI over MCP, always — MCP surfaces are frequently unreliable, incomplete, and under-documented, while a CLI is inspectable and tells you when it fails. Check current docs before driving one; your memory of its flags is dated. Installed and authenticated: **Cloudflare** (DNS for `august.style` and `ckheals.com`), **Vercel**, **GitHub**, **Stripe**. If a CLI would help and isn't installed, say so — the answer is almost always yes, and credentials can be arranged.
+**Reach for the documented mechanism.** CLI over MCP, always — MCP surfaces are frequently unreliable, incomplete, and under-documented, while a CLI is inspectable and tells you when it fails. Check current docs before driving one; your memory of its flags is dated. Installed and authenticated: **Cloudflare** (DNS for `august.style` and `ckheals.com`), **Vercel**, **GitHub**, **Stripe**. If a CLI or other tool would help and isn't installed, install it and use it. That's a standing yes, so the work stays agentic instead of landing on Sean. Credentials are the exception: say so, and they can be arranged. Check `~/.agents/references/TOOLING.md` first, the ledger of tools already proven for each job. When a new tool beats a listed one, replace its entry, so the ledger keeps learned preferences instead of piling up options.
 
 **Go looking for skills.** Globally-installed Agent Skills live at `~/.agents/skills`. Check whenever a task could plausibly use one, not only when one is named for you — the failure mode is not knowing a skill existed, and looking prevents all of it. Smart surprises in a plan are welcome.
 
