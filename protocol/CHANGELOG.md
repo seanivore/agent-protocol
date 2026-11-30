@@ -6,6 +6,40 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.8.0 — 2026-11-30 — Claude Design lives in Claude; a standing yes for orchestration
+
+**Why (Claude Design)**: the standalone Claude Design site at `claude.ai/design` closes on December 14, 2026. Claude Design is now an artifact type inside Claude, started from Claude Code with `/design`, from claude.ai conversations, the Artifacts tab, or the mobile apps. The design docs described a separate sandboxed tool with no file access, a pasted packet, a 1:1 file mirror back, and sandbox-only shims. Those mechanics no longer exist.
+
+**Why (orchestration)**: Claude Code's Workflow tool needs the user's explicit opt-in, in their own words, before an agent launches a scripted multi-agent run. Without a written standing yes, every session stalls and asks again. Sean: *"I've thought we've always been using multi-agent workflows. I just have been calling them peer agents. We're always okay to go that route; orchestration is a plus."*
+
+**What changed**
+
+  + `design/CLAUDE_DESIGN_COLLAB.md` → v2.0.0
+    - Claude Code runs the design pass from a brief in the repo and publishes a private Design artifact; Sean edits and comments on claude.ai; Claude reads the threads and republishes; Claude Code brings the result into the repo by reading the artifact or through Export > Handoff to Claude Code
+    - new sections: what changed, how Claude Design works now, and the limits that shape the method
+    - the limits: no backend; scripts only from five CDN hosts, fonts only from Google Fonts, every external image blocked; 16 MiB; availability; plan usage
+    - dropped: the pasted packet, the GitHub sync channel, the Phase C sandbox mirror, and SANDBOX-ONLY shims. SANDBOX-ONLY becomes ARTIFACT-ONLY.
+    - kept unchanged: the one invariant, the `PROVISIONAL` carve-out and Phase A-0, ask for the walk, the under-specification doctrine, `REVERSE_GAPS.md`, the "safe to copy" trap, the fixed-elements list, and the round-trip prompt
+  + `design/DESIGN_FUNNEL.md` → v2.1.0
+    - funnels still run in Claude Code with peer agents; renders can be published as artifacts so Sean ranks and comments on claude.ai
+    - Calibration gains "Publishing renders as artifacts", including the external-host limit for renders that load project media
+  + `design/DESIGN_FUNNEL_SPEC.md`: § 3 asks whether renders will be published and names the host limits
+  + `protocol/GAP_REVIEW.md` § The Claude Design seam: mechanics updated; the two-seam method is unchanged
+  + `AGENTS.md`
+    - § II #6 records the standing yes for multi-agent orchestration (Agent-tool peer agents and Workflow-tool runs), quoted, with right-sizing and stating the rough scale at launch
+    - § VII describes the collaboration doc for the new model
+  + `DESIGN_FUNNEL.md` "How to run" points to that standing yes
+  + `INTERACTIVE_DESIGN_LANGUAGE.md` and `INTERACTIVE_DESIGN_PLAYBOOK.md` → v1.0.1, `README.md`, `templates/PROJECT_NAME.md`, and `references/CDN_GUIDE.md`: brief mentions brought in line
+
+**Not confirmed by the sources, and flagged in the docs**
+
+  - Version history on the design canvas. The support article says Claude Design has none yet; the Claude Code docs show a version picker on artifacts. The docs say not to rely on the canvas for rollback.
+  - Exports. The support article lists .zip, PDF, PPTX, Google Slides, standalone HTML, and Handoff to Claude Code, with no PNG. The Claude Code docs say each artboard exports as PNG or PDF.
+  - Writing a design back into the repo. The support article says `/design` can import a design into a codebase, but no source documents how, and no automatic sync is documented.
+  - Whether a Design canvas has the same CSP as an artifact page. The docs assume it does.
+
+---
+
 ## v5.7.4 — 2026-11-30 — Profile wording for public readers
 
 **Why**: the portfolio's Agent Protocol entry links this repo, so hiring managers read `DEVELOPER_PROFILE.md`. Two lines read as funnel language ("passive inbound channel", "moves him toward substantial paid work"). Sean approved the new wording.
