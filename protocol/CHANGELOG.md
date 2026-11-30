@@ -6,6 +6,15 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.7.4 — 2026-11-30 — Profile wording for public readers
+
+**Why**: the portfolio's Agent Protocol entry links this repo, so hiring managers read `DEVELOPER_PROFILE.md`. Two lines read as funnel language ("passive inbound channel", "moves him toward substantial paid work"). Sean approved the new wording.
+
+**What changed**
+
+  - `DEVELOPER_PROFILE.md` L51: the public GitHub is "part of how people find and judge his work".
+  - `DEVELOPER_PROFILE.md` L53: weigh whether work is "easier to show, more usable as a product, or more useful to the people it's for", and the em dash became a comma.
+
 ## v5.7.3 — 2026-11-30 — A licence: CC BY 4.0
 
 **Why**: the README invites people to clone and use the protocol, but the repo stated no licence, so strangers had no stated right to reuse it. Sean delegated the choice; CC BY 4.0 suits a documentation repo.
