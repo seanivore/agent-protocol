@@ -6,6 +6,15 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.7.3 — 2026-11-30 — A licence: CC BY 4.0
+
+**Why**: the README invites people to clone and use the protocol, but the repo stated no licence, so strangers had no stated right to reuse it. Sean delegated the choice; CC BY 4.0 suits a documentation repo.
+
+**What changed**
+
+  - `LICENSE`: the Creative Commons Attribution 4.0 International legal code, as published at `creativecommons.org/licenses/by/4.0/legalcode.txt`.
+  - README: one line in "Using it yourself" names the licence.
+
 ## v5.7.2 — 2026-11-29 — README fixes, a softer profile line, and an invented compact-arg example
 
 **Why**: a cold read of the README, as a stranger would read it, found two slips, and the compact-arg template was a verbatim session from a real project.
