@@ -1,6 +1,6 @@
 # Interactive Design Playbook
 
-**Version**: v1.0.0 · **Last Updated**: 2026-07-09
+**Version**: v1.0.1 · **Last Updated**: 2026-11-30
 **Purpose**: how to *wield* the Interactive Design Language — the levers that produce caliber, a briefing checklist, and the vocabulary for feedback rounds. The Language is the WHAT; this is the HOW.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the vocabulary this directs), `~/.agents/design/DESIGN_FUNNEL.md` (the funnel), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff).
 
@@ -86,6 +86,7 @@ The funnel's research lenses (and any "search current trends" brief) are only as
     - real WebGL / GLSL shaders, 2D-canvas generative art, GSAP + ScrollTrigger + Lenis, SVG trim-path / Lottie
     - CSS scroll-driven animations, View Transitions, container queries, backdrop-filter depth, a custom cursor — all self-contained, no framework
     - so research the impressive end of what these can do, not static-mockup galleries
+    - a design published as a claude.ai artifact loads libraries only from cdnjs, unpkg, jsDelivr `/npm/`, and the Tailwind and jQuery CDNs, so GSAP, Lenis, and Three.js come from there
 
   + The taste filter
     - cream of the crop only; skip trend-chasing and template packs
@@ -161,4 +162,5 @@ Acceptance criteria — treat as a checklist:
 
 ## Changelog
 
+- **v1.0.1** (2026-11-30) — Claude Design now lives in Claude: the buildable-frontier note says where an artifact can load libraries from.
 - **v1.0.0** (2026-07-09) — first version. The two-input principle, the nine levers (with scale-down notes), the theme-personality checklist, the feedback lexicon, and the paste-ready acceptance checklist. Generalized from the Fable prompt playbook; theme-personality descriptors salvaged from the retired swarm ui_component spec.
