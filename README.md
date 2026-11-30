@@ -71,6 +71,8 @@ echo '@~/.agents/AGENTS.md' >> ~/.claude/CLAUDE.md
 
 `skills/` is gitignored — that directory is managed by the [skills CLI](https://github.com/vercel-labs/skills) and belongs to its own upstream repos.
 
+The repository is licensed under [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0): reuse and adapt it with credit.
+
 Fair warning: [`DEVELOPER_PROFILE.md`](DEVELOPER_PROFILE.md) and parts of `references/` are specific to one person and one set of services. The method in [`AGENTS.md`](AGENTS.md) and [`protocol/`](protocol/) is the portable part.
 
 ---
