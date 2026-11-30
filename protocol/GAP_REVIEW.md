@@ -224,7 +224,7 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 
 ## The Claude Design seam
 
-Nearly every build with a front end uses **Claude Design (CD)**. The full handoff and return protocol is `~/.agents/design/CLAUDE_DESIGN_COLLAB.md`; what belongs here is where the seam lands in the build sequence.
+Nearly every build with a front end uses **Claude Design (CD)**. It now lives inside Claude: Claude Code drafts the design as a private artifact with `/design`, Sean edits and comments on it at claude.ai, and Claude Code brings the result into the repo. The full protocol is `~/.agents/design/CLAUDE_DESIGN_COLLAB.md`. What belongs here is where the seam lands in the build sequence, and that part does not depend on the tool.
 
 **There are TWO seams, not one. Integration is last. Prototyping can be first.**
 
@@ -242,11 +242,11 @@ Nearly every build with a front end uses **Claude Design (CD)**. The full handof
 
 ### The late seam — integration
 
-**On a project where CD builds the WHOLE front end, the gate lands after the handback, not before it.** There is no front-end plan for reviewers to certify while CD still holds the front end; what the orchestrator certifies before handoff is the packet and the seam. The gap reviews then run on the integrated result — real files, real wiring — which is also the first moment the reverse gaps are actually known. Backend slices keep the ordinary ordering: gated before they are built.
+**On a project where CD designs the WHOLE front end, the gate lands after the design comes into the repo, not before it.** There is no front-end plan for reviewers to certify while the design exists only as an artifact. What the orchestrator certifies before the design pass starts is the brief and the seam. The gap reviews then run on the integrated result — real files, real wiring — which is also the first moment the reverse gaps are actually known. Backend slices keep the ordinary ordering: gated before they are built.
 
-**The CD return packet is integrated LAST in the build guide, immediately before testing.** Some testing happens earlier through APIs and JS — that is fine. But the front end handed back from CD integrates almost last and must then be tested itself. Because prototyping with CD is so hands-on, most testing is already done by then; **this final pass is really about verifying the backend wiring.**
+**The design's return into the repo is integrated LAST in the build guide, immediately before testing.** Some testing happens earlier through APIs and JS, and that is fine. But the front end brought in from the design artifact integrates almost last and must then be tested itself. Because prototyping with CD is so hands-on, most testing is already done by then; **this final pass is really about verifying the backend wiring.**
 
-**Reverse gaps.** Building the UI surfaces backend needs nobody planned — the act of making the interface pushes a requirement into existence. The canonical case is a temperature *readout* next to the change-temperature dial in a climate-control UI: obvious the moment it is drawn, invisible in every prior pass. CD knows what is in the build from the carefully assembled handoff packet, so it details these precisely and may propose solutions.
+**Reverse gaps.** Building the UI surfaces backend needs nobody planned — the act of making the interface pushes a requirement into existence. The canonical case is a temperature *readout* next to the change-temperature dial in a climate-control UI: obvious the moment it is drawn, invisible in every prior pass. The design pass knows what is in the build from the carefully assembled brief, so it details these precisely and may propose solutions.
 
 **Disposition by size:**
 
