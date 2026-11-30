@@ -6,6 +6,15 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.9.0 — 2026-11-30 — A tools ledger and a standing yes to install
+
+**Why**: Sean noted that the portfolio rebuild kept moving because agents could find, install, and use whatever tool kept the work agentic (headless Chrome, video and image tools, the R2 CLI). He also noted that a bare permission line, with nothing learned attached, tends to produce redundant installs and no preferences over time.
+
+**What changed**
+  - `references/TOOLING.md` (new, v1.0.0): the proven tool for each job, with its gotcha, plus the standing permission and the rule that a better tool replaces its entry rather than sitting beside it.
+  - `AGENTS.md`: § III "Reach for the documented mechanism" now says to install what helps without asking (credentials excepted) and to check the ledger first; § I lists the ledger under References.
+  - `design/DESIGN_FUNNEL.md` v2.2.0: Calibration gains the lessons from a render-only run (identical briefs converge on structure; a font warning didn't stop font convergence; render to disk; agents self-check screenshots; artifacts with a `files` map work).
+
 ## v5.8.0 — 2026-11-30 — Claude Design lives in Claude; a standing yes for orchestration
 
 **Why (Claude Design)**: the standalone Claude Design site at `claude.ai/design` closes on December 14, 2026. Claude Design is now an artifact type inside Claude, started from Claude Code with `/design`, from claude.ai conversations, the Artifacts tab, or the mobile apps. The design docs described a separate sandboxed tool with no file access, a pasted packet, a 1:1 file mirror back, and sandbox-only shims. Those mechanics no longer exist.
