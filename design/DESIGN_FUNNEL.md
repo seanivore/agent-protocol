@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.1.0 · **Last Updated**: 2026-11-30
+**Version**: v2.2.0 · **Last Updated**: 2026-11-30
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff after you pick).
@@ -197,6 +197,13 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
     - each artifact is private until shared; comments on it reach Claude when the human sends the thread to Claude
     - full limits and versions: `CLAUDE_DESIGN_COLLAB.md` § Limits that shape the method
 
+  + **Lessons from a render-only run** (the portfolio homepage, 2026-11-30: 8 agents, one identical brief and component sheet, about 14 minutes and 1M tokens)
+    - **An identical brief converges on structure, not only on taste.** All eight renders used the same layout: one wide lead tile, a 2×2 grid, then the repo band. The variety landed in the details: press feedback, tab treatment, type pairing, and modal layout. That's right when execution is what's being judged. When structure is open too, seed distinct layouts on purpose.
+    - **Warning agents off trend picks isn't enough.** The brief named the font-convergence problem from an earlier funnel, and six of eight still chose the same title face. To get type variety, assign a face per agent, or give each one a different starting constraint.
+    - **Render agents write their HTML to disk and return only a small summary** (name, faces, decisions, sources). A large HTML field in a structured return has come back corrupted before, and a file can be screenshot-checked by the agent itself.
+    - **Have each agent check its own screenshots,** with a shared Playwright script that shoots desktop and mobile, closed and open. All eight fixed real defects this way. The orchestrator still looks at every shot, which caught one broken modal the agent missed.
+    - **Publishing works as planned:** each render as its own artifact, with its media in the `Artifact` tool's `files` map, plus one comparison page of screenshots linking to each. Tools and gotchas: `~/.agents/references/TOOLING.md`, "Design Review in claude.ai".
+
   + **Rendered samples are non-negotiable**
     - a design-snob client cannot judge a direction from prose; a "peer-agent brainstorm" that returns *text concepts* misses the entire point. The funnel earns its cost precisely because it **renders**.
 
@@ -204,6 +211,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.2.0** (2026-11-30) — Calibration gains lessons from a render-only run of 8 agents on one identical brief: identical briefs converge on structure as well as taste; a warning against trend fonts didn't prevent font convergence; render agents write to disk and return a small summary; agents check their own screenshots; publishing renders as artifacts with media in the `files` map works.
 - **v2.1.0** (2026-11-30) — Claude Design now lives in Claude, so "Who does what" is rewritten. Funnels still run in Claude Code with peer agents through the Workflow tool, and their renders can now be published as private artifacts (per-direction pages, one comparison page, or a Design canvas) so the human ranks and comments in claude.ai instead of opening local files. The Claude Design pass still never sees funnel specs or intermediate renders, now as a sequence rule rather than a tool limit. Added "Publishing renders as artifacts" to Calibration: the script and font host allowlist, blocked external images (project CDN media), the 16 MiB cap, and putting the allowed hosts in `STACK`. "How to run" points to Sean's standing yes for Workflow runs.
 - **v2.0.0** (2026-07-21) — reframed per Sean: the funnel is a **loose per-situation tool, planned on the fly** from two inputs (what you're working with / what you need to figure out) and **scripted bespoke per run** — `design_funnel.mjs` demoted from "the fixed engine" to a worked example; added the **Who does what** section (Claude Code + peer agents run funnels; Claude Design never does — it receives only final specs + a complete UI build list; the human composes winners from parts at every stage, as the norm); added the admin-panel lesson (render-heavy funnels earn their cost even on boring surfaces — one immaculate outlier out of six similar results).
 - **v1.1.0** (2026-07-14) — added *Calibration* from the first real run: right-size the rounds to the job (full funnel is for choosing between worlds, not refining a known look), the model split, `RENDER_CLUSTERS` as the apples-to-apples lever, don't-lose the R1 pitch sketches, expect a composed-from-parts winner, and the output-parsing / preamble / webfont gotchas.
