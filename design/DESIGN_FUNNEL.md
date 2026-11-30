@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.0.0 · **Last Updated**: 2026-07-21
+**Version**: v2.1.0 · **Last Updated**: 2026-11-30
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff after you pick).
@@ -9,9 +9,19 @@
 
 ## Who does what (this trips people up — read it)
 
-  + **Claude Code (the orchestrator + its peer agents)** runs funnels. A funnel is filesystem + Workflow-tool + many-agents territory — it can only execute here.
-  + **Claude Design NEVER runs funnels** — it has no system/file access and no peer agents. CD enters only at the very end of design planning, receiving **final specs + a complete build list of all the UI needed** (see `CLAUDE_DESIGN_COLLAB.md`). Nothing upstream of that ever goes to CD.
-  + **The human** curates: ranks the rendered results, and — the norm, not the exception — **pulls the pieces they like from across results at every stage**. Expect a composite, not a single whole winner.
+  + **Claude Code runs funnels**
+    - the orchestrator and its peer agents, through the Workflow tool
+    - a funnel is filesystem, Workflow-tool, and many-agents territory, so it executes here
+  + **The renders can be viewed in claude.ai**
+    - the main loop can publish them as private artifacts: one HTML page per direction, one comparison page with every direction side by side, or a Design canvas with one artboard per direction
+    - the human then views, ranks, and comments on claude.ai instead of opening local files
+    - artifact pages load scripts and fonts only from a short allowlist and block every external image (see Calibration, "Publishing renders as artifacts")
+  + **The Claude Design pass is not a funnel stage**
+    - it enters only at the very end of design planning, receiving final specs and a complete build list of all the UI needed (see `CLAUDE_DESIGN_COLLAB.md`)
+    - nothing upstream of that goes to it: no funnel spec, no intermediate render. This used to be because standalone Claude Design had no file access. The design pass now has access, and the rule stays because designing from undecided inputs re-opens decisions the human already made.
+  + **The human curates**
+    - ranks the rendered results
+    - pulls the pieces they like from across results at every stage. That is the norm, not the exception, so expect a composite, not a single whole winner.
 
 ## When to reach for it
 
@@ -48,7 +58,7 @@ Four rounds, run as a Workflow. ~two dozen agents; bounded; watch with `/workflo
     - you rank *directions*
 
   + After the run (the main loop does this, not the script)
-    - save each render to its own file and open it
+    - save each render to its own file, then publish it as an artifact (or open it locally when it must load project media)
     - rank the directions; sanity-check them against the raw corpus
     - carry the winner(s) into a Claude Design handoff (`~/.agents/design/CLAUDE_DESIGN_COLLAB.md`)
 
@@ -121,6 +131,7 @@ Discussion with the orchestrator should occur to plan the funnel spec, helping b
     - every agent re-reads the spec itself, so a compacted or brand-new session runs it identically
 
   + How to run
+    - Sean has given a standing yes to Workflow-tool runs (`~/.agents/AGENTS.md` § II, #6), so launch without asking again, and state the rough scale (agents, time) as you launch
     - `Workflow({ scriptPath: '~/.agents/design/design_funnel.mjs' })`
     - to resume after a pause or a script edit: `Workflow({ scriptPath, resumeFromRunId })` — unchanged agents return cached results, only new/edited ones re-run
 
@@ -177,6 +188,15 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
     - render agents sometimes **leak a sentence of chatter above `<!doctype>`** and **write stray duplicate files** into the repo — strip the preamble, sweep the strays
     - render agents declare font stacks but **load no webfont at all** — so the type the human sees is a *system fallback, not a choice*. Either instruct them to actually load a face, or tell the human the type isn't a real signal yet.
 
+  + **Publishing renders as artifacts**
+    - an artifact page loads scripts only from `cdnjs.cloudflare.com`, `cdn.jsdelivr.net` (selected paths such as `/npm/`), `unpkg.com`, `cdn.tailwindcss.com`, and `code.jquery.com`
+    - fonts load only from Google Fonts; tell render agents to use a Google Fonts face, or inline the face as an `@font-face` data URI
+    - every external image is blocked, so a render that loads media from a project CDN such as `cdn.august.style` shows blanks. Embed the media as data URIs, or review that render as a local file.
+    - the rendered page must be 16 MiB or smaller, which embedded images reach quickly
+    - if renders will be published, put the allowed hosts in `STACK` so render agents load GSAP, Lenis, and similar libraries from them
+    - each artifact is private until shared; comments on it reach Claude when the human sends the thread to Claude
+    - full limits and versions: `CLAUDE_DESIGN_COLLAB.md` § Limits that shape the method
+
   + **Rendered samples are non-negotiable**
     - a design-snob client cannot judge a direction from prose; a "peer-agent brainstorm" that returns *text concepts* misses the entire point. The funnel earns its cost precisely because it **renders**.
 
@@ -184,6 +204,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.1.0** (2026-11-30) — Claude Design now lives in Claude, so "Who does what" is rewritten. Funnels still run in Claude Code with peer agents through the Workflow tool, and their renders can now be published as private artifacts (per-direction pages, one comparison page, or a Design canvas) so the human ranks and comments in claude.ai instead of opening local files. The Claude Design pass still never sees funnel specs or intermediate renders, now as a sequence rule rather than a tool limit. Added "Publishing renders as artifacts" to Calibration: the script and font host allowlist, blocked external images (project CDN media), the 16 MiB cap, and putting the allowed hosts in `STACK`. "How to run" points to Sean's standing yes for Workflow runs.
 - **v2.0.0** (2026-07-21) — reframed per Sean: the funnel is a **loose per-situation tool, planned on the fly** from two inputs (what you're working with / what you need to figure out) and **scripted bespoke per run** — `design_funnel.mjs` demoted from "the fixed engine" to a worked example; added the **Who does what** section (Claude Code + peer agents run funnels; Claude Design never does — it receives only final specs + a complete UI build list; the human composes winners from parts at every stage, as the norm); added the admin-panel lesson (render-heavy funnels earn their cost even on boring surfaces — one immaculate outlier out of six similar results).
 - **v1.1.0** (2026-07-14) — added *Calibration* from the first real run: right-size the rounds to the job (full funnel is for choosing between worlds, not refining a known look), the model split, `RENDER_CLUSTERS` as the apples-to-apples lever, don't-lose the R1 pitch sketches, expect a composed-from-parts winner, and the output-parsing / preamble / webfont gotchas.
 - **v1.0.0** (2026-07-09) — first version, extracted from `DEV_RULES.md` and generalized from the everlastings portal funnel. Multi-direction rendering is now the default (R3 emits an array of named directions; R4 renders each); the funnel is spec-driven and re-runnable from a fresh instance via the Workflow tool; model/effort levers documented; ships the reusable script + spec template in `_TEMPLATES/`.
