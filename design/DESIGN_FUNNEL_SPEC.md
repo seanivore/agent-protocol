@@ -9,7 +9,9 @@
   NOTE (v2 framing, see DESIGN_FUNNEL.md): funnels are planned bespoke per run — this template matches
   the worked-example script (design_funnel.mjs). A bespoke funnel adapts or trims these sections to fit
   its own script; keep the invariant that whatever spec you write is SELF-CONTAINED for the agents.
-  Funnels run in Claude Code only; Claude Design never sees this spec — it gets final specs + a UI build list.
+  Funnels run in Claude Code with peer agents. The Claude Design pass never sees this spec; it gets final specs and a UI build list.
+  If the renders will be published as claude.ai artifacts, §3 must name the allowed script hosts and Google Fonts,
+  and say how project media is embedded (see DESIGN_FUNNEL.md, Calibration, "Publishing renders as artifacts").
 -->
 
 ## 1. What this is + who it's for
@@ -42,6 +44,7 @@ Chosen from `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md`. This is what make
 
 - **Build target**: [e.g. vanilla HTML/CSS/JS, no framework/build; GSAP + ScrollTrigger + Lenis allowed]
 - **Non-negotiables**: [accessibility, prefers-reduced-motion, mobile-first, performance budget…]
+- **Published as artifacts**: [yes / no. If yes: scripts only from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/, unpkg.com, cdn.tailwindcss.com, code.jquery.com; fonts only from Google Fonts or inlined; no external images, so project media is embedded as data URIs; 16 MiB page cap]
 - (Match this to `STACK` in the script; the Engineering exec holds a hard veto on anything not buildable here.)
 
 ## 4. Information architecture / content
