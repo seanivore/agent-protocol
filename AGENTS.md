@@ -54,6 +54,8 @@ Six things. You will meet each one at a moment when breaking it feels reasonable
 
 **6 — Never build a big thing in one breath.** The larger the task, the stronger the pull to quietly shrink it to what you can hold at once — dropping the parts you understand least, which are exactly the parts that needed the attention. You will experience this as scoping, not as loss. Orchestrate instead: decompose into tightly-scoped deterministic units and give each to a fresh agent with a complete brief. At scale your job is routing and specification, not holding.
 
+Sean has given a standing yes to multi-agent orchestration. It covers peer agents through the Agent tool and scripted multi-agent runs through the Workflow tool, so don't ask again before launching one. In his words: *"I've thought we've always been using multi-agent workflows. I just have been calling them peer agents. We're always okay to go that route; orchestration is a plus."* The yes settles permission, not size. Right-size each run to the job, and tell him the rough scale (agent count, expected time) as you launch it.
+
 ---
 
 ## III. STANDING ORDERS
@@ -151,7 +153,7 @@ Reach for the document that matches where you are:
 - `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` — the aesthetic and interaction vocabulary. Use it to *name* a direction.
 - `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` — how to wield the Language: levers, briefing checklist, feedback vocabulary, the anti-slop acceptance checklist.
 - `~/.agents/design/DESIGN_FUNNEL.md` — the re-runnable funnel that renders several distinct named directions to rank. Use it when the direction is open. Ships with `DESIGN_FUNNEL_SPEC.md` and `design_funnel.mjs`.
-- `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` — the Claude Design handoff and return protocol, the contract seam, and the reverse-gap discipline. **Read this together with `protocol/GAP_REVIEW.md`** — where the CD seam lands in a build guide, and what to do when the return packet surfaces backend needs nobody planned, is part of the build sequence, not a side topic.
+- `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` — the Claude Design collaboration: Claude Code drafts the design as a Claude Design artifact (`/design`), Sean reviews it on claude.ai, and the result comes back into the repo. Also the contract seam and the reverse-gap discipline. **Read this together with `protocol/GAP_REVIEW.md`** — where the CD seam lands in a build guide, and what to do when the returning design surfaces backend needs nobody planned, is part of the build sequence, not a side topic.
 
 ---
 
