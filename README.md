@@ -28,7 +28,7 @@ The core of it, briefly:
 | [`protocol/DIRECTORY_PROTOCOL.md`](protocol/DIRECTORY_PROTOCOL.md) | naming, versioning, retention |
 | [`protocol/GIT_AND_DEPLOY.md`](protocol/GIT_AND_DEPLOY.md) | branching, tags, environments, key discipline |
 | [`protocol/MEMORY_ROUTING.md`](protocol/MEMORY_ROUTING.md) | which tier a given fact belongs in |
-| [`design/`](design/) | the interactive-design method and the Claude Design handoff |
+| [`design/`](design/) | the interactive-design method, and working with Claude Design from Claude Code |
 | [`references/`](references/) | reference guides — CDN, Stripe, research, copywriting, writing layout |
 | [`templates/`](templates/) | starting points for a project's architecture doc, README, and build guide |
 
