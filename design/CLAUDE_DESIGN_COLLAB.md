@@ -98,6 +98,7 @@ These are documented for artifact pages. Assume a Design canvas behaves the same
     - `fetch`, XHR, and WebSocket reach only the page's own origin and the Google Fonts hosts
   + **What that means here**
     - media on a project CDN such as `cdn.august.style` does not load in an artifact; embed it as data URIs, and expect the size cap to bite
+    - for more than a few images, publish them with the page instead: the `Artifact` tool serves supporting files beside the page (its `files` map, up to 255 files and 64 MB per publish), and uploads to an artifact's own asset store when the page declares `assets` (`asset: true`; use each returned URL as given). This comes from the tool's own description in Claude Code, checked 2026-11-30, not the public docs, so confirm it on first use.
     - third-party mounted elements (Stripe Elements, Google Maps) can't load at all; draw them as labeled placeholder frames
   + **Size**: the rendered page must be 16 MiB or smaller, and embedded images are the usual cause of a failed publish
   + **Availability**
