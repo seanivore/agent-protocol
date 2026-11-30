@@ -1,6 +1,6 @@
 # Interactive Design Language
 
-**Version**: v1.0.0 · **Last Updated**: 2026-07-09
+**Version**: v1.0.1 · **Last Updated**: 2026-11-30
 **Purpose**: the reusable vocabulary for directing interactive and motion design — the WHAT you feed a design funnel and hand to Claude Design. It is not a template and not a style; it is a set of dials and a gallery of starting points. Pick a lean per axis, one or more named starts, and an archetype's motion budget, and you have a coherent, deliberately-different direction.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to wield this), `~/.agents/design/DESIGN_FUNNEL.md` (the funnel that consumes it), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff to Claude Design).
 
@@ -16,7 +16,7 @@
 
   + Two places it gets used
     - upstream of the funnel: it seeds the research lenses and the named directions the funnel renders (see `~/.agents/design/DESIGN_FUNNEL.md`)
-    - handed to Claude Design as the design-system reference — "match this vocabulary and these techniques, not any example's content"
+    - handed to the Claude Design pass (the `/design` brief in Claude Code) as the design-system reference — "match this vocabulary and these techniques, not any example's content"
 
   + The one-line seed for a direction
     - "a [Lineage] interface that feels like [Metaphor], moving at [Tempo], triggered by [Trigger]"
@@ -436,4 +436,5 @@ The tells that separate intentional, human-grade work from templated AI output. 
 
 ## Changelog
 
+- **v1.0.1** (2026-11-30) — Claude Design now lives in Claude: the Language is handed to the Claude Design pass as part of its `/design` brief.
 - **v1.0.0** (2026-07-09) — first version. Axes, technique library, archetype map, divergence palette (lineages + worked starts + ambition ladder), and the craft bar. Salvages the Aesthetic-Lineage and Interaction-Model taxonomies and framing verbs from the retired swarm-designing specs; generalizes motion vocabulary from the Fable teardown, the RIJ brief, and the HyperFrames docs.
