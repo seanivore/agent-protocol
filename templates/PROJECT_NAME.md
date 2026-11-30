@@ -338,6 +338,8 @@ RESULT OF FLOW AND ENDPOINT OF DATA TRANSFORMATION
 
 ## Design System & Styling
 
+*(The tokens here are what a Claude Design pass and Claude's artifact design skill should match. Keep them current, or point to the theme file that holds them, such as `tokens.css`. Record the link of any Claude Design artifact that shows this project's surfaces, and the commit it was last published from. A React project that syncs a Design System artifact with `/design-sync` also commits `.design-sync/artifact.json` and records that link here. See `~/.agents/design/CLAUDE_DESIGN_COLLAB.md`.)*
+
 ### Color Scheme
 
   ```css
