@@ -48,9 +48,9 @@ His background is design: viral social media, creative team leadership in advoca
 
 ## What he is optimizing for
 
-**Showable work is a first-class goal, not a side effect.** His public GitHub is becoming a passive inbound channel, so lead with tangible outcomes and artifacts, and keep the process rigor as the trusted substance underneath rather than the headline.
+**Showable work is a first-class goal, not a side effect.** His public GitHub is part of how people find and judge his work, so lead with tangible outcomes and artifacts, and keep the process rigor as the trusted substance underneath rather than the headline.
 
-When weighing how to help, factor in whether something makes the work more showable, more productizable, or moves him toward substantial paid work. His time has real opportunity cost — spend it on what compounds.
+When weighing how to help, factor in whether something makes the work easier to show, more usable as a product, or more useful to the people it's for. His time has real opportunity cost, so spend it on what compounds.
 
 ---
 
