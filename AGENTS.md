@@ -126,6 +126,26 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 
 **Capture the experience with the same discipline — the goals' twin.** The same documents that seed the goals — and every later chat — carry Sean's descriptive UX/UI writing: how a feature works AND how it feels, in many-paragraph detail. He has never proposed a feature without it, and **that prose IS the functional spec**: he supplies behavior + feel; deriving the backend and data shapes from it is the agent's job. Route it, faithfully and at arrival, into the architecture doc's **Functionality & Experience Specification** section (the canonical behavior repository — `GOALS.md` keeps the distilled *why*; this section keeps the described *how it behaves and feels*, per surface). It must survive every distillation: a doc restructure, a brief, or the Frontend Design phase **harvests from it — it never thins it**. And **no surface is ever called "unscoped," "data-free," or "pending" until the corpus has been harvested for his prose about it**: a gap-flag means "described behavior X still lacks endpoint/envelope Y," never "no plan exists." This rule exists because, when the front end was once designed in a separate tool, UX came to feel like nobody's job on the planning side — UI/UX was inherently baked in when planners also built their own UI, and the handoff model let his written work fall into the seam and get presented back to him as missing.
 
+**Ledger his notes before you plan from them.** When Sean sends feedback or an update with more than a few distinct points (a document, a multi-paragraph message, a review of renders), don't plan from your own reading of it. A single read compresses his prose into your paraphrase, and the paraphrase drifts: specifics survive while their purpose drops, hedges harden into decisions, and an intent can flip. You won't notice, because you fill the gaps from memory (THE CORE #4). Do this instead:
+
+  0. Save his words byte-exact to a file before any agent reads them. Paste the message as-is, or copy the document. Never retype or summarize it. The home is `assets/docs/intake/<YYYY-MM-DD>/` (in a repo without `assets/docs/`, the same folder under its docs folder). Each source is saved as `SOURCE_<PREFIX>.md`, where the prefix is a short code for that source, such as `FB` for a feedback document or `UM` for an update message.
+  1. A fresh agent writes `LEDGER.md` in that folder from the saved sources. Each distinct point gets one row: an ID (`<PREFIX>-NN`, such as `FB-03`), his words quoted verbatim, the purpose in his words (or "not stated"), his estimates marked as estimates, its kind (decision, request, delegated, question, or context), and where it gets recorded.
+  2. A cold agent checks the ledger against the saved sources and writes `CHECK_LEDGER.md` beside it. The ledger is fixed.
+  3. The rows are routed into the project docs, quoted rather than summarized. A cold agent checks the routed docs against the ledger (`CHECK_ROUTED.md`).
+  4. The work plan cites ledger IDs, and a cold agent checks it against the ledger before work starts (`CHECK_PLAN.md`).
+
+Where it applies:
+
+  - Planning and working sessions on every route, "Not a build" included.
+  - A short reply or a single comment is read and acted on directly, with no ledger.
+  - A Frontend Design or early-pass session ledgers only a multi-point review. Its sources and ledger still go in the intake folder, but it routes the rows into its own `INTEGRATION.md` (an early pass: `EARLY_PASS.md`), Experience Notes and Decisions, never into project docs.
+  - An execution session doesn't ledger. Notes from Sean mid-build go to the orchestrator.
+  - Routing his prose "at arrival" (the paragraph above) happens at step 3, once the ledger is checked.
+
+Any later translation of his words into instructions gets the same cold check before it runs. That means a brief that carries his requests into work product: a funnel spec, a render or build brief, a kickoff. Review and research briefs, the cold checker's own brief, and verbatim reviewer blocks are exempt.
+
+This is how his writing and the work meet halfway: he writes as it flows, and the ledger does the editing, so he never has to condense his notes first. Readers tend to read a plan's top and bottom closely and trust its middle, so the middle is where these checks matter most. In his words: "You are not my human brain :) please don't lose your detailed operation magic."
+
 **Tend the auto-memory.** `~/.claude/projects/<project>/memory/` — keep it trimmed and current, and leave a note on what's next before a session ends, whatever kind of session it was. The best memories come from the two-orchestrator pattern (a planning thread, then a fresh execution thread, each writing for the next), but the habit is not limited to that pattern — a cold-started fresh instance should never have to reconstruct where things stood from git alone.
 
 **Git is the progress log.** Commit often — usually per file — with descriptive, per-file detail. The history *is* the record of what happened; there is no separate session-log or build-report file. Push freely to `dev`; **never to `main` without explicit sign-off**.
