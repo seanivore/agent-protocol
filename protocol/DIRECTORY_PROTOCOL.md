@@ -2,7 +2,7 @@
 
 What to call a file, what number to give it, where it goes, and which files get kept forever versus renamed forward. Read this before creating any document in a project.
 
-**Scope of the versioning:** build documents only (`AGENTS.md` § VI: *Feature* and *Patch* work). Work that is not a build (copy, research, outreach, job-search sessions) is unversioned: plain descriptive filenames, no `vX_X_X_` prefix, and no version bumps.
+**Scope of the versioning:** build documents only (`AGENTS.md` § VI: *Feature* and *Patch* work). Work that is not a build (copy, research, outreach, job-search sessions) is unversioned: plain descriptive filenames, no `vX_X_X_` prefix, and no version bumps. Two documents count as build documents even when written outside a build session: the concept sketch that starts a build (`v0_0_1_UPDATE.md`), and a `BUG_REPORT` for a build.
 
 ---
 
@@ -47,7 +47,7 @@ assets/docs/
 │   ├── brief.md, INTEGRATION.md      Frontend Design's brief and surface-to-file map
 │   ├── REVERSE_GAPS.md               what the front end pushed beyond the contract
 │   ├── frontend/                     the approved front-end files, pinned by ADDENDUM_DESIGN
-│   └── archive/<version>/            a finished initiative's set, moved here by the orchestrator at the next initiative's Phase 1 step 3
+│   └── archive/<version>/            a finished initiative's design work, moved here by the orchestrator before the next initiative writes to `design/`
 ├── research/                         only for business-grade research
 ├── GOALS.md                          what the project is FOR — accumulating
 ├── PROJECT_NAME.md                   architecture, current state, pitfalls (renamed per project)
