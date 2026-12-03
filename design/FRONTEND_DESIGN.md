@@ -267,9 +267,9 @@ Optional, and NOT the default. It is a Phase 1 sub-step that can run at any poin
 
 So never wait on prose that may never come. If a surface needs the walk, route it to the early pass.
 
-**But when the prose already exists, skip it. It is a fallback, not a warm-up.** Sean's experience is that the ordinary phase arrives final or near-final with minimal reverse gaps, on builds as large as a complete storefront admin back end. An early prototype round ahead of a well-described build costs a lap and returns nothing. It fires for genuinely undescribed flows, and it stays available mid-flight: if the ordinary phase starts revealing that the shape is moving, back up to the early pass at that moment. To back up: the Frontend Design session pauses those surfaces and reports which ones are moving. The orchestrator writes an early-pass kickoff for just those, folds the findings into `data-flow.md` and the brief (a PATCH bump), and hands the session the updated brief to resume. Approvals Sean already gave on unaffected surfaces stand.
+**But when the prose already exists, skip it. It is a fallback, not a warm-up.** Sean's experience is that the ordinary phase arrives final or near-final with minimal reverse gaps, on builds as large as a complete storefront admin back end. An early prototype round ahead of a well-described build costs a lap and returns nothing. It fires for genuinely undescribed flows, and it stays available mid-flight: if the ordinary phase starts revealing that the shape is moving, back up to the early pass at that moment. To back up: the Frontend Design session pauses those surfaces, lists them in a Moving Surfaces section of `INTEGRATION.md`, commits, and tells Sean, who takes it to the orchestrator. The orchestrator writes an early-pass kickoff and `EARLY_PASS_BRIEF.md` for just those surfaces, folds the findings into `data-flow.md` and `brief.md` (a PATCH bump), and Sean resumes the session from the updated brief. Approvals Sean already gave on unaffected surfaces stand.
 
-  + The orchestrator writes a reduced brief
+  + The orchestrator writes a reduced brief, `assets/docs/design/EARLY_PASS_BRIEF.md` (never `brief.md`, which belongs to the ordinary phase)
     - the complete UI build list
     - the described behavior, harvested as always
     - `data-flow.md` with shapes marked decided or `PROVISIONAL`
@@ -280,7 +280,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - Sean walks it on claude.ai and comments where it goes wrong
   + The real deliverable is the divergences
     - every place the drawn flow needed something the brief did not have
-    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls and an Experience Notes section for Sean's prose, verbatim; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, then deepens, designs, and gates against the corrected picture
+    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls and an Experience Notes section for Sean's prose, verbatim; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, and harvests the Experience Notes into the Functionality & Experience Specification in that same fold, then deepens, designs, and gates against the corrected picture
     - they are not reverse gaps. `REVERSE_GAPS.md` holds only what the ordinary phase pushes beyond the declared contract.
 
 **Expect the plan to change, and do not read that as waste.** *"The need to fix plans already written feels like inefficiency but that is not the case."* A decision revised before code exists costs a paragraph. The same decision revised after the back end is built costs a rebuild. An agent that has just watched its careful work superseded by Sean's prose or a prototype is looking at the method succeeding.
@@ -318,7 +318,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + Every reverse gap is disposed of in writing: folded into the IMPLEMENT (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
   + A large reverse gap means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
   + The orchestrator writes `ADDENDUM_DESIGN` (GAP_REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, adds the wiring, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before `ADDENDUM_DESIGN` is written), with the import tags deciding what ports. The build orders them by dependency, usually last, since they sit on the data layer.
-  + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, and the Experience Notes from `INTEGRATION.md` (and `EARLY_PASS.md`) are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
+  + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, with any not-yet-built part marked `[spec-only]` as the architecture template does, and the Experience Notes from `INTEGRATION.md` are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
   + Two breadth subagents run after the fold, and it bumps PATCH.
   + Then GAP_REVIEW Phase 2 opens on the whole plan, front end included.
 
