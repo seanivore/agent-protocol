@@ -43,6 +43,7 @@ assets/docs/
 │   ├── DESIGN_FUNNEL_SPEC.md         a funnel's spec; its renders, tools, and README in a folder per funnel
 │   ├── COMPOSITE.md                  the human's funnel picks, by render
 │   ├── tokens.css, controls.html     the anchor, distilled from the funnel picks
+│   ├── EARLY_PASS_BRIEF.md           an early pass's reduced brief, if one ran
 │   ├── EARLY_PASS.md                 findings from an early pass, if one ran
 │   ├── brief.md, INTEGRATION.md      Frontend Design's brief and surface-to-file map
 │   ├── REVERSE_GAPS.md               what the front end pushed beyond the contract
