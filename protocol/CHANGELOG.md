@@ -6,6 +6,42 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.11.0 — 2026-12-02 — Frontend Design, the decision mode, and a permanent tools folder
+
+**Why (Frontend Design)**: v5.8.0 updated the Claude Design mechanics but kept the old shape, where a separate "design pass" received a packet, returned mid-build and after the build (Phases B and C), and the front end integrated last, outside the gated plan. Sean: Claude Design now lives in every Claude and Claude Code chat, so "the Claude Design steps are no longer needed". Instead, a Frontend Design phase assembles the funnel pieces and polishes them, surfacing back-end gaps before the plan is finished. The result is baked into the final build plan, which then goes through the gates and to one build agent. Polish happens before the build, while it is cheap, so there is no return trip.
+
+**Why (decision mode)**: "make the calls through the project's lens; bring me about ten items with your default in brackets" kept a long project moving with Sean still in the loop. He said it at one session start and won't always remember to again, much like the install permission. The lens and the list size vary by project, so each project records its own and every session states it.
+
+**Why (tools)**: Playwright lived in the session scratchpad, so every restart wiped it and the next session reinstalled it.
+
+**What changed**
+  + **Frontend Design**
+    - `design/CLAUDE_DESIGN_COLLAB.md` is renamed `design/FRONTEND_DESIGN.md` (v3.0.0) and rewritten. It now covers where the phase sits, the tools, roles, the brief, the one invariant, the two mechanisms, the early pass (formerly Phase A-0), the ordinary phase, and the fold. Phases B and C are removed.
+    - `protocol/GAP_REVIEW.md`:
+      - a new Phase 1b, Frontend Design, between planning and the pre-gate;
+      - the Frontend Design set listed among the documents in review scope;
+      - § The Claude Design seam becomes § The Frontend Design seam. The gate now certifies a plan that already contains the front end, and reverse gaps are disposed of at the fold;
+      - angle D reads the baked-in front-end files, with a note to watch its yield.
+    - Every reference updated: `AGENTS.md` § VII (plus the UI build order), `README.md`, `design/DESIGN_FUNNEL.md` v2.4.0, `DESIGN_FUNNEL_SPEC.md`, `INTERACTIVE_DESIGN_LANGUAGE.md`, `INTERACTIVE_DESIGN_PLAYBOOK.md`, `references/CDN_GUIDE.md`, and `templates/PROJECT_NAME.md`.
+    - Folded from two breadth reviews: Phase 2's precondition names Phase 1b; the functionality-design pass runs before Phase 1b for UI builds; the Frontend Design session joins the cast; `ADDENDUM_DESIGN` is defined as the folded front end, pinned by approved commit, and handed to angle A; folds that touch an approved front end go back through a small Phase 1b pass; one rule for gaps found during the build; angle D always walks surfaces against endpoints; "one build agent" becomes one execution orchestrator; the funnel's last step distills the anchor; leftover handoff wording updated in `AGENTS.md`, two templates, and `DIRECTORY_PROTOCOL.md`.
+    - A second breadth round, folded: Phase 1 gains a step for front-end builds (declare `data-flow.md`, design novel logic, the optional early pass, the funnels and anchor, and whether 1b runs); Phase 1b's exit lists all five conditions; the Frontend Design set is unversioned in `assets/docs/design/`, checked against its pinned commit at each MINOR, and handed whole to angle A from that commit; early-pass findings get `EARLY_PASS.md`, not `REVERSE_GAPS.md`; a build gap needing a front-end change gets a narrow pass with re-approval; `DIRECTORY_PROTOCOL.md` gains the `design/` folder.
+    - A third breadth round, folded: two pins (the front end at Sean's approval commit, the rest of the set at the fold's commit); the set is exactly five things; the early pass fires only for genuinely undescribed flows, runs any time in Phase 1, and has a named actor; a small reverse gap updates `data-flow.md` without re-approval; the decision mode is for the main session only, tests only the lens line, and carries exceptions forward.
+    - A fourth breadth round, folded: the Frontend Design and early-pass sessions read only their brief; the plan references front-end files by pin and the build ports them from it; archiving a past initiative moves all of `design/` to `archive/vX_Y_Z/`; decisions land in the IMPLEMENT only when the session works on that build.
+    - A fifth breadth round, folded: execution sessions decide nothing; design sessions record decisions in `INTEGRATION.md` (or `EARLY_PASS.md`); `COMPOSITE.md` gets a path, with screenshots in the brief's `reference/`; GAP_REVIEW's scope line no longer excludes its own Phase 1.
+    - Also from the fifth round: design sessions may read `~/.agents/design/`; a later initiative seeds `frontend/` from the app's current files; the pin check runs at MAJOR copies too; artifact URLs go in `INTEGRATION.md`.
+  + **Routing scope** (Sean: agents in a mixed project once put early planning sessions through gap review)
+    - `AGENTS.md` § VI "Route it first" gains a third route, *Not a build*, and *Feature* is no longer "everything else". Route each piece of work, not the project.
+    - `protocol/GAP_REVIEW.md` opens with its scope: feature builds only. `DIRECTORY_PROTOCOL.md` scopes versioning to build documents.
+    - Investigating a bug of unknown cause is *Not a build*; once a build is decided, it's *Feature*, and its first planning session writes the IMPLEMENT.
+  + **The decision mode**
+    - `AGENTS.md` § V: "State the decision mode."
+    - `templates/GOALS.md`: a "How Decisions Get Made" section.
+    - `templates/COMPACT_ARG_example.md`: a DECISION MODE line.
+  + **Tools**
+    - `tools/` (new): `package.json` pins Playwright, and `shot.mjs` is a general screenshot script (sizes, hash states, scroll stops, reduced motion; WebKit for phones). `node_modules/` is git-ignored.
+    - `references/TOOLING.md` v1.1.0: Playwright's permanent home, recurring tools never in a scratchpad, and the `claude-artifacts` MCP tools in place of the `Artifact` tool (full documents, `publish_files`, plain `#name` hashes).
+    - `AGENTS.md` § I points at `tools/`.
+
 ## v5.10.0 — 2026-12-02 — Mobile sizing and how funnels execute
 
 **Why**: Sean's review of a design funnel found every render oversized on phones (a habit across agents), and asked how funnel runs actually execute: parallel or sequential, what the Workflow tool adds, and how to get variety without dictating.
