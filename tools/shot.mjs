@@ -32,6 +32,7 @@ for (let i = 0; i < args.length; i++) {
   if (!a.startsWith('--')) { positional.push(a); continue; }
   const key = a.slice(2);
   if (key === 'full' || key === 'reduced') { opts[key] = true; continue; }
+  if (!['sizes', 'states', 'scroll', 'engine', 'wait', 'dpr'].includes(key)) { console.error('unknown option --' + key); process.exit(2); }
   opts[key] = args[++i] ?? '';
 }
 const [target, out] = positional;
