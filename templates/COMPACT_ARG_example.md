@@ -10,6 +10,7 @@ What a good one carries, in this order:
 
   - **ROLE**: who you are, what work, which branch
   - **HARD RULE**: never touch `main`, how to deploy, safety constraints, the memory index
+  - **DECISION MODE**: the lens calls are made through, the size of Sean's list, and any project exceptions (from the project's `GOALS.md`)
   - **STATE**: what's done and verified, with commit hashes
   - **The work itself**: each change, file- and line-specific, with the gotchas that bit
   - **TOOLING LEARNED**: what you found out about the tools
@@ -32,6 +33,8 @@ The example below is invented. The project, files, and hashes are made up; the s
   - I can't enter passwords. Sean logs in to the admin himself; his session persists in the Claude-in-Chrome browser, and I drive it from a new tab.
   - API keys live in `.env.local`. Use them in curl; never print them.
   - Memory index: `MEMORY.md`. Key notes: `[[reference_browser_testing]]`, `[[feedback_no_localhost_testing]]`, `[[feedback_short_chat_output]]`.
+
+**DECISION MODE** (from `GOALS.md`): make the small and medium calls through the studio owner's lens, at the front desk on a busy Saturday. Bring Sean about ten one-line items, each with a default in [brackets]. Exception: any change to class prices goes to Sean.
 
 **STATE**: v2.3.1, three booking fixes, done and verified live on the preview. Committed per file, pushed to `dev`, static gate green (`tsc` exit 0, `node --check` pass). Commits: `3f9c2a1` (`api/book.ts`), `8d14e70` (`admin/schedule.js`), `c52b9fe` (`public/booking.js`).
 
