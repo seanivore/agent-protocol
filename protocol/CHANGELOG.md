@@ -6,6 +6,43 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.12.0 — 2026-12-03 — The intake ledger, real-Safari checks, and the settled voice
+
+**Why (intake)**: a planner read a long feedback document and an update once, then planned from its own paraphrase. Specifics survived while their purpose dropped, and one intent flipped. Sean caught it in the plan. The fix that worked was an intake ledger (every point quoted with its purpose), with cold checks at each step where his words become instructions. In his words, he'd otherwise have to pare down his notes himself: "it would have taken me until some point tomorrow".
+
+**Why (Safari)**: every agent in a header funnel dropped CSS `backdrop-filter` because Playwright's WebKit painted no blur, and rebuilt the frost on canvas. Real Safari renders it fine (verified through `safaridriver`). The canvas versions broke after sitting idle.
+
+**Why (voice)**: two parallel funnels each spoke in their own voice instead of the one already decided, and added UI nobody asked for. A rule from an exploring funnel ("keep the current UI out of it") had starved an adapting funnel of the design it was meant to level up.
+
+**What changed**
+  + `AGENTS.md` § V: "Ledger his notes before you plan from them":
+    - his words are saved byte-exact first, in `assets/docs/intake/<YYYY-MM-DD>/` (`SOURCE_<PREFIX>.md`, `LEDGER.md` with IDs `<PREFIX>-NN`, and `CHECK_*.md`);
+    - a fresh agent writes the ledger, a cold agent checks it, and the routed docs and the work plan are cold-checked;
+    - scope: every route, "Not a build" included; short replies and single comments are read directly; Frontend Design and early-pass sessions ledger only a multi-point review, into their own files; execution sessions don't ledger;
+    - a brief that carries his requests into work product (a funnel spec, a render or build brief, a kickoff) is cold-checked before it runs; review and research briefs, the checker's own brief, and verbatim reviewer blocks are exempt.
+  + `protocol/GAP_REVIEW.md` Phase 1, step 1: the concept document goes through the intake ledger.
+  + `protocol/DIRECTORY_PROTOCOL.md` and `protocol/MEMORY_ROUTING.md`: the `intake/` folder and what it holds.
+  + `design/DESIGN_FUNNEL.md` v2.6.0:
+    - explore versus adapt, stated in every spec (an adapting funnel gets the current design's code as its base);
+    - purpose before specifics, with the owner's numbers marked as estimates;
+    - the Settled Voice block, quoting the owner's description of the voice, scoped to the initiative, with a stated-departure exception;
+    - no silent additions (`proposed_additions`);
+    - a cold check of every spec before launch;
+    - models: render agents in a refinement funnel are Opus and Fable only, a first funnel has at most one Sonnet render agent, and the funnel's README records which model's render was picked;
+    - after the run, the orchestrator checks the finalists in one batched, backgrounded real-Safari pass; render agents judge glass in Chromium;
+    - Calibration lessons from the header and nav rounds, with the soak run at one size in the background.
+  + `design/DESIGN_FUNNEL_SPEC.md`: "Adapting or exploring" in § 1 for every spec, a § 1b Settled Voice section with a departure line, purpose-first requirements, the no-additions rule, and glass judged in Chromium.
+  + `design/design_funnel.mjs`: render agents write their HTML to disk and return `{ name, file, decisions, proposed_additions }`; the render model note follows the new rule.
+  + `tools/shot.mjs`:
+    - `--engine safari` (real Safari through `safaridriver`, one session at a time, queued for up to 15 minutes, on a free OS port) and `--soak <minutes>` (minimize and restore in cycles, then shoot again);
+    - SIGINT and SIGTERM end the Safari session and stop the driver, and a busy wait past a minute prints a hint;
+    - each Safari state loads fresh through `about:blank`;
+    - the Safari server serves the page's git root (`--root` overrides), logs 404s, sends a UTF-8 charset on text, and handles suffix and out-of-range byte requests;
+    - WebKit runs warn when the page uses `backdrop-filter`;
+    - `file:` URLs with encoded characters work again, and keep their hash;
+    - forced-engine shots carry the engine in the file name, and `errors.txt` is appended per run.
+  + `references/TOOLING.md` v1.2.0: Playwright WebKit isn't Safari for glass; the real-Safari engine, its limits, its one-session rule, and running it in the background; only Stable Safari features count.
+
 ## v5.11.0 — 2026-12-02 — Frontend Design, the decision mode, and a permanent tools folder
 
 **Why (Frontend Design)**: v5.8.0 updated the Claude Design mechanics but kept the old shape, where a separate "design pass" received a packet, returned mid-build and after the build (Phases B and C), and the front end integrated last, outside the gated plan. Sean: Claude Design now lives in every Claude and Claude Code chat, so "the Claude Design steps are no longer needed". Instead, a Frontend Design phase assembles the funnel pieces and polishes them, surfacing back-end gaps before the plan is finished. The result is baked into the final build plan, which then goes through the gates and to one build agent. Polish happens before the build, while it is cheap, so there is no return trip.
