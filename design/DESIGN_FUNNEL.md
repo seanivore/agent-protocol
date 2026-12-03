@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.2.0 · **Last Updated**: 2026-11-30
+**Version**: v2.3.0 · **Last Updated**: 2026-12-02
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff after you pick).
@@ -204,6 +204,26 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
     - **Have each agent check its own screenshots,** with a shared Playwright script that shoots desktop and mobile, closed and open. All eight fixed real defects this way. The orchestrator still looks at every shot, which caught one broken modal the agent missed.
     - **Publishing works as planned:** each render as its own artifact, with its media in the `Artifact` tool's `files` map, plus one comparison page of screenshots linking to each. Tools and gotchas: `~/.agents/references/TOOLING.md`, "Design Review in claude.ai".
 
+  + **How a funnel run actually executes** (answers to Sean's questions, 2026-12-02)
+    - **Agents run in parallel.** The Workflow tool starts every agent in a `parallel()` call at once, up to its concurrency cap (about 16). The "N of 8" counter counts agents that have finished, not a queue.
+    - **The Workflow tool and the Agent tool spawn the same kind of agent.** The Workflow tool adds:
+      - a deterministic script (fan-out, loops, stages);
+      - schema-checked returns;
+      - resume from a run id after a pause or an edit;
+      - a progress view.
+      For a single fan-out of identical renders, spawning agents in parallel with the Agent tool gets the same result. The script earns its keep once there are stages, verification, or reruns.
+    - **Where scripts live:**
+      - Each run's script is bespoke. Copy it into the project's funnel folder next to its renders (for example `assets/docs/design/funnel-r1/`), so the run can be read and rerun later.
+      - `design_funnel.mjs` stays here as the global worked example.
+      - Promote a pattern into this doc only when a second project reuses it.
+    - **Agents running in parallel can't see each other's work.** A brief that warns against convergence can't stop it, because no agent knows what the others picked.
+    - **Variety without dictating: pitch, then dedupe.**
+      1. A quick parallel round where each agent returns only a short pitch: name, faces, layout idea, signature move.
+      2. A cheap step, a script or one agent, that finds collisions on the axes being explored and asks the colliding agents to change only that axis.
+      3. Then render.
+      This keeps free choice and spends very little.
+    - **Free-choice convergence is a signal.** When agents choose freely and land in the same place, record it: it may mean the choice fits. Force spread only on the axes the human wants explored. Dictating choices up front throws that signal away, and then needs its own rules to stop duplicates.
+
   + **Rendered samples are non-negotiable**
     - a design-snob client cannot judge a direction from prose; a "peer-agent brainstorm" that returns *text concepts* misses the entire point. The funnel earns its cost precisely because it **renders**.
 
@@ -211,6 +231,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.3.0** (2026-12-02) — Calibration gains "How a funnel run actually executes": agents run in parallel, what the Workflow tool adds over the Agent tool, where per-run scripts live, why parallel agents can't avoid each other's choices, pitch-then-dedupe for variety without dictating, and free-choice convergence as a signal. Render prompts now point at `MOBILE_DESIGN.md` and carry the not-a-race, sub-delegate-checks line.
 - **v2.2.0** (2026-11-30) — Calibration gains lessons from a render-only run of 8 agents on one identical brief: identical briefs converge on structure as well as taste; a warning against trend fonts didn't prevent font convergence; render agents write to disk and return a small summary; agents check their own screenshots; publishing renders as artifacts with media in the `files` map works.
 - **v2.1.0** (2026-11-30) — Claude Design now lives in Claude, so "Who does what" is rewritten. Funnels still run in Claude Code with peer agents through the Workflow tool, and their renders can now be published as private artifacts (per-direction pages, one comparison page, or a Design canvas) so the human ranks and comments in claude.ai instead of opening local files. The Claude Design pass still never sees funnel specs or intermediate renders, now as a sequence rule rather than a tool limit. Added "Publishing renders as artifacts" to Calibration: the script and font host allowlist, blocked external images (project CDN media), the 16 MiB cap, and putting the allowed hosts in `STACK`. "How to run" points to Sean's standing yes for Workflow runs.
 - **v2.0.0** (2026-07-21) — reframed per Sean: the funnel is a **loose per-situation tool, planned on the fly** from two inputs (what you're working with / what you need to figure out) and **scripted bespoke per run** — `design_funnel.mjs` demoted from "the fixed engine" to a worked example; added the **Who does what** section (Claude Code + peer agents run funnels; Claude Design never does — it receives only final specs + a complete UI build list; the human composes winners from parts at every stage, as the norm); added the admin-panel lesson (render-heavy funnels earn their cost even on boring surfaces — one immaculate outlier out of six similar results).
