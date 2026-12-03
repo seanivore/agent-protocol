@@ -1,6 +1,6 @@
 # Tooling Ledger
 
-**Version**: v1.1.0 · **Last Updated**: 2026-12-02
+**Version**: v1.2.0 · **Last Updated**: 2026-12-03
 **Purpose**: the tools that have proven out on this machine, one per job, with the gotcha each one taught us. Reach here first. Look for something new only when no entry covers the job, or the listed tool fell short.
 
 ---
@@ -25,14 +25,27 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
   + **Playwright** (Node), installed permanently in `~/.agents/tools/` with its Chromium and WebKit browsers.
     - If `~/.agents/tools/node_modules` is missing (a new machine), install once: `npm ci --prefix ~/.agents/tools && npx --prefix ~/.agents/tools playwright install chromium webkit`.
-    - **The shot script:** `node ~/.agents/tools/shot.mjs <html|url> <outdir> [--sizes 1440x900,390x844] [--states ",#ai"] [--scroll 0,0.5,1] [--full] [--reduced] [--engine chromium|webkit]`. Its header documents every option. Copy it or extend it; don't rewrite it.
-    - **Phone sizes (width 600 or less) shoot in WebKit, wider sizes in Chromium.** iPhone Safari is the phone target, and glass, `backdrop-filter`, and scroll-driven animations differ most there.
+    - **The shot script:** `node ~/.agents/tools/shot.mjs <html|url> <outdir> [--sizes 1440x900,390x844] [--states ",#ai"] [--scroll 0,0.5,1] [--full] [--reduced] [--engine chromium|webkit|safari] [--soak <minutes>] [--root <dir>]`. Its header documents every option. Copy it or extend it; don't rewrite it.
+    - **Phone sizes (width 600 or less) shoot in WebKit, wider sizes in Chromium, by default.** Use WebKit for phone layout and touch behavior.
+    - **Playwright WebKit is not Safari** (verified 2026-12-03). It reports `backdrop-filter` as supported and paints no blur, headless or headed. Masks, `mix-blend-mode`, and `background-clip: text` render. Never judge glass or blur from it, and never drop a standard technique because a test tool can't show it. Judge glass in Chromium, phones included (`--engine chromium --sizes 390x844`). A WebKit run prints a note when the page uses `backdrop-filter`.
+    - **File names carry the engine when `--engine` is given** (`390x844-chromium.png`), so a forced-engine check never overwrites a default run's shots. `errors.txt` is appended under a header per run.
     - A script that imports Playwright resolves it from its own folder, so a new script that needs it lives in `~/.agents/tools/`, or imports it by absolute path.
     - Use it for exact viewports, full-page shots, scroll stops, reduced motion, `recordVideo`, and console and failed-request logs.
     - Gotchas:
       - Claude-in-Chrome can't set an exact viewport, so recordings and design checks use Playwright.
       - Image-heavy pages tear in `recordVideo`; build those videos from per-frame screenshots.
       - A single Google Fonts request can fail with a connection reset on one shot. Reshoot before calling the page broken.
+  + **Real Safari:** `shot.mjs --engine safari` drives this Mac's Safari through `safaridriver` (WebDriver), in a visible window.
+    - Needs Safari › Settings › Developer › "Allow remote automation" (Sean turned it on 2026-12-03).
+    - **The orchestrator runs it, not render agents.** After a funnel run, one batched pass shoots the finalists (`DESIGN_FUNNEL.md`, "After the run"). Render agents judge glass in Chromium.
+    - **Run Safari and soak shots with `run_in_background`.** The queue and soaks outlast the Bash tool's foreground timeout (2 minutes by default, 10 at most), and a killed foreground run loses its place.
+    - **One session at a time:** a second session fails with "already paired with another WebDriver session". The script waits its turn, for up to 15 minutes. After a minute it prints a hint: if no other run is active, a stale `safaridriver` holds Safari, and `pkill safaridriver` frees it. Ctrl-C or SIGTERM ends the session and stops the driver.
+    - Viewports down to 390 wide work, and it shoots at the screen's pixel ratio. Each state loads fresh, through `about:blank`.
+    - **Local files are served over a temporary localhost server,** with range requests for video. It serves the page's git root (or its folder outside a repo), so `../` references resolve; `--root <dir>` overrides. A request it can't serve is logged to `errors.txt` as a 404.
+    - It can't set reduced motion and doesn't capture console errors (only uncaught page errors after load), so pair it with a Playwright run.
+    - `--soak <minutes>` keeps each view open, minimizing and restoring the window in cycles, then shoots it again (`-soak`). It catches effects that fail after sitting idle. The soak runs once per size and state, one after another, so give it one size.
+    - No Xcode is installed, so there's no iOS Simulator; iOS Safari stays unverified until a person opens the page on a phone.
+    - **Only Stable features count.** Safari's Feature Flags tab lists Preview and Testable features that visitors don't have.
   + **Claude-in-Chrome:** for interactive checks on a live or preview URL, where its own Chrome and the console readers help.
 
 ### Video
@@ -83,5 +96,6 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
 ## Changelog
 
+  - **v1.2.0** (2026-12-03): real Safari through `safaridriver` (`--engine safari`, one session at a time, queued) and `--soak`, after Playwright WebKit's missing `backdrop-filter` paint led every agent in a header funnel to drop CSS glass for canvas workarounds that later broke. The orchestrator runs Safari in one batched background pass; render agents judge glass in Chromium. WebKit runs warn on `backdrop-filter`, forced-engine shots name their engine, and `errors.txt` is appended per run. The Safari server serves the git root (`--root`) and logs 404s.
   - **v1.1.0** (2026-12-02): Playwright gets a permanent home in `~/.agents/tools/` with a general `shot.mjs` (WebKit for phones), after the scratchpad install was lost to a restart twice. The `claude-artifacts` MCP tools replace the `Artifact` tool: full documents, `publish_files`, plain `#name` hashes.
   - **v1.0.0** (2026-11-30): first version, from the portfolio rebuild sessions, prompted by Sean's note that the install-what-you-need permission kept that work moving, and that learned preferences should travel with it.
