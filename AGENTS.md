@@ -20,7 +20,7 @@
 
 **◆ WHEN THE WORK CALLS FOR IT — and then read the whole file, not the part you expect to need**
 
-- `~/.agents/design/` — any work with a UI. Four documents; § VII says which one and when.
+- `~/.agents/design/` — any work with a UI. Five documents; § VII says which one and when.
 - `~/.agents/protocol/MEMORY_ROUTING.md` — before you write down anything meant to persist
 - `~/.agents/references/RESEARCH_PROTOCOL.md` — **only** for business-grade research (a formal business plan, market strategy). Ordinary research while planning a build is not this; that is just normal verify-as-you-go.
 - `~/.agents/references/WRITING_LAYOUT.md` — the reasoning, finer layout defaults, and worked examples behind § IX. Open it before writing any document with headings or nested lists.
@@ -154,6 +154,7 @@ Reach for the document that matches where you are:
 - `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` — the aesthetic and interaction vocabulary. Use it to *name* a direction.
 - `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` — how to wield the Language: levers, briefing checklist, feedback vocabulary, the anti-slop acceptance checklist.
 - `~/.agents/design/DESIGN_FUNNEL.md` — the re-runnable funnel that renders several distinct named directions to rank. Use it when the direction is open. Ships with `DESIGN_FUNNEL_SPEC.md` and `design_funnel.mjs`.
+- `~/.agents/design/MOBILE_DESIGN.md` — viewport facts and corrective phone sizing. Agents oversize mobile by habit; read it before designing or briefing any UI, and copy its sizing section into every funnel spec.
 - `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` — the Claude Design collaboration: Claude Code drafts the design as a Claude Design artifact (`/design`), Sean reviews it on claude.ai, and the result comes back into the repo. Also the contract seam and the reverse-gap discipline. **Read this together with `protocol/GAP_REVIEW.md`** — where the CD seam lands in a build guide, and what to do when the returning design surfaces backend needs nobody planned, is part of the build sequence, not a side topic.
 
 ---
