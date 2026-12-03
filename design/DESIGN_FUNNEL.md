@@ -1,9 +1,9 @@
 # Design Funnel
 
-**Version**: v2.3.0 · **Last Updated**: 2026-12-02
+**Version**: v2.4.0 · **Last Updated**: 2026-12-02
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
-**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff after you pick).
+**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
 
 ---
 
@@ -16,9 +16,9 @@
     - the main loop can publish them as private artifacts: one HTML page per direction, one comparison page with every direction side by side, or a Design canvas with one artboard per direction
     - the human then views, ranks, and comments on claude.ai instead of opening local files
     - artifact pages load scripts and fonts only from a short allowlist and block every external image (see Calibration, "Publishing renders as artifacts")
-  + **The Claude Design pass is not a funnel stage**
-    - it enters only at the very end of design planning, receiving final specs and a complete build list of all the UI needed (see `CLAUDE_DESIGN_COLLAB.md`)
-    - nothing upstream of that goes to it: no funnel spec, no intermediate render. This used to be because standalone Claude Design had no file access. The design pass now has access, and the rule stays because designing from undecided inputs re-opens decisions the human already made.
+  + **Frontend Design comes after the funnels, not inside them**
+    - it starts once the funnels are done and Sean has picked, with the picks and a complete build list of all the UI needed (see `FRONTEND_DESIGN.md`)
+    - it never works from a funnel spec or an unpicked render, because designing from undecided inputs re-opens decisions the human already made
   + **The human curates**
     - ranks the rendered results
     - pulls the pieces they like from across results at every stage. That is the norm, not the exception, so expect a composite, not a single whole winner.
@@ -60,7 +60,8 @@ Four rounds, run as a Workflow. ~two dozen agents; bounded; watch with `/workflo
   + After the run (the main loop does this, not the script)
     - save each render to its own file, then publish it as an artifact (or open it locally when it must load project media)
     - rank the directions; sanity-check them against the raw corpus
-    - carry the winner(s) into a Claude Design handoff (`~/.agents/design/CLAUDE_DESIGN_COLLAB.md`)
+    - fold the human's picks into the composite doc (`assets/docs/design/COMPOSITE.md`), naming which render each piece comes from, and distill the anchor (`tokens.css` plus `controls.html`); see Calibration
+    - carry the composite doc and the anchor into Frontend Design (`~/.agents/design/FRONTEND_DESIGN.md`)
 
 ### Seed divergence through Language
 
@@ -132,7 +133,7 @@ Discussion with the orchestrator should occur to plan the funnel spec, helping b
 
   + How to run
     - Sean has given a standing yes to Workflow-tool runs (`~/.agents/AGENTS.md` § II, #6), so launch without asking again, and state the rough scale (agents, time) as you launch
-    - `Workflow({ scriptPath: '~/.agents/design/design_funnel.mjs' })`
+    - copy the script into the project's funnel folder first (see "Where scripts live" in Calibration), then `Workflow({ scriptPath: '<project>/assets/docs/design/<funnel>/tools/<name>.workflow.js' })`
     - to resume after a pause or a script edit: `Workflow({ scriptPath, resumeFromRunId })` — unchanged agents return cached results, only new/edited ones re-run
 
   + The old bootstrap, modernised
@@ -181,7 +182,8 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
   + **Expect the human to compose a winner from PARTS**
     - not one whole winner — "the bar from #1, the color pass from #3, the card-fan from #4, re-grounded"
-    - fold the picks into an explicit **composite-system doc** before the next render round, so the follow-on agents build one coherent thing
+    - fold the picks into an explicit **composite-system doc**, naming which render each piece comes from, before the next render round, so the follow-on agents build one coherent thing
+    - after the last round, the orchestrator distills the composite into the **anchor**: a `tokens.css` plus a `controls.html` sample sheet, in the project's `assets/docs/design/`. That anchor, with the composite doc, is what Frontend Design starts from (`FRONTEND_DESIGN.md`)
 
   + **Mechanics that will bite you**
     - the Workflow task `.output` file wraps the return value under **`.result`** — parse with a script, never read it into context (renders are ~25–50KB each)
@@ -195,14 +197,14 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
     - the rendered page must be 16 MiB or smaller, which embedded images reach quickly
     - if renders will be published, put the allowed hosts in `STACK` so render agents load GSAP, Lenis, and similar libraries from them
     - each artifact is private until shared; comments on it reach Claude when the human sends the thread to Claude
-    - full limits and versions: `CLAUDE_DESIGN_COLLAB.md` § Limits that shape the method
+    - full limits and versions: `FRONTEND_DESIGN.md` § Limits that shape the method
 
   + **Lessons from a render-only run** (the portfolio homepage, 2026-11-30: 8 agents, one identical brief and component sheet, about 14 minutes and 1M tokens)
     - **An identical brief converges on structure, not only on taste.** All eight renders used the same layout: one wide lead tile, a 2×2 grid, then the repo band. The variety landed in the details: press feedback, tab treatment, type pairing, and modal layout. That's right when execution is what's being judged. When structure is open too, seed distinct layouts on purpose.
     - **Warning agents off trend picks isn't enough.** The brief named the font-convergence problem from an earlier funnel, and six of eight still chose the same title face. To get type variety, assign a face per agent, or give each one a different starting constraint.
     - **Render agents write their HTML to disk and return only a small summary** (name, faces, decisions, sources). A large HTML field in a structured return has come back corrupted before, and a file can be screenshot-checked by the agent itself.
-    - **Have each agent check its own screenshots,** with a shared Playwright script that shoots desktop and mobile, closed and open. All eight fixed real defects this way. The orchestrator still looks at every shot, which caught one broken modal the agent missed.
-    - **Publishing works as planned:** each render as its own artifact, with its media in the `Artifact` tool's `files` map, plus one comparison page of screenshots linking to each. Tools and gotchas: `~/.agents/references/TOOLING.md`, "Design Review in claude.ai".
+    - **Have each agent check its own screenshots,** with the shared Playwright script (`~/.agents/tools/shot.mjs`), which shoots desktop in Chromium and phones in WebKit, in every state and scroll stop the spec names. All eight fixed real defects this way. The orchestrator still looks at every shot, which caught one broken modal the agent missed.
+    - **Publishing works as planned:** each render as its own artifact, published from files with its media beside it (`publish_files`), plus one comparison page of screenshots linking to each. Tools and gotchas: `~/.agents/references/TOOLING.md`, "Design Review in claude.ai".
 
   + **How a funnel run actually executes** (answers to Sean's questions, 2026-12-02)
     - **Agents run in parallel.** The Workflow tool starts every agent in a `parallel()` call at once, up to its concurrency cap (about 16). The "N of 8" counter counts agents that have finished, not a queue.
@@ -231,6 +233,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.4.0** (2026-12-02) — The funnel hands its picks to Frontend Design (`FRONTEND_DESIGN.md`), which replaces the Claude Design pass. The shared shot script is `~/.agents/tools/shot.mjs`, and renders publish with `publish_files`.
 - **v2.3.0** (2026-12-02) — Calibration gains "How a funnel run actually executes": agents run in parallel, what the Workflow tool adds over the Agent tool, where per-run scripts live, why parallel agents can't avoid each other's choices, pitch-then-dedupe for variety without dictating, and free-choice convergence as a signal. Render prompts now point at `MOBILE_DESIGN.md` and carry the not-a-race, sub-delegate-checks line.
 - **v2.2.0** (2026-11-30) — Calibration gains lessons from a render-only run of 8 agents on one identical brief: identical briefs converge on structure as well as taste; a warning against trend fonts didn't prevent font convergence; render agents write to disk and return a small summary; agents check their own screenshots; publishing renders as artifacts with media in the `files` map works.
 - **v2.1.0** (2026-11-30) — Claude Design now lives in Claude, so "Who does what" is rewritten. Funnels still run in Claude Code with peer agents through the Workflow tool, and their renders can now be published as private artifacts (per-direction pages, one comparison page, or a Design canvas) so the human ranks and comments in claude.ai instead of opening local files. The Claude Design pass still never sees funnel specs or intermediate renders, now as a sequence rule rather than a tool limit. Added "Publishing renders as artifacts" to Calibration: the script and font host allowlist, blocked external images (project CDN media), the 16 MiB cap, and putting the allowed hosts in `STACK`. "How to run" points to Sean's standing yes for Workflow runs.
