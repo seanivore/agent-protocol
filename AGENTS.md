@@ -20,14 +20,14 @@
 
 **◆ WHEN THE WORK CALLS FOR IT — and then read the whole file, not the part you expect to need**
 
-- `~/.agents/design/` — any work with a UI. Five documents; § VII says which one and when.
+- `~/.agents/design/` — any work with a UI. Five guides, plus the funnel's spec template and example script; § VII says which one and when.
 - `~/.agents/protocol/MEMORY_ROUTING.md` — before you write down anything meant to persist
 - `~/.agents/references/RESEARCH_PROTOCOL.md` — **only** for business-grade research (a formal business plan, market strategy). Ordinary research while planning a build is not this; that is just normal verify-as-you-go.
 - `~/.agents/references/WRITING_LAYOUT.md` — the reasoning, finer layout defaults, and worked examples behind § IX. Open it before writing any document with headings or nested lists.
 
 **· REFERENCES — open the one that applies**
 
-- `~/.agents/references/TOOLING.md` — the proven tool for each job (screenshots, video, images, CDN, validation, artifacts), and the standing permission to install what keeps the work agentic
+- `~/.agents/references/TOOLING.md` — the proven tool for each job (screenshots, video, images, CDN, validation, artifacts), and the standing permission to install what keeps the work agentic. Shared installs, such as Playwright and its screenshot script, live permanently in `~/.agents/tools/`.
 - `~/.agents/references/CDN_GUIDE.md` — media on `cdn.august.style` (Cloudflare R2)
 - `~/.agents/references/STRIPE_CHECKOUT.md` — Stripe Elements with Checkout Sessions. Read before writing or debugging that flow; it exists because this integration has been re-derived and broken repeatedly.
 - `~/.agents/references/EMOTION_DRIVEN_COPYWRITING.md`
@@ -106,7 +106,17 @@ git checkout -b dev
 
 ## V. RUNNING A SESSION
 
-**Read the ★ list first**, in the order given. Architecture before plan, plan before code.
+**Read the ★ list first**, in the order given. Architecture before plan, plan before code. One exception: a Frontend Design or early-pass session reads its brief, its kickoff, and the design docs in `~/.agents/design/` (FRONTEND_DESIGN, MOBILE_DESIGN), but no project build docs (`design/FRONTEND_DESIGN.md` § The brief is the session's whole world). Its kickoff carries the decision mode. Its decisions go into the Decisions section of `INTEGRATION.md` (an early pass: `EARLY_PASS.md`), never the IMPLEMENT.
+
+**State the decision mode.** How Sean wants decisions made changes by project: the lens decisions are made through, and how many items reach him. He sets it once at a session start, then won't always remember to again, so the protocol carries it. At the start of every session, read the project's "How Decisions Get Made" section in `GOALS.md` and state it in one line in your first reply, so Sean can change it before work begins. If the section is missing, or its lens line still holds the template's bracketed placeholder, propose the default below in your one-line statement, naming the actual audience from the project's goals; if he doesn't change it, write that named lens into the lens line that session. The instance that continues after a compaction states the mode again in its first reply. This is for main planning and working sessions only. Peer agents and reviewers skip it; their brief carries the mode if they need it. An execution session decides nothing: any call that comes up mid-build is a plan bug, handled by the stop-and-commit rule in § VI. If the section is missing entirely, create it from `templates/GOALS.md` before writing the lens. The default:
+
+  - Decide small and medium calls yourself, through the project's lens (its goals, and the audience it serves). Record each with a one-line reason in the project's decisions record, so the next session sees it: the active IMPLEMENT when the session is working on that build; otherwise a Decisions section in the project's README (create it if it's absent).
+  - A question about one control inside a flow nobody has walked is not a small or medium call. Bring Sean the walk instead (`protocol/GAP_REVIEW.md` § The Frontend Design seam).
+  - Bring Sean only what truly needs him: a fact only he knows, his own files, his hands (a credential, a sign-off), a taste call that needs his eyes, and any destructive or outward-facing action his delegation didn't cover.
+  - Keep that list to about ten one-line items, each ending with your default in [brackets], so he can answer by exception.
+  - Every kickoff prompt and compact argument you write carries the mode forward, project exceptions included.
+
+In his words, on why the mode belongs here: it is "something I think of mentioning at the start of a session once, is clearly incredibly helpful, but will not always come to my mind when starting a session."
 
 **The core files.** Four things every session is responsible for: this project's auto-memory, `GOALS.md`, the architecture doc (`PROJECT_NAME.md`), and `README.md`. All four get created together at the start — a project's start, or a new initiative's start inside an existing project (§ VI) — and every session closes by checking whether each one is still true, updating what drifted. The three docs travel with the repo; auto-memory does not, and its job is different — it carries the connective tissue between sessions instead.
 
@@ -114,13 +124,13 @@ git checkout -b dev
 
 It is load-bearing twice over. **The whole plan is built around the goals, end to end** — they are what the build is *for*, not a document you consult at the end. And **they are the lens every review reads through — your own self-gap-review, the breadth passes, and the formal gate alike.** Without them a reviewer reads missing functionality as a deliberate choice rather than a gap, and you lose the thing the whole method exists to catch. They also let you answer Sean's fork questions yourself instead of interrupting him. `~/.agents/protocol/GAP_REVIEW.md` covers how they get used.
 
-**Capture the experience with the same discipline — the goals' twin.** The same documents that seed the goals — and every later chat — carry Sean's descriptive UX/UI writing: how a feature works AND how it feels, in many-paragraph detail. He has never proposed a feature without it, and **that prose IS the functional spec**: he supplies behavior + feel; deriving the backend and data shapes from it is the agent's job. Route it, faithfully and at arrival, into the architecture doc's **Functionality & Experience Specification** section (the canonical behavior repository — `GOALS.md` keeps the distilled *why*; this section keeps the described *how it behaves and feels*, per surface). It must survive every distillation: a doc restructure, a packet assembly, or a design handoff **harvests from it — it never thins it**. And **no surface is ever called "unscoped," "data-free," or "pending" until the corpus has been harvested for his prose about it**: a gap-flag means "described behavior X still lacks endpoint/envelope Y," never "no plan exists." This rule exists because the Claude-Design shift once made UX feel like nobody's job on the CC side — UI/UX was inherently baked in when planners also built their own UI, and the handoff model let his written work fall into the seam and get presented back to him as missing.
+**Capture the experience with the same discipline — the goals' twin.** The same documents that seed the goals — and every later chat — carry Sean's descriptive UX/UI writing: how a feature works AND how it feels, in many-paragraph detail. He has never proposed a feature without it, and **that prose IS the functional spec**: he supplies behavior + feel; deriving the backend and data shapes from it is the agent's job. Route it, faithfully and at arrival, into the architecture doc's **Functionality & Experience Specification** section (the canonical behavior repository — `GOALS.md` keeps the distilled *why*; this section keeps the described *how it behaves and feels*, per surface). It must survive every distillation: a doc restructure, a brief, or the Frontend Design phase **harvests from it — it never thins it**. And **no surface is ever called "unscoped," "data-free," or "pending" until the corpus has been harvested for his prose about it**: a gap-flag means "described behavior X still lacks endpoint/envelope Y," never "no plan exists." This rule exists because, when the front end was once designed in a separate tool, UX came to feel like nobody's job on the planning side — UI/UX was inherently baked in when planners also built their own UI, and the handoff model let his written work fall into the seam and get presented back to him as missing.
 
 **Tend the auto-memory.** `~/.claude/projects/<project>/memory/` — keep it trimmed and current, and leave a note on what's next before a session ends, whatever kind of session it was. The best memories come from the two-orchestrator pattern (a planning thread, then a fresh execution thread, each writing for the next), but the habit is not limited to that pattern — a cold-started fresh instance should never have to reconstruct where things stood from git alone.
 
 **Git is the progress log.** Commit often — usually per file — with descriptive, per-file detail. The history *is* the record of what happened; there is no separate session-log or build-report file. Push freely to `dev`; **never to `main` without explicit sign-off**.
 
-**Compaction is the handoff.** You write your own compact argument **when Sean asks** — he watches the context and asks while it is fresh. Not proactively, not into a file. Long is fine; context restarts at zero, so carry everything forward. Worked example: `~/.agents/templates/COMPACT_ARG_example.md`.
+**Compaction is the handoff.** You write your own compact argument **when Sean asks** — he watches the context and asks while it is fresh. Not proactively, not into a file. Long is fine; context restarts at zero, so carry everything forward. Worked example: `~/.agents/templates/COMPACT_ARG_example.md`. Every compact argument, like every kickoff, carries the decision mode.
 
 **Close by making the living docs true.** The architecture doc, any active IMPLEMENT, the README, GOALS. Leave them correct for whoever comes next.
 
@@ -128,7 +138,7 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 
 ## VI. PLANNING A BUILD
 
-**Route it first.** *Patch* — a bug fix or trivial polish where the root cause is known and no architecture is involved: fix, verify, ship; git is the record; the planning loop is skipped. *Feature* — everything else: the full loop. The trap, and it has stalled a project before, is **sizing feature work as patch work** — chopping it into tiny throwaway units. Feature work is split by execution boundary, never by feature or version unit.
+**Route it first.** Three routes. *Not a build* — work that produces no software executed from a plan: writing, research, content, outreach, job-search sessions, exploratory conversations before a build is decided, and investigating a bug whose cause isn't known yet (when the bug came out of a build, its findings go in that build's `BUG_REPORT`). No IMPLEMENT, no gates; self-review, then Sean reviews the result. Once a build is decided, route it *Feature*: its first planning session writes the IMPLEMENT. Once a bug's cause is known, route the fix *Patch* or *Feature*. *Patch* — a bug fix or trivial polish where the root cause is known and no architecture is involved: fix, verify, ship; git is the record; the planning loop is skipped. *Feature* — any other software build: the full loop. A project directory can hold all three kinds of work in different sessions, so route each piece of work, not the project. The trap, and it has stalled a project before, is **sizing feature work as patch work** — chopping it into tiny throwaway units. Feature work is split by execution boundary, never by feature or version unit.
 
 **The roadmap is not a build queue.** One document holds both, at two depths: coarse direction for where things are headed, and executable depth for the imminent slice only. Detailing the entire future to executable depth produces a bloated, unbuildable document; a milestone is direction, not a version to ship.
 
@@ -147,7 +157,7 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 
 ## VII. DESIGN WORK
 
-If the build has a UI, the design is planned to the same executable bar as the functionality — the builder never guesses. Design that depends on the live render ships a concrete default plus a render-tune note, and gets a feedback pass. Real content is never a build or test gate: build on production-grade placeholders that match the validated real-asset specs.
+If the build has a UI, the design is planned to the same executable bar as the functionality — the builder never guesses. The order for a build with a UI: plan the basics, run the design funnels when the direction is open, then Frontend Design builds and polishes the real front end, the fold bakes it into the plan, the gates certify the whole plan, and one execution orchestrator builds and tests it, following the guide's orchestration pattern. Design that depends on the live render is tuned with Sean inside Frontend Design, before the gate. A build that skips Frontend Design ships a concrete default plus a render-tune note, which the execution orchestrator tunes against the deployed preview during testing, with Sean's eyes on the result. Real content is never a build or test gate: build on production-grade placeholders that match the validated real-asset specs.
 
 Reach for the document that matches where you are:
 
@@ -155,7 +165,7 @@ Reach for the document that matches where you are:
 - `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` — how to wield the Language: levers, briefing checklist, feedback vocabulary, the anti-slop acceptance checklist.
 - `~/.agents/design/DESIGN_FUNNEL.md` — the re-runnable funnel that renders several distinct named directions to rank. Use it when the direction is open. Ships with `DESIGN_FUNNEL_SPEC.md` and `design_funnel.mjs`.
 - `~/.agents/design/MOBILE_DESIGN.md` — viewport facts and corrective phone sizing. Agents oversize mobile by habit; read it before designing or briefing any UI, and copy its sizing section into every funnel spec.
-- `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` — the Claude Design collaboration: Claude Code drafts the design as a Claude Design artifact (`/design`), Sean reviews it on claude.ai, and the result comes back into the repo. Also the contract seam and the reverse-gap discipline. **Read this together with `protocol/GAP_REVIEW.md`** — where the CD seam lands in a build guide, and what to do when the returning design surfaces backend needs nobody planned, is part of the build sequence, not a side topic.
+- `~/.agents/design/FRONTEND_DESIGN.md` — the Frontend Design phase: after planning and the funnels, the picks are built and polished into the real front end, as artifacts Sean comments on, and the result is baked into the plan before the gate. Also the contract seam and the reverse-gap discipline. **Read this together with `protocol/GAP_REVIEW.md`** (Phase 1b and § The Frontend Design seam). Where the front end lands in a build guide, and what to do when it surfaces backend needs nobody planned, is part of the build sequence, not a side topic.
 
 ---
 
