@@ -49,6 +49,11 @@ assets/docs/
 │   ├── REVERSE_GAPS.md               what the front end pushed beyond the contract
 │   ├── frontend/                     the approved front-end files, pinned by ADDENDUM_DESIGN
 │   └── archive/<version>/            a finished initiative's design work, moved here by the orchestrator before the next initiative writes to `design/`
+├── intake/                           Sean's feedback, saved byte-exact and ledgered (AGENTS.md § V); unversioned, kept standing
+│   └── <YYYY-MM-DD>/
+│       ├── SOURCE_<PREFIX>.md        each source exactly as he sent it
+│       ├── LEDGER.md                 one row per point, IDs <PREFIX>-NN
+│       └── CHECK_*.md                the cold checks: CHECK_LEDGER, CHECK_ROUTED, CHECK_PLAN
 ├── research/                         only for business-grade research
 ├── GOALS.md                          what the project is FOR — accumulating
 ├── PROJECT_NAME.md                   architecture, current state, pitfalls (renamed per project)
