@@ -44,6 +44,8 @@ Chosen from `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md`. This is what make
 
 - **Build target**: [e.g. vanilla HTML/CSS/JS, no framework/build; GSAP + ScrollTrigger + Lenis allowed]
 - **Non-negotiables**: [accessibility, prefers-reduced-motion, mobile-first, performance budget…]
+- **Phone sizing**: copy the "Size for Real Phones" section of `~/.agents/design/MOBILE_DESIGN.md` here verbatim. Agents oversize mobile by habit, and the spec must stand alone.
+- **Fonts**: no visible fallback face. Text settles or fades in once its face is ready.
 - **Published as artifacts**: [yes / no. If yes: scripts only from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/, unpkg.com, cdn.tailwindcss.com, code.jquery.com; fonts only from Google Fonts or inlined; no external images, so project media is embedded as data URIs; 16 MiB page cap]
 - (Match this to `STACK` in the script; the Engineering exec holds a hard veto on anything not buildable here.)
 

@@ -156,7 +156,7 @@ phase('R4 Render')
 const renderJobs = []
 for (const d of directions) for (const c of RENDER_CLUSTERS) renderJobs.push({ d, c })
 const renders = (await parallel(renderJobs.map(({ d, c }) => () =>
-  agent(`${readSpec}\n\nBuild to THIS named direction — build it faithfully and do NOT blend it with any other direction:\n${JSON.stringify(d)}\n\nProduce ONE self-contained HTML document (single inline <style>, ${STACK}) implementing: ${c.items}. Real press/hover/focus/state responses, mobile-first, reduced-motion support. It must open in a browser and look finished. Return only the HTML document.`,
+  agent(`${readSpec}\n\nBuild to THIS named direction — build it faithfully and do NOT blend it with any other direction:\n${JSON.stringify(d)}\n\nProduce ONE self-contained HTML document (single inline <style>, ${STACK}) implementing: ${c.items}. Real press/hover/focus/state responses, mobile-first at real phone sizes (the spec's phone sizing, from ~/.agents/design/MOBILE_DESIGN.md), reduced-motion support. It must open in a browser and look finished. You are not in a race: take the time, and sub-delegate checks (screenshots at 390 and 1440, a second look) to improve quality. Return only the HTML document.`,
     { label: `R4:${d.name}:${c.key}`, phase: 'R4 Render', model: MODELS.render })
     .then((html) => ({ direction: d.name, cluster: c.key, html })),
 ))).filter(Boolean)
