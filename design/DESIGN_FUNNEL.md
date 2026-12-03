@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.4.0 · **Last Updated**: 2026-12-02
+**Version**: v2.5.0 · **Last Updated**: 2026-12-02
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
@@ -59,6 +59,7 @@ Four rounds, run as a Workflow. ~two dozen agents; bounded; watch with `/workflo
 
   + After the run (the main loop does this, not the script)
     - save each render to its own file, then publish it as an artifact (or open it locally when it must load project media)
+    - **by default, publish one overview artifact for the run** (Sean, 2026-12-02: "It was great"): a comparison page with every render side by side, desktop and phone screenshots for each, each render's name, model, and key decisions, and a link to each render's own live artifact. Sean ranks from this page. Its source stays in the funnel folder (`compare.html`), and its link goes in the funnel's README. Example: round 1 of the portfolio funnel, `360-design/assets/docs/design/funnel-r1/`
     - rank the directions; sanity-check them against the raw corpus
     - fold the human's picks into the composite doc (`assets/docs/design/COMPOSITE.md`), naming which render each piece comes from, and distill the anchor (`tokens.css` plus `controls.html`); see Calibration
     - carry the composite doc and the anchor into Frontend Design (`~/.agents/design/FRONTEND_DESIGN.md`)
@@ -233,6 +234,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.5.0** (2026-12-02) — An overview artifact (a comparison page linking every render's artifact) is a default step after every funnel run.
 - **v2.4.0** (2026-12-02) — The funnel hands its picks to Frontend Design (`FRONTEND_DESIGN.md`), which replaces the Claude Design pass. The shared shot script is `~/.agents/tools/shot.mjs`, and renders publish with `publish_files`.
 - **v2.3.0** (2026-12-02) — Calibration gains "How a funnel run actually executes": agents run in parallel, what the Workflow tool adds over the Agent tool, where per-run scripts live, why parallel agents can't avoid each other's choices, pitch-then-dedupe for variety without dictating, and free-choice convergence as a signal. Render prompts now point at `MOBILE_DESIGN.md` and carry the not-a-race, sub-delegate-checks line.
 - **v2.2.0** (2026-11-30) — Calibration gains lessons from a render-only run of 8 agents on one identical brief: identical briefs converge on structure as well as taste; a warning against trend fonts didn't prevent font convergence; render agents write to disk and return a small summary; agents check their own screenshots; publishing renders as artifacts with media in the `files` map works.
