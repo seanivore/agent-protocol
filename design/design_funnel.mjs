@@ -1,7 +1,7 @@
 // Design funnel — reusable Workflow script. MULTI-DIRECTION BY DEFAULT.
 //
-// Run in a FRESH/compacted session:
-//   Workflow({ scriptPath: '.agents/_DESIGN/design_funnel.mjs' })
+// Copy this script into the project's funnel folder first, then run it in a FRESH/compacted session:
+//   Workflow({ scriptPath: '<project>/assets/docs/design/<funnel>/tools/<name>.workflow.js' })
 //
 // Portability: every agent reads the product spec from disk (SPEC_PATH), so a new or
 // compacted instance needs nothing from the prior conversation — just this scriptPath
@@ -11,11 +11,12 @@
 //   R1 research + pitch (web-grounded lenses) + compile
 //   R2 board debate (case -> critique -> rebuttal) — strengthens every direction, does NOT pick one
 //   R3 CURATE N distinct NAMED directions (kept separate — the old CEO "graft to one winner" is gone)
-//   R4 render EACH direction as real vanilla HTML — you rank directions, not slices of one winner
-// Returns { directions, renders, debate, corpus, pitches }.
+//   R4 render EACH direction as real vanilla HTML, written to RENDER_DIR — you rank directions, not slices of one winner
+// Returns { directions, renders, debate, corpus, pitches }. Each render is a small summary
+// { name, file, decisions, proposed_additions }; the HTML itself is on disk at `file`.
 //
-// Companion docs: .agents/_DESIGN/DESIGN_FUNNEL.md (how to run + author a spec),
-//                 .agents/_DESIGN/INTERACTIVE_DESIGN_LANGUAGE.md (the axes + named starts to diverge across).
+// Companion docs: ~/.agents/design/DESIGN_FUNNEL.md (how to run + author a spec),
+//                 ~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md (the axes + named starts to diverge across).
 
 export const meta = {
   name: 'design-funnel',
@@ -35,12 +36,14 @@ const STARTS = [                // named aesthetic starts to diverge across (fro
   // 'Cyber-Noir Terminal', 'Warm Naturalist Trail', 'Weight-not-Bounce Studio Slate',
 ]                               // leave empty to let R3 pick the N_DIRECTIONS most distinct directions itself
 const STACK = 'vanilla HTML/CSS/JS (no framework/build); GSAP + ScrollTrigger + Lenis allowed'
+const RENDER_DIR = 'assets/docs/design/funnel/renders' // where render agents write their HTML files
 
 const MODELS = {                // per-phase model override; undefined = inherit orchestrator. EFFORT always inherits.
   research: undefined,          // e.g. 'sonnet' for cheap, broad, web-grounded research
   debate: undefined,
   curate: undefined,            // e.g. 'opus' for the hardest synthesis
-  render: undefined,            // e.g. 'sonnet' — historically strong at design render; test per project
+  render: undefined,            // Opus or Fable. A first funnel on a new surface may use at most one Sonnet
+                                // render agent; a refinement funnel uses none (DESIGN_FUNNEL.md, "On which model")
 }
 // ────────────────────────────────────────────────────────────────────────────
 
@@ -152,13 +155,29 @@ const RENDER_CLUSTERS = [
   // { key: 'pieces', items: 'a content tile with a state tag, the state badge set, a card container' },
 ]
 
+// Render agents write their HTML to disk and return only this summary: a large HTML field in a
+// structured return has come back corrupted before (DESIGN_FUNNEL.md, Calibration).
+const RENDER_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['name', 'file', 'decisions', 'proposed_additions'],
+  properties: {
+    name: { type: 'string', description: 'the direction name' },
+    file: { type: 'string', description: 'the path of the HTML file you wrote' },
+    decisions: { type: 'string', description: 'faces, palette, layout, and signature moves, in a few lines' },
+    proposed_additions: { type: 'array', items: { type: 'string' }, description: 'UI you think the surface list is missing. You did NOT build these; empty if none' },
+  },
+}
+const fileSlug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 phase('R4 Render')
 const renderJobs = []
 for (const d of directions) for (const c of RENDER_CLUSTERS) renderJobs.push({ d, c })
-const renders = (await parallel(renderJobs.map(({ d, c }) => () =>
-  agent(`${readSpec}\n\nBuild to THIS named direction — build it faithfully and do NOT blend it with any other direction:\n${JSON.stringify(d)}\n\nProduce ONE self-contained HTML document (single inline <style>, ${STACK}) implementing: ${c.items}. Real press/hover/focus/state responses, mobile-first at real phone sizes (the spec's phone sizing, from ~/.agents/design/MOBILE_DESIGN.md), reduced-motion support. It must open in a browser and look finished. You are not in a race: take the time, and sub-delegate checks (screenshots at 390 and 1440, a second look) to improve quality. Return only the HTML document.`,
-    { label: `R4:${d.name}:${c.key}`, phase: 'R4 Render', model: MODELS.render })
-    .then((html) => ({ direction: d.name, cluster: c.key, html })),
-))).filter(Boolean)
+const renders = (await parallel(renderJobs.map(({ d, c }) => () => {
+  const file = `${RENDER_DIR}/${fileSlug(d.name)}-${c.key}.html`
+  return agent(`${readSpec}\n\nBuild to THIS named direction — build it faithfully and do NOT blend it with any other direction:\n${JSON.stringify(d)}\n\nWrite ONE self-contained HTML document (single inline <style>, ${STACK}) to ${file}, creating the folder if needed, implementing: ${c.items}. Real press/hover/focus/state responses, mobile-first at real phone sizes (the spec's phone sizing, from ~/.agents/design/MOBILE_DESIGN.md), reduced-motion support. It must open in a browser and look finished. The surface list is the whole surface: add no UI it doesn't name, and put anything you think is missing in proposed_additions instead. You are not in a race: take the time, and sub-delegate checks (screenshots at 390 and 1440, a second look) to improve quality. Check your shots with: node ~/.agents/tools/shot.mjs ${file} <dir> --engine chromium --sizes 1440x900,390x844 (judge glass and blur in Chromium; never drop backdrop-filter because Playwright WebKit can't paint it; don't run --engine safari, the orchestrator does that). Return only the summary per the schema, not the HTML.`,
+    { label: `R4:${d.name}:${c.key}`, phase: 'R4 Render', schema: RENDER_SCHEMA, model: MODELS.render })
+    .then((summary) => ({ direction: d.name, cluster: c.key, ...summary }))
+}))).filter(Boolean)
 
 return { directions, renders, debate: { cases, critiques, rebuttals }, corpus, pitches }
