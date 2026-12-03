@@ -280,7 +280,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - Sean walks it on claude.ai and comments where it goes wrong
   + The real deliverable is the divergences
     - every place the drawn flow needed something the brief did not have
-    - the orchestrator records them in `assets/docs/design/EARLY_PASS.md` and folds each into `data-flow.md` and the IMPLEMENT with a written disposition, then deepens, designs, and gates against the corrected picture
+    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, then deepens, designs, and gates against the corrected picture
     - they are not reverse gaps. `REVERSE_GAPS.md` holds only what the ordinary phase pushes beyond the declared contract.
 
 **Expect the plan to change, and do not read that as waste.** *"The need to fix plans already written feels like inefficiency but that is not the case."* A decision revised before code exists costs a paragraph. The same decision revised after the back end is built costs a rebuild. An agent that has just watched its careful work superseded by Sean's prose or a prototype is looking at the method succeeding.
@@ -298,7 +298,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - the funnel picks themselves: `assets/docs/design/COMPOSITE.md`, naming which render each piece comes from, with a screenshot of each picked piece in `reference/`, so the session never has to open a render
     - `reference/`: annotated screenshots and a LEGEND of keep and kill targets
   + **The session builds and publishes**
-    - the front-end files, written in `assets/docs/design/frontend/` and tagged
+    - the front-end files, written in `assets/docs/design/frontend/` and tagged. The approved `tokens.css` (and anything else from the anchor the front end loads) is copied into `frontend/` too, so it falls under the pin
     - published as an HTML artifact page (motion, flows) or a canvas (layout), private until shared
     - record each artifact's URL in `INTEGRATION.md`, so any later session can attach it
   + **Sean reviews on claude.ai, and the session polishes**
@@ -317,7 +317,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + The orchestrator runs the line-by-line trap hunt over every front-end file. Each back-end need it finds becomes a `REVERSE_GAPS.md` line.
   + Every reverse gap is disposed of in writing: folded into the IMPLEMENT (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
   + A large reverse gap means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
-  + The orchestrator writes `ADDENDUM_DESIGN` (GAP_REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, adds the wiring, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the fold's final commit), with the import tags deciding what ports. The build orders them by dependency, usually last, since they sit on the data layer.
+  + The orchestrator writes `ADDENDUM_DESIGN` (GAP_REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, adds the wiring, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before `ADDENDUM_DESIGN` is written), with the import tags deciding what ports. The build orders them by dependency, usually last, since they sit on the data layer.
   + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current.
   + Two breadth subagents run after the fold, and it bumps PATCH.
   + Then GAP_REVIEW Phase 2 opens on the whole plan, front end included.
@@ -326,7 +326,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
 
   + **Before the build,** a fold that would change an approved front-end file goes back to this session as a small pass, and Sean re-approves the changed surfaces (GAP_REVIEW § The Frontend Design seam). The orchestrator never edits approved files inline. Updating `data-flow.md` to record what the approved front end already needs is part of the fold and needs no re-approval.
   + **During the build,** a gap is a plan bug, handled by GAP_REVIEW's rule: the executor stops and commits it, and the orchestrator folds it. If the fix needs an approved front-end file to change, that one change gets a narrow pass on the named files, with Sean's re-approval and a re-pin.
-  + **In testing,** a bug is fixed in code, against the approved front-end files.
+  + **In testing,** a bug is fixed in code. The build has ported the front end by then, so the app's files are the live copy; the fix goes in the build's `BUG_REPORT`, and no re-pin is needed.
   + **After the build ships,** a later polish round is a new initiative: its own Phase 1b, fold, and gates.
 
 ---
