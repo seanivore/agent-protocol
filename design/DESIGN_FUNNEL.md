@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.5.0 · **Last Updated**: 2026-12-02
+**Version**: v2.6.0 · **Last Updated**: 2026-12-03
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
@@ -60,6 +60,7 @@ Four rounds, run as a Workflow. ~two dozen agents; bounded; watch with `/workflo
   + After the run (the main loop does this, not the script)
     - save each render to its own file, then publish it as an artifact (or open it locally when it must load project media)
     - **by default, publish one overview artifact for the run** (Sean, 2026-12-02: "It was great"): a comparison page with every render side by side, desktop and phone screenshots for each, each render's name, model, and key decisions, and a link to each render's own live artifact. Sean ranks from this page. Its source stays in the funnel folder (`compare.html`), and its link goes in the funnel's README. Example: round 1 of the portfolio funnel, `360-design/assets/docs/design/funnel-r1/`
+    - **check the finalists in real Safari, in one batched pass:** `node ~/.agents/tools/shot.mjs <render> <dir> --engine safari --sizes 1440x900,390x844` for each finalist, one after another, run in the background (`run_in_background`). Safari allows one session at a time and drives a visible window, so render agents never run it; they judge glass in Chromium. Add the Safari shots to the overview page.
     - rank the directions; sanity-check them against the raw corpus
     - fold the human's picks into the composite doc (`assets/docs/design/COMPOSITE.md`), naming which render each piece comes from, and distill the anchor (`tokens.css` plus `controls.html`); see Calibration
     - carry the composite doc and the anchor into Frontend Design (`~/.agents/design/FRONTEND_DESIGN.md`)
@@ -94,9 +95,9 @@ Peer agents inherit the orchestrator's model and effort by default. What you can
     - inside a Workflow script you can pass `agent(prompt, { effort: 'low' })` for cheap mechanical stages
     - a classic Agent-tool subagent inherits the session effort — you change its model, not its effort
 
-  + **On which model is "best" for design — test, don't assume**
-    - the retired swarm notes say only "Opus 4.5 or Sonnet, both good, want to experiment more" — there is no recorded finding that one beats the other
-    - so treat model choice as a real, experiment-worthy lever per phase (e.g. try Sonnet on the render round one run, compare), not a settled rule
+  + **On which model is "best" for design**
+    - **Render agents in a refinement funnel (a later funnel on a surface already funneled): Opus and Fable only.** A first funnel on a new surface: at most one Sonnet render agent. Process rounds (research, debate) may still use Sonnet. (Sean, 2026-12-03, after the portfolio's funnels: "Seems like Sonnet is not keeping up.")
+    - record, in the funnel folder's README, which model's render was picked, so the rule keeps learning. No scorecard beyond that. Promote a summary into Calibration here only when a pattern holds across funnels.
 
 ---
 
@@ -120,8 +121,26 @@ Peer agents inherit the orchestrator's model and effort by default. What you can
     - default: no — keep the spec self-contained, so embed the concrete meaning of any named start or axis term the spec uses, not just its name (a lens agent should not have to go read a dictionary to render faithfully)
     - option: if you would rather reference than embed, tell the agents in the spec they may read `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` for the vocabulary — but the spec must still stand alone
 
-  + Keep the current UI out of it
-    - do not feed the design agents the current-state screenshots — they design to the requirements, not the existing mess (keep those as your own reference)
+  + Know whether the funnel explores or adapts
+    - every spec says which, in § 1 of the template ("Adapting or exploring"), first funnel included
+    - **Exploring** a new look: keep the current UI out of it. Don't feed agents current-state screenshots; they design to the requirements, not the existing mess (keep those as your own reference).
+    - **Adapting a design the human already likes** (a level-up, not a new aesthetic): the current design IS the base. Give agents its code (the CSS and markup), not screenshots, and name the polished pieces to keep exactly. In the portfolio's header and nav round, agents built from scratch and drifted from a look Sean called "already styled to polished perfection".
+
+  + State each request's purpose before its specifics
+    - the human's prose carries a goal and, often, estimated numbers. Write the goal first, quoted, then the numbers marked as estimates. Agents can judge a goal ("not overly symmetrical or centered") by looking; they can't tell when an estimated number is wrong.
+    - when the human's feedback came through an intake ledger (`AGENTS.md` § V), cite the ledger IDs beside each request so a reviewer can trace it.
+
+  + Carry the settled voice into every spec
+    - once any funnel in this initiative has picks, every later spec in it carries a **Settled Voice** block: the composite decisions so far, quoted; the human's own description of the voice, quoted (for the portfolio: "the formal, fine but sturdy aesthetic voice … something that gradients and fades completely change"); and the existing pieces to keep exactly, with their code.
+    - the exception is a departure the human asked for, such as a funnel meant to move away from the current look. Then the block states the departure, in the human's words, and what still stays. A new initiative starts without a settled voice, since its predecessor's design work is archived (`protocol/GAP_REVIEW.md` Phase 1, step 3), unless it keeps the look.
+    - file lists alone don't carry a voice. Without the quoted description, funnels A and B on the portfolio each spoke in their own voice. Sean asked that every funnel speak in the same voice "so that the funnel variation that we end up with is not irrelelvant [sic] for the picture we're already imagining."
+
+  + No silent additions
+    - the spec's surface list is the whole surface. A render adds no UI the list doesn't name: no counters, badges, extra controls, or decorative marks. An agent that thinks something is missing returns it in a `proposed_additions` field instead.
+    - in the portfolio header round, unrequested play buttons, entry counts, and dashes beside labels each cost a correction.
+
+  + Cold-check the spec before launch
+    - a spec is where the human's words get translated into instructions, which is where drift happens. Before any render agent launches, a clean agent reads the spec against the human's feedback (or its ledger) for anything missing, flipped, or stripped of its purpose, and the findings are folded first.
 
 
 ### Orchestrator compacts, then activates
@@ -204,7 +223,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
     - **An identical brief converges on structure, not only on taste.** All eight renders used the same layout: one wide lead tile, a 2×2 grid, then the repo band. The variety landed in the details: press feedback, tab treatment, type pairing, and modal layout. That's right when execution is what's being judged. When structure is open too, seed distinct layouts on purpose.
     - **Warning agents off trend picks isn't enough.** The brief named the font-convergence problem from an earlier funnel, and six of eight still chose the same title face. To get type variety, assign a face per agent, or give each one a different starting constraint.
     - **Render agents write their HTML to disk and return only a small summary** (name, faces, decisions, sources). A large HTML field in a structured return has come back corrupted before, and a file can be screenshot-checked by the agent itself.
-    - **Have each agent check its own screenshots,** with the shared Playwright script (`~/.agents/tools/shot.mjs`), which shoots desktop in Chromium and phones in WebKit, in every state and scroll stop the spec names. All eight fixed real defects this way. The orchestrator still looks at every shot, which caught one broken modal the agent missed.
+    - **Have each agent check its own screenshots,** with the shared Playwright script (`~/.agents/tools/shot.mjs`), which shoots desktop in Chromium and phones in WebKit, in every state and scroll stop the spec names. WebKit paints no `backdrop-filter`: judge phone glass from `--engine chromium --sizes 390x844`. All eight fixed real defects this way. The orchestrator still looks at every shot, which caught one broken modal the agent missed.
     - **Publishing works as planned:** each render as its own artifact, published from files with its media beside it (`publish_files`), plus one comparison page of screenshots linking to each. Tools and gotchas: `~/.agents/references/TOOLING.md`, "Design Review in claude.ai".
 
   + **How a funnel run actually executes** (answers to Sean's questions, 2026-12-02)
@@ -227,6 +246,12 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
       This keeps free choice and spends very little.
     - **Free-choice convergence is a signal.** When agents choose freely and land in the same place, record it: it may mean the choice fits. Force spread only on the axes the human wants explored. Dictating choices up front throws that signal away, and then needs its own rules to stop duplicates.
 
+  + **Lessons from the portfolio's header and nav rounds** (funnels A and B, 2026-12-02; 6 agents each, 2 Opus, 2 Fable, 2 Sonnet)
+    - **A test tool's gap became a design decision.** Every header agent dropped CSS `backdrop-filter` because Playwright's WebKit painted no blur, and rebuilt the frost on canvas instead. Real Safari renders it fine. The canvas versions then broke after sitting idle for hours. Render agents now judge glass and blur in Chromium, and the orchestrator checks the finalists in real Safari ("After the run"). Tell agents a test tool's gap is never a reason to drop the platform's standard technique (`references/TOOLING.md`).
+    - **Build with the platform.** For a design portfolio, a jerry-rigged effect is itself a flaw. Prefer the standard CSS technique, and accept a workaround only with a verified failure in a real browser.
+    - **Soak the finalists.** A render that looks right at load can fail after hours. The orchestrator soaks one finalist at a time, at one size, in the background: `node ~/.agents/tools/shot.mjs <render> <dir> --engine safari --sizes 1440x900 --soak 120`. It keeps the page open, minimizing and restoring the window, then shoots it again. Each extra size or state adds another full soak, and a soak holds the only Safari session the whole time.
+    - **Picks by model:** round 1 (tiles and modal), the base came from Fable, and structure pieces from Sonnet. Funnel A (header), the best was Opus. Funnel B (nav bar), the best was Opus, with a Fable render the smoothest; both Sonnet renders were weakest.
+
   + **Rendered samples are non-negotiable**
     - a design-snob client cannot judge a direction from prose; a "peer-agent brainstorm" that returns *text concepts* misses the entire point. The funnel earns its cost precisely because it **renders**.
 
@@ -234,6 +259,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.6.0** (2026-12-03) — From the portfolio's header and nav review. Authoring a spec gains: explore versus adapt, stated in every spec (an adapting funnel gets the current design's code as its base), purpose before specifics, the Settled Voice block (scoped to the initiative, with a stated-departure exception), no silent additions (`proposed_additions`), and a cold check of the spec before launch. Models: render agents in a refinement funnel are Opus and Fable only, a first funnel has at most one Sonnet render agent, and picks are logged in the funnel's README. "After the run" gains one batched, backgrounded real-Safari pass over the finalists, run by the orchestrator; render agents judge glass in Chromium. Calibration gains the header and nav lessons: a test tool's gap became a design decision, build with the platform, soak the finalists (one size, in the background), and picks by model.
 - **v2.5.0** (2026-12-02) — An overview artifact (a comparison page linking every render's artifact) is a default step after every funnel run.
 - **v2.4.0** (2026-12-02) — The funnel hands its picks to Frontend Design (`FRONTEND_DESIGN.md`), which replaces the Claude Design pass. The shared shot script is `~/.agents/tools/shot.mjs`, and renders publish with `publish_files`.
 - **v2.3.0** (2026-12-02) — Calibration gains "How a funnel run actually executes": agents run in parallel, what the Workflow tool adds over the Agent tool, where per-run scripts live, why parallel agents can't avoid each other's choices, pitch-then-dedupe for variety without dictating, and free-choice convergence as a signal. Render prompts now point at `MOBILE_DESIGN.md` and carry the not-a-race, sub-delegate-checks line.
