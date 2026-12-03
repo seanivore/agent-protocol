@@ -9,3 +9,6 @@ skills/
 # Temporary probe directories (filesystem rename test, 2026-07-28)
 new-file-yay-2026-07-18/
 human_things/
+
+# Shared tool installs (tools/package.json pins them; install once per machine)
+tools/node_modules/

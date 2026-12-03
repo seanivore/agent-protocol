@@ -1,0 +1,9 @@
+{
+  "name": "agents-tools",
+  "private": true,
+  "description": "Shared tools for agent sessions. Install once: npm ci --prefix ~/.agents/tools && npx --prefix ~/.agents/tools playwright install chromium webkit",
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}
