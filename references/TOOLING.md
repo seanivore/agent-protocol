@@ -64,7 +64,7 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
 ### Design Review in claude.ai
 
-  + **The artifact tools** (the `claude-artifacts` MCP server) publish pages as private artifacts Sean views and comments on. They replaced the earlier `Artifact` tool.
+  + **The artifact tools** (the `claude-artifacts` MCP server) publish pages as private artifacts Sean views and comments on. They replaced the earlier `Artifact` tool: if a session still lists `Artifact`, use the `claude-artifacts` tools anyway.
     - **Read `guide` (topic `pages`) before the first publish of a session.** It holds the server's current rules.
     - **Publish from files with `publish_files`:** each file with its served path (`as`) and its absolute `path`. The page is `index.html`; media go beside it and load by relative path.
     - **A page is one complete document,** beginning with `<!DOCTYPE html>`. Don't strip the doctype or the `html`, `head`, and `body` tags (that was the old tool's rule).
