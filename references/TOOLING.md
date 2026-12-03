@@ -1,6 +1,6 @@
 # Tooling Ledger
 
-**Version**: v1.0.0 · **Last Updated**: 2026-11-30
+**Version**: v1.1.0 · **Last Updated**: 2026-12-02
 **Purpose**: the tools that have proven out on this machine, one per job, with the gotcha each one taught us. Reach here first. Look for something new only when no entry covers the job, or the listed tool fell short.
 
 ---
@@ -13,24 +13,27 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
     - Use the listed tool for its job.
     - Look further only when there's no entry, the entry failed, or a clearly better tool has appeared. Check current docs; training data is dated.
   + **When a new tool proves out,** it replaces the old entry rather than sitting beside it. Record what made it better. This keeps the ledger a set of preferences instead of a pile.
-  + **Keep installs scoped:**
-    - prefer a project-local or scratch install (`npm i` in a scratch folder, `uv run --with`) over a global one;
-    - a global install is fine for a tool that recurs across projects (everything below).
+  + **Keep installs scoped, and permanent when they recur:**
+    - a one-off dependency goes in a project-local install or `uv run --with`;
+    - a tool that recurs across sessions or projects gets a permanent home: a global install, or `~/.agents/tools/` for Node tools (its `package.json` pins them, and `node_modules/` is git-ignored);
+    - never install a recurring tool in a session scratchpad. A restart wipes it, and the next session reinstalls it.
   + **Never** install anything that needs Sean's credentials without telling him, and never put a key in a command line or a file in a repo.
 
 ## By Job
 
 ### Screenshots, Recordings, and Driving a Page
 
-  + **Playwright** (Node), installed per task in a scratch folder: `npm i playwright`.
-    - Point `executablePath` at the cached Chrome for Testing: `~/Library/Caches/ms-playwright/chromium-<rev>/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`. Use the highest `<rev>` present.
-    - Use it for exact viewports (1440×900, 390×844), full-page shots, `recordVideo`, and console and failed-request logs.
+  + **Playwright** (Node), installed permanently in `~/.agents/tools/` with its Chromium and WebKit browsers.
+    - If `~/.agents/tools/node_modules` is missing (a new machine), install once: `npm ci --prefix ~/.agents/tools && npx --prefix ~/.agents/tools playwright install chromium webkit`.
+    - **The shot script:** `node ~/.agents/tools/shot.mjs <html|url> <outdir> [--sizes 1440x900,390x844] [--states ",#ai"] [--scroll 0,0.5,1] [--full] [--reduced] [--engine chromium|webkit]`. Its header documents every option. Copy it or extend it; don't rewrite it.
+    - **Phone sizes (width 600 or less) shoot in WebKit, wider sizes in Chromium.** iPhone Safari is the phone target, and glass, `backdrop-filter`, and scroll-driven animations differ most there.
+    - A script that imports Playwright resolves it from its own folder, so a new script that needs it lives in `~/.agents/tools/`, or imports it by absolute path.
+    - Use it for exact viewports, full-page shots, scroll stops, reduced motion, `recordVideo`, and console and failed-request logs.
     - Gotchas:
       - Claude-in-Chrome can't set an exact viewport, so recordings and design checks use Playwright.
       - Image-heavy pages tear in `recordVideo`; build those videos from per-frame screenshots.
       - A single Google Fonts request can fail with a connection reset on one shot. Reshoot before calling the page broken.
   + **Claude-in-Chrome:** for interactive checks on a live or preview URL, where its own Chrome and the console readers help.
-  + **A reusable shot script:** `360-design/assets/docs/design/funnel-r1/tools/shot.mjs` saves desktop and mobile, with a hash state, and logs errors. Copy it instead of rewriting it.
 
 ### Video
 
@@ -61,11 +64,16 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
 ### Design Review in claude.ai
 
-  + **The `Artifact` tool:** publishes renders as private pages Sean views and comments on.
-    - **Media goes in the `files` map** (relative paths), not data URIs. Confirmed 2026-11-30: published files list with their types and load in the page.
-    - **The page skeleton adds its own doctype, `html`, `head`, and `body`.** Strip those from a full-document render before publishing.
-    - **Give each copy its own `<title>`;** renders built from one brief often share one.
-    - **Script:** `360-design/assets/docs/design/funnel-r1/tools/prep.py`.
+  + **The artifact tools** (the `claude-artifacts` MCP server) publish pages as private artifacts Sean views and comments on. They replaced the earlier `Artifact` tool.
+    - **Read `guide` (topic `pages`) before the first publish of a session.** It holds the server's current rules.
+    - **Publish from files with `publish_files`:** each file with its served path (`as`) and its absolute `path`. The page is `index.html`; media go beside it and load by relative path.
+    - **A page is one complete document,** beginning with `<!DOCTYPE html>`. Don't strip the doctype or the `html`, `head`, and `body` tags (that was the old tool's rule).
+    - **Fonts:** Google Fonts, or `@font-face` data URIs. A brand face goes in a stylesheet of data URIs that ships as one of the page's own files.
+    - **Hashes:** only a plain `#name` passes between the artifact's URL and the page. Name states like `#ai`, never `#tag=ai` or `#/path`.
+    - **Give each page its own `<title>`,** and pass the same words as `title`. Renders built from one brief often share one.
+    - **The sandbox refuses** `alert`, `window.open` for most viewers, downloads, and iframes of other sites. `mailto:` links fail for many viewers, so show the address as text too.
+    - **Media confirmed 2026-11-30:** images and video served as the page's own files load in the page.
+    - **Round 1's prep script** (`360-design/assets/docs/design/funnel-r1/tools/prep.py`) was written for the old tool and strips the doctype. Don't reuse that step.
 
 ### Python
 
@@ -75,4 +83,5 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
 ## Changelog
 
+  - **v1.1.0** (2026-12-02): Playwright gets a permanent home in `~/.agents/tools/` with a general `shot.mjs` (WebKit for phones), after the scratchpad install was lost to a restart twice. The `claude-artifacts` MCP tools replace the `Artifact` tool: full documents, `publish_files`, plain `#name` hashes.
   - **v1.0.0** (2026-11-30): first version, from the portfolio rebuild sessions, prompted by Sean's note that the install-what-you-need permission kept that work moving, and that learned preferences should travel with it.
