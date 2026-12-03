@@ -2,6 +2,8 @@
 
 What to call a file, what number to give it, where it goes, and which files get kept forever versus renamed forward. Read this before creating any document in a project.
 
+**Scope of the versioning:** build documents only (`AGENTS.md` § VI: *Feature* and *Patch* work). Work that is not a build (copy, research, outreach, job-search sessions) is unversioned: plain descriptive filenames, no `vX_X_X_` prefix, and no version bumps.
+
 ---
 
 ## Where things live
@@ -19,7 +21,8 @@ assets/docs/
 │   │   ├── v1_0_1_FEEDBACK.md        Sean's review of it
 │   │   └── v1_0_1_IMPLEMENT.md       feedback folded in
 │   ├── v1_1/                         deepening sessions
-│   ├── v1_2/                         formal gate opens — addendums split out, prompts generated
+│   │   └── v1_1_4_ADDENDUM_DESIGN.md  a build with Frontend Design: written at its fold, before the gate
+│   ├── v1_2/                         formal gate opens — remaining addendums split out, prompts generated
 │   │   ├── v1_2_0_IMPLEMENT.md
 │   │   ├── v1_2_0_ADDENDUM_DESIGN.md
 │   │   ├── v1_2_0_ADDENDUM_TESTING.md
@@ -35,6 +38,16 @@ assets/docs/
 │   │   └── v1_4_1_BUG_REPORT.md      bugs found after the build
 │   └── v2_0/
 │       └── FUTURE_*.md               good ideas caught in the moment
+├── design/                           a build with a front end; unversioned working files (FRONTEND_DESIGN.md)
+│   ├── data-flow.md                  the data contract, declared in Phase 1
+│   ├── DESIGN_FUNNEL_SPEC.md         a funnel's spec; its renders, tools, and README in a folder per funnel
+│   ├── COMPOSITE.md                  the human's funnel picks, by render
+│   ├── tokens.css, controls.html     the anchor, distilled from the funnel picks
+│   ├── EARLY_PASS.md                 findings from an early pass, if one ran
+│   ├── brief.md, INTEGRATION.md      Frontend Design's brief and surface-to-file map
+│   ├── REVERSE_GAPS.md               what the front end pushed beyond the contract
+│   ├── frontend/                     the approved front-end files, pinned by ADDENDUM_DESIGN
+│   └── archive/<version>/            a finished initiative's set, moved here by the orchestrator at the next initiative's Phase 1 step 3
 ├── research/                         only for business-grade research
 ├── GOALS.md                          what the project is FOR — accumulating
 ├── PROJECT_NAME.md                   architecture, current state, pitfalls (renamed per project)
@@ -60,7 +73,7 @@ assets/docs/
 - `v1_0_0_GAP_REVIEW_{A,B,C,D}.md` — one per pass, kept standing
 - `_RATIONALE.md`, `_KICKOFF_PROMPT.md` — written at the end, no version in the name
 
-**Anything else** follows the same shape, using the version number to place it in the development cycle: `v4_0_7_GPT_SCHEMA.txt`, `v0_2_1_CD_DESCRIBE_PROMPT.md`, `v4_0_9_CD_HANDOFF.md`.
+**Anything else** follows the same shape, using the version number to place it in the development cycle: `v4_0_7_GPT_SCHEMA.txt`, `v0_2_1_CONCEPT_NOTES.md`. The Frontend Design set in `design/` is the exception: its files are unversioned working files, pinned by commit from `ADDENDUM_DESIGN`.
 
 ---
 
