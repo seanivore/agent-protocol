@@ -19,6 +19,16 @@
 - **Product**: [one line — what it is]
 - **Primary user + context**: [who, on what device, doing what — e.g. "a maker on a phone in the studio"]
 - **The job**: [the single thing a visitor/user must be able to feel or do]
+- **Adapting or exploring** (required in every spec, the first funnel included): [adapting an existing design: name its code as the base, attached byte-exact / exploring a new look: say so]
+
+## 1b. Settled voice (required once any funnel in this initiative has picks)
+
+<!-- See DESIGN_FUNNEL.md, "Carry the settled voice into every spec". Quote; don't summarize. If the owner asked this funnel to depart from the voice, fill "Departure" and keep only what still stays below it. -->
+
+- **The voice, in the owner's words**: [quote their description of the decided look]
+- **Decided so far**: [the composite picks from earlier funnels, quoted, with the render each came from]
+- **Keep exactly**: [the existing polished pieces, with their code attached byte-exact]
+- **Departure** (only if the owner asked for one): [what this funnel moves away from, in the owner's words, and what still stays]
 
 ## 2. The bar — the design direction to diverge across
 
@@ -57,7 +67,9 @@ Chosen from `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md`. This is what make
 
 ## 5. Functional / content requirements
 
-- [Requirement 1 — what each surface must do or say]
+<!-- For each requirement, state its purpose first, quoting the owner, then the specifics. Mark any number the owner hedged as an estimate. Cite feedback or ledger IDs where they exist. -->
+
+- [Requirement 1 — its purpose, then what each surface must do or say]
 - [Requirement 2]
 - [Requirement 3…]
 
@@ -69,6 +81,8 @@ Chosen from `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md`. This is what make
 
 - The funnel returns **N distinct named directions**, each rendered as self-contained HTML that opens in a browser.
 - [Name the render targets — the primary surface + which signature components each direction must show.]
+- **The surface list is the whole surface.** Add no UI it doesn't name (no counters, badges, extra controls, decorative marks). Return anything you think is missing in the `proposed_additions` field instead.
+- **Verify glass, blur, and blend effects in Chromium,** phones included: `node ~/.agents/tools/shot.mjs <file> <dir> --engine chromium --sizes 1440x900,390x844`. Playwright WebKit doesn't paint `backdrop-filter`. Never drop `backdrop-filter` or another standard technique because a test tool can't show it. Don't run `--engine safari`; the orchestrator checks every finalist in real Safari after the run.
 
 ## 8. Success criteria
 
