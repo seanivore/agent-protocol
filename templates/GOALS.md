@@ -34,7 +34,7 @@ A gap review's job includes **finding the capabilities and connections the plan 
 Every main session states this in one line in its first reply, so Sean can change it (`~/.agents/AGENTS.md` § V, "State the decision mode"). Every kickoff prompt and compact argument carries it forward, exceptions included.
 
 - **The lens:** [whose eyes small and medium calls are made through. Examples: a hiring manager's, the client's customers', the store owner's on a phone.]
-- **What reaches Sean:** a fact only he knows, his own files, his hands (a credential, a sign-off), a taste call that needs his eyes, and any destructive or outward-facing action his delegation didn't cover. Everything else is decided, with a one-line reason in the decisions record: the active IMPLEMENT when the session is working on that build; otherwise a Decisions section in the project's README (create it if it's absent).
+- **What reaches Sean:** a fact only he knows, his own files, his hands (a credential, a sign-off), a taste call that needs his eyes, and any destructive or outward-facing action his delegation didn't cover. Everything else is decided, with a one-line reason in the decisions record: the active IMPLEMENT when the session is working on that build; a Frontend Design session's `INTEGRATION.md` (an early pass: `EARLY_PASS.md`); otherwise a Decisions section in the project's README (create it if it's absent).
 - **Not a small or medium call:** a question about one control inside a flow nobody has walked. Bring Sean the walk instead.
 - **The list:** about ten one-line items, each ending with the agent's default in square brackets, so he can answer by exception.
 - **Exceptions for this project:** none yet. (For example: "design renders always need his eyes.")
