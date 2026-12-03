@@ -132,7 +132,7 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 
 **Compaction is the handoff.** You write your own compact argument **when Sean asks** — he watches the context and asks while it is fresh — and at the round boundaries `protocol/GAP_REVIEW.md` § Orchestrator hygiene names for the gap-review loop. Otherwise not proactively, and never into a file. Long is fine; context restarts at zero, so carry everything forward. Worked example: `~/.agents/templates/COMPACT_ARG_example.md`. Every compact argument, like every kickoff, carries the decision mode.
 
-**Close by making the living docs true.** The architecture doc, any active IMPLEMENT, the README, GOALS. Leave them correct for whoever comes next.
+**Close by making the living docs true.** The architecture doc, any active IMPLEMENT, the README, GOALS. Leave them correct for whoever comes next. Two kinds of session close differently. An execution session commits its progress and any stop, and leaves the plan and the architecture doc alone; a fresh agent brings the architecture doc current after execution (`protocol/GAP_REVIEW.md` § After execution). A design session's close is in the ★-list exception above.
 
 ---
 
