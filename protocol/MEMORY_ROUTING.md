@@ -18,6 +18,8 @@ Route by two questions: **who needs this**, and **does it have to travel** — t
 
 **`<project>/assets/docs/GOALS.md` — what the project is for.** Accumulating, never written once. The plan is built around it and every review reads through it.
 
+**`<project>/assets/docs/intake/<YYYY-MM-DD>/` — Sean's words as he sent them.** Feedback with more than a few points, saved byte-exact, with its ledger and cold checks (`AGENTS.md` § V). Kept standing. The ledger routes each point to its tier; the intake folder holds the source, never the decision.
+
 **Git history — what actually happened.** Frequent, descriptive, per-file commits. There is no session log, no build report, no completion write-up. If you want a future agent to know a change was made and why, that is what the commit message is for.
 
 ---
