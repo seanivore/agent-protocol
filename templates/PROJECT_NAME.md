@@ -338,7 +338,7 @@ RESULT OF FLOW AND ENDPOINT OF DATA TRANSFORMATION
 
 ## Design System & Styling
 
-*(The tokens here are what Frontend Design and Claude's artifact design skill should match. Keep them current, or point to the theme file that holds them, such as `tokens.css`. Record the link of any design artifact that shows this project's surfaces, and the commit it was last published from. A React project that syncs a Design System artifact with `/design-sync` also commits `.design-sync/artifact.json` and records that link here. See `~/.agents/design/FRONTEND_DESIGN.md`.)*
+*(The tokens here are the project's record of its design system; Frontend Design itself works from the `tokens.css` in its brief, and Claude's artifact design skill looks here or in that theme file. Keep them current, or point to the theme file that holds them, such as `tokens.css`. Record the link of any design artifact that shows this project's surfaces, and the commit it was last published from. A React project that syncs a Design System artifact with `/design-sync` also commits `.design-sync/artifact.json` and records that link here. See `~/.agents/design/FRONTEND_DESIGN.md`.)*
 
 ### Color Scheme
 
