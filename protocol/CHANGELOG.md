@@ -6,6 +6,17 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.10.0 — 2026-12-02 — Mobile sizing and how funnels execute
+
+**Why**: Sean's review of a design funnel found every render oversized on phones (a habit across agents), and asked how funnel runs actually execute: parallel or sequential, what the Workflow tool adds, and how to get variety without dictating.
+
+**What changed**
+  - `design/MOBILE_DESIGN.md` (new, v1.0.0): Sean's Apple UI measurement notes, polished to their objective content, plus a corrective "Size for Real Phones" section measured from a tested live build and a news site on an iPhone.
+  - `design/DESIGN_FUNNEL.md` v2.3.0: how funnel runs execute, pitch-then-dedupe, and free-choice convergence as a signal.
+  - `design/DESIGN_FUNNEL_SPEC.md`: § 3 requires the phone-sizing section and no visible fallback font.
+  - `design/design_funnel.mjs`: the render prompt points at the mobile doc and says "you are not in a race; sub-delegate checks".
+  - `AGENTS.md`: § I counts five design documents, and § VII lists `MOBILE_DESIGN.md`.
+
 ## v5.9.0 — 2026-11-30 — A tools ledger and a standing yes to install
 
 **Why**: Sean noted that the portfolio rebuild kept moving because agents could find, install, and use whatever tool kept the work agentic (headless Chrome, video and image tools, the R2 CLI). He also noted that a bare permission line, with nothing learned attached, tends to produce redundant installs and no preferences over time.
