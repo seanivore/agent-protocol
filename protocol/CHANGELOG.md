@@ -15,6 +15,7 @@ Version numbers here track the protocol itself, not any project.
 **Why (voice)**: two parallel funnels each spoke in their own voice instead of the one already decided, and added UI nobody asked for. A rule from an exploring funnel ("keep the current UI out of it") had starved an adapting funnel of the design it was meant to level up.
 
 **What changed**
+  + `AGENTS.md` § V: a large intake hands its work to a fresh session, through a cold-checked `NEXT_SESSION.md` handoff and a kickoff, and the session says so at its start (Sean: "just get everything set up helping give a new agent clean context to execute").
   + `AGENTS.md` § V: "Ledger his notes before you plan from them":
     - his words are saved byte-exact first, in `assets/docs/intake/<YYYY-MM-DD>/` (`SOURCE_<PREFIX>.md`, `LEDGER.md` with IDs `<PREFIX>-NN`, and `CHECK_*.md`);
     - a fresh agent writes the ledger, a cold agent checks it, and the routed docs and the work plan are cold-checked;
