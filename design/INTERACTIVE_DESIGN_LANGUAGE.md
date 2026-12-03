@@ -1,8 +1,8 @@
 # Interactive Design Language
 
 **Version**: v1.0.1 · **Last Updated**: 2026-11-30
-**Purpose**: the reusable vocabulary for directing interactive and motion design — the WHAT you feed a design funnel and hand to Claude Design. It is not a template and not a style; it is a set of dials and a gallery of starting points. Pick a lean per axis, one or more named starts, and an archetype's motion budget, and you have a coherent, deliberately-different direction.
-**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to wield this), `~/.agents/design/DESIGN_FUNNEL.md` (the funnel that consumes it), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff to Claude Design).
+**Purpose**: the reusable vocabulary for directing interactive and motion design — the WHAT you feed a design funnel and hand to Frontend Design. It is not a template and not a style; it is a set of dials and a gallery of starting points. Pick a lean per axis, one or more named starts, and an archetype's motion budget, and you have a coherent, deliberately-different direction.
+**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to wield this), `~/.agents/design/DESIGN_FUNNEL.md` (the funnel that consumes it), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end from the picks).
 
 ---
 
@@ -16,7 +16,7 @@
 
   + Two places it gets used
     - upstream of the funnel: it seeds the research lenses and the named directions the funnel renders (see `~/.agents/design/DESIGN_FUNNEL.md`)
-    - handed to the Claude Design pass (the `/design` brief in Claude Code) as the design-system reference — "match this vocabulary and these techniques, not any example's content"
+    - handed to Frontend Design (its brief) as the design-system reference — "match this vocabulary and these techniques, not any example's content"
 
   + The one-line seed for a direction
     - "a [Lineage] interface that feels like [Metaphor], moving at [Tempo], triggered by [Trigger]"

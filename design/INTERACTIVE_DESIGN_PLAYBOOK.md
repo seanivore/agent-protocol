@@ -2,9 +2,9 @@
 
 **Version**: v1.0.1 · **Last Updated**: 2026-11-30
 **Purpose**: how to *wield* the Interactive Design Language — the levers that produce caliber, a briefing checklist, and the vocabulary for feedback rounds. The Language is the WHAT; this is the HOW.
-**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the vocabulary this directs), `~/.agents/design/DESIGN_FUNNEL.md` (the funnel), `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` (the handoff).
+**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the vocabulary this directs), `~/.agents/design/DESIGN_FUNNEL.md` (the funnel), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end).
 
-> The funnel mechanics and the Claude Design handoff each live in their own doc. This one is the craft of briefing and iterating — what to ask for, and how to react.
+> The funnel mechanics and Frontend Design each live in their own doc. This one is the craft of briefing and iterating — what to ask for, and how to react.
 
 ---
 
@@ -82,7 +82,7 @@ The funnel's research lenses (and any "search current trends" brief) are only as
     - keep one evocative catch-all in the mix — "wow factor" / "award-winning [archetype]" surface the make-them-gasp exemplars that technique-named searches miss
     - reverse-engineer one or two exemplars with a frame-by-frame teardown (the Fable-teardown method) rather than skimming ten
 
-  + Aim at what is buildable-impressive — the vanilla frontier Claude Design can hit
+  + Aim at what is buildable-impressive — the vanilla frontier a Frontend Design session can hit
     - real WebGL / GLSL shaders, 2D-canvas generative art, GSAP + ScrollTrigger + Lenis, SVG trim-path / Lottie
     - CSS scroll-driven animations, View Transitions, container queries, backdrop-filter depth, a custom cursor — all self-contained, no framework
     - so research the impressive end of what these can do, not static-mockup galleries

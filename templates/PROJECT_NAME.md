@@ -112,7 +112,7 @@ This means PROJECT_NAME.md grows over time as the project ships, and IMPLEMENT.m
 
 ## Functionality & Experience Specification
 
-*(The canonical behavior repository — the goals' twin capture, `~/.agents/AGENTS.md` § V. Sean's descriptive UX/UI prose routes HERE, faithfully, the session it arrives: per surface, what it does, what the user experiences and feels, the flows and states his words imply. Quote or closely paraphrase; distill the "why" to GOALS.md but never thin the behavior here. Every build guide, packet, and design handoff HARVESTS from this section — a surface with prose here can never be called unscoped; what it can lack is an endpoint or envelope, and that is the only valid gap-flag shape.)*
+*(The canonical behavior repository — the goals' twin capture, `~/.agents/AGENTS.md` § V. Sean's descriptive UX/UI prose routes HERE, faithfully, the session it arrives: per surface, what it does, what the user experiences and feels, the flows and states his words imply. Quote or closely paraphrase; distill the "why" to GOALS.md but never thin the behavior here. Every build guide, brief, and Frontend Design pass HARVESTS from this section — a surface with prose here can never be called unscoped; what it can lack is an endpoint or envelope, and that is the only valid gap-flag shape.)*
 
 ### [Surface / capability 1]
 
@@ -338,7 +338,7 @@ RESULT OF FLOW AND ENDPOINT OF DATA TRANSFORMATION
 
 ## Design System & Styling
 
-*(The tokens here are what a Claude Design pass and Claude's artifact design skill should match. Keep them current, or point to the theme file that holds them, such as `tokens.css`. Record the link of any Claude Design artifact that shows this project's surfaces, and the commit it was last published from. A React project that syncs a Design System artifact with `/design-sync` also commits `.design-sync/artifact.json` and records that link here. See `~/.agents/design/CLAUDE_DESIGN_COLLAB.md`.)*
+*(The tokens here are what Frontend Design and Claude's artifact design skill should match. Keep them current, or point to the theme file that holds them, such as `tokens.css`. Record the link of any design artifact that shows this project's surfaces, and the commit it was last published from. A React project that syncs a Design System artifact with `/design-sync` also commits `.design-sync/artifact.json` and records that link here. See `~/.agents/design/FRONTEND_DESIGN.md`.)*
 
 ### Color Scheme
 

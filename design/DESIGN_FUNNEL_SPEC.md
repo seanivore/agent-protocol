@@ -9,7 +9,7 @@
   NOTE (v2 framing, see DESIGN_FUNNEL.md): funnels are planned bespoke per run — this template matches
   the worked-example script (design_funnel.mjs). A bespoke funnel adapts or trims these sections to fit
   its own script; keep the invariant that whatever spec you write is SELF-CONTAINED for the agents.
-  Funnels run in Claude Code with peer agents. The Claude Design pass never sees this spec; it gets final specs and a UI build list.
+  Funnels run in Claude Code with peer agents. Frontend Design never works from this spec; it gets the final picks and a UI build list.
   If the renders will be published as claude.ai artifacts, §3 must name the allowed script hosts and Google Fonts,
   and say how project media is embedded (see DESIGN_FUNNEL.md, Calibration, "Publishing renders as artifacts").
 -->

@@ -66,7 +66,7 @@ curl -sI -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 - **Image cap 25 MB**; videos (via `aws`) have no limit.
 - **Key prefix must start `media/`** or the API rejects it.
 - Media stays out of git: upload it, then reference the `cdn.august.style` URL in code.
-- A claude.ai artifact can't show CDN media. Its CSP blocks every external image, so a page or design published as an artifact embeds images as data URIs, within the 16 MiB page cap, or publishes them beside the page through the `Artifact` tool's `files` map or asset store. The repo keeps the real CDN URLs. See `~/.agents/design/CLAUDE_DESIGN_COLLAB.md` § Limits that shape the method.
+- A claude.ai artifact can't show CDN media. Its CSP blocks every external image, so a page or design published as an artifact embeds images as data URIs, within the 16 MiB page cap, or publishes them beside the page with the artifact tools (`publish_files`). The repo keeps the real CDN URLs. See `~/.agents/design/FRONTEND_DESIGN.md` § Limits that shape the method.
 
 ## For a project with its own CDN
 
