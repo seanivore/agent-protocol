@@ -34,6 +34,7 @@ Version numbers here track the protocol itself, not any project.
     - `AGENTS.md` § VI "Route it first" gains a third route, *Not a build*, and *Feature* is no longer "everything else". Route each piece of work, not the project.
     - `protocol/GAP_REVIEW.md` opens with its scope: feature builds only. `DIRECTORY_PROTOCOL.md` scopes versioning to build documents.
     - Investigating a bug of unknown cause is *Not a build*; once a build is decided, it's *Feature*, and its first planning session writes the IMPLEMENT.
+    - `design/DESIGN_FUNNEL.md` v2.5.0: an overview artifact after every funnel run is now a default step (Sean).
   + **The decision mode**
     - `AGENTS.md` § V: "State the decision mode."
     - `templates/GOALS.md`: a "How Decisions Get Made" section.
