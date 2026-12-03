@@ -77,7 +77,7 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 2. **Build and polish:** the funnel pieces become one real front end, written as files in the repo and published as artifacts. Sean comments until he approves it. This is where polish happens, while it's cheap. Any edit Sean made directly on an artifact is read back, diffed against the repo files, and committed before he approves. His approval names that commit.
 3. **The fold:** the line-by-line trap hunt over every front-end file, then every entry in `REVERSE_GAPS.md` folded into the IMPLEMENT or rejected in writing, then `ADDENDUM_DESIGN` written with the files pinned. Two breadth subagents follow, as after any significant fold, and the fold bumps PATCH.
 
-**Exit condition:** all five hold. Sean approved the front end by a named commit. Every reverse gap has a written disposition. `ADDENDUM_DESIGN` is written and pinned, and the architecture doc's design-system section is current. The breadth findings are folded. PATCH is bumped. Then Phase 2 opens on the whole plan, front end included.
+**Exit condition:** all five hold. Sean approved the front end by a named commit. Every reverse gap has a written disposition. `ADDENDUM_DESIGN` is written and pinned, the architecture doc's design-system section is current, and the session's Experience Notes are harvested into the Functionality & Experience Specification. The breadth findings are folded. PATCH is bumped. Then Phase 2 opens on the whole plan, front end included.
 
 ## Phase 2 — Pre-gate: cheap reviews first
 
