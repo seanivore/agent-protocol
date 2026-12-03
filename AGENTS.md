@@ -141,6 +141,7 @@ Where it applies:
   - A Frontend Design or early-pass session ledgers only a multi-point review. Its sources and ledger still go in the intake folder, but it routes the rows into its own `INTEGRATION.md` (an early pass: `EARLY_PASS.md`), Experience Notes and Decisions, never into project docs.
   - An execution session doesn't ledger. Notes from Sean mid-build go to the orchestrator.
   - Routing his prose "at arrival" (the paragraph above) happens at step 3, once the ledger is checked.
+  - **A large intake hands its work to a fresh session.** When the feedback is large enough to need a ledger, the session that takes it in does steps 0 to 4 and the setup the plan needs, then hands the work itself to a fresh session through a handoff file in the intake folder (`NEXT_SESSION.md`) and a kickoff. The handoff gives the read order, what's settled, each step with its cold checks, and the known traps, and it is cold-checked against the ledger before Sean sees it. Say this at the start of such a session, so Sean doesn't have to. In his words: "just get everything set up helping give a new agent clean context to execute".
 
 Any later translation of his words into instructions gets the same cold check before it runs. That means a brief that carries his requests into work product: a funnel spec, a render or build brief, a kickoff. Review and research briefs, the cold checker's own brief, and verbatim reviewer blocks are exempt.
 
