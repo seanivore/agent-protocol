@@ -37,7 +37,7 @@ Every main session states this in one line in its first reply, so Sean can chang
 - **What reaches Sean:** a fact only he knows, his own files, his hands (a credential, a sign-off), a taste call that needs his eyes, and any destructive or outward-facing action his delegation didn't cover. Everything else is decided, with a one-line reason in the decisions record: the active IMPLEMENT when the session is working on that build; a Frontend Design session's `INTEGRATION.md` (an early pass: `EARLY_PASS.md`); otherwise a Decisions section in the project's README (create it if it's absent).
 - **Not a small or medium call:** a question about one control inside a flow nobody has walked. Bring Sean the walk instead.
 - **The list:** about ten one-line items, each ending with the agent's default in square brackets, so he can answer by exception.
-- **Exceptions for this project:** none yet. (For example: "design renders always need his eyes.")
+- **Exceptions for this project:** none yet. (For example: "design renders always need his eyes." A project that holds more than one kind of work, such as a product build and job-search sessions, names the lens for each kind here.)
 
 ## How reviews use this doc
 
