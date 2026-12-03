@@ -280,7 +280,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - Sean walks it on claude.ai and comments where it goes wrong
   + The real deliverable is the divergences
     - every place the drawn flow needed something the brief did not have
-    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, then deepens, designs, and gates against the corrected picture
+    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls and an Experience Notes section for Sean's prose, verbatim; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, then deepens, designs, and gates against the corrected picture
     - they are not reverse gaps. `REVERSE_GAPS.md` holds only what the ordinary phase pushes beyond the declared contract.
 
 **Expect the plan to change, and do not read that as waste.** *"The need to fix plans already written feels like inefficiency but that is not the case."* A decision revised before code exists costs a paragraph. The same decision revised after the back end is built costs a rebuild. An agent that has just watched its careful work superseded by Sean's prose or a prototype is looking at the method succeeding.
@@ -308,7 +308,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - anything Sean edits directly on the canvas or page is read back from the artifact, diffed against the repo files, and committed. The repo stays the only copy.
   + **The session closes with**
     - the approved front-end files, tagged
-    - `INTEGRATION.md`: the surface-to-file map, the design/back-end boundary, and a Decisions section recording the session's own calls. It is the map's one source; `ADDENDUM_DESIGN` points to it.
+    - `INTEGRATION.md`: the surface-to-file map, the design/back-end boundary, a Decisions section recording the session's own calls, and an Experience Notes section holding, verbatim, any behavior-and-feel prose Sean wrote in comments or chat during the phase. It is the map's one source; `ADDENDUM_DESIGN` points to it.
     - `REVERSE_GAPS.md`
   + **Exit:** Sean approves the front end, by a named commit.
 
@@ -318,7 +318,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + Every reverse gap is disposed of in writing: folded into the IMPLEMENT (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
   + A large reverse gap means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
   + The orchestrator writes `ADDENDUM_DESIGN` (GAP_REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, adds the wiring, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before `ADDENDUM_DESIGN` is written), with the import tags deciding what ports. The build orders them by dependency, usually last, since they sit on the data layer.
-  + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current.
+  + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, and the Experience Notes from `INTEGRATION.md` (and `EARLY_PASS.md`) are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
   + Two breadth subagents run after the fold, and it bumps PATCH.
   + Then GAP_REVIEW Phase 2 opens on the whole plan, front end included.
 
