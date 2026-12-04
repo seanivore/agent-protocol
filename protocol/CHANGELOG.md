@@ -6,6 +6,10 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.12.1 — 2026-12-04 — Real Safari needs the everyday Safari quit
+
+- `references/TOOLING.md` v1.2.1: before a real-Safari pass, the owner quits his everyday Safari (otherwise `safaridriver` attaches to it and the session times out); a Safari update can reset automation (`safaridriver --enable`); a locked screen blocks sessions.
+
 ## v5.12.0 — 2026-12-03 — The intake ledger, real-Safari checks, and the settled voice
 
 **Why (intake)**: a planner read a long feedback document and an update once, then planned from its own paraphrase. Specifics survived while their purpose dropped, and one intent flipped. Sean caught it in the plan. The fix that worked was an intake ledger (every point quoted with its purpose), with cold checks at each step where his words become instructions. In his words, he'd otherwise have to pare down his notes himself: "it would have taken me until some point tomorrow".
