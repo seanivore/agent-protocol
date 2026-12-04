@@ -49,7 +49,7 @@ assets/docs/
 │   ├── REVERSE_GAPS.md               what the front end pushed beyond the contract
 │   ├── frontend/                     the approved front-end files, pinned by ADDENDUM_DESIGN
 │   └── archive/<version>/            a finished initiative's design work, moved here by the orchestrator before the next initiative writes to `design/`
-├── intake/                           Sean's feedback, saved byte-exact and ledgered (AGENTS.md § V); unversioned, kept standing
+├── intake/                           Sean's feedback, saved byte-exact and ledgered, plus a voice note's TRANSCRIPTION.md (AGENTS.md § V); unversioned, kept standing
 │   └── <YYYY-MM-DD>/
 │       ├── SOURCE_<PREFIX>.md        each source exactly as he sent it
 │       ├── LEDGER.md                 one row per point, IDs <PREFIX>-NN
