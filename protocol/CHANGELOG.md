@@ -6,6 +6,17 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.13.0 — 2026-12-04 — Voice-note transcripts settle first; cold and context-primed review
+
+**Why (voice notes)**: a plan put a voice note's mis-transcriptions on an end-of-session question list while the ledger and docs were built from it. Sean: "we need it accurate to do the rest of the work." He expects to send more voice notes, so the order is now protocol.
+
+**Why (review)**: on a topic with a long project history, reviewers called cold had been handed notes, and even a reviewer told nothing reads assets shaped by that history.
+
+- `AGENTS.md` § V: a voice-to-text source has its mis-transcriptions settled before the ledger. The orchestrator settles the clear ones and shows them, asks the owner about the rest at once, and records them in `TRANSCRIPTION.md`. Ledger before docs, never in parallel. Every later reader and checker gets the readings. Typed notes are quoted as written.
+- `AGENTS.md` § V: reviews of outward-facing work name their kind. A cold reviewer sees only the assets and a one-line role; a context-primed (luke-warm) reviewer also gets the narrative. Both are fresh instances. Findings return to the narrative holder, who polishes with the owner. Accuracy checks and the gate keep their sources, and researchers get the context they need.
+- `AGENTS.md` § V: the brief check now reads "the same cold check against the ledger", and the new paragraphs follow the ledger block instead of splitting it.
+- `protocol/MEMORY_ROUTING.md` and `protocol/DIRECTORY_PROTOCOL.md`: the intake folder also holds a voice note's `TRANSCRIPTION.md`.
+
 ## v5.12.2 — 2026-12-04 — Keep the display awake for Safari soaks
 
 - `references/TOOLING.md` v1.2.2: wrap long Safari runs in `caffeinate -d`; a sleeping display returns solid black captures with no error.
