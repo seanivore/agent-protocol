@@ -143,9 +143,30 @@ Where it applies:
   - Routing his prose "at arrival" (the paragraph above) happens at step 3, once the ledger is checked.
   - **A large intake hands its work to a fresh session.** When the feedback is large enough to need a ledger, the session that takes it in does steps 0 to 4 and the setup the plan needs, then hands the work itself to a fresh session through a handoff file in the intake folder (`NEXT_SESSION.md`) and a kickoff. The handoff gives the read order, what's settled, each step with its cold checks, and the known traps, and it is cold-checked against the ledger before Sean sees it. Say this at the start of such a session, so Sean doesn't have to. In his words: "just get everything set up helping give a new agent clean context to execute".
 
-Any later translation of his words into instructions gets the same cold check before it runs. That means a brief that carries his requests into work product: a funnel spec, a render or build brief, a kickoff. Review and research briefs, the cold checker's own brief, and verbatim reviewer blocks are exempt.
+Any later translation of his words into instructions gets the same cold check against the ledger before it runs. That means a brief that carries his requests into work product: a funnel spec, a render or build brief, a kickoff. Review and research briefs, the cold checker's own brief, and verbatim reviewer blocks are exempt.
 
 This is how his writing and the work meet halfway: he writes as it flows, and the ledger does the editing, so he never has to condense his notes first. Readers tend to read a plan's top and bottom closely and trust its middle, so the middle is where these checks matter most. In his words: "You are not my human brain :) please don't lose your detailed operation magic."
+
+**Voice notes settle their transcript first.** A voice-to-text source gets one extra step between step 0 and step 1: its mis-transcriptions are settled before the ledger is written. A wrong word can read as a decision he never made, and whoever writes the ledger or the docs would carry it forward before anyone noticed. Typed notes don't get this step. When he types, contradictions are rare, and his typos are his writing, quoted as written.
+
+  - One agent, or the orchestrator for a short note, lists each likely mis-transcription with a proposed reading.
+  - The orchestrator settles the unambiguous ones and asks Sean about the rest right away, in one message that also shows him the ones it settled. Not on an end-of-session list: everything after depends on the readings being right.
+  - The readings go in `TRANSCRIPTION.md` beside the source. The source itself stays byte-exact.
+  - Then the ledger, quoting the transcript verbatim with each confirmed reading beside it, and only after that the docs. Never write the ledger and route to the docs in parallel.
+  - Every later reader gets `TRANSCRIPTION.md` with the source: the ledger writer, the cold checks in steps 2 to 4, the `NEXT_SESSION.md` read order, and any reviewer. A checker without it will flag the confirmed readings as unfaithful.
+
+In his words: "those would need to be flagged first, meaning there couldn't be parallel agents writting notes to archive and to docs at the same time. it would have to go archive first, then docs, then parallel reviewers checking accuracy who are already informed with what the OG agent already confirmed." And: "we need it accurate to do the rest of the work."
+
+**Cold and context-primed review of work product.** This is about reviewing outward-facing work (copy, a page, a profile) for how it lands on its audience. On a topic with a long history in the project, a fully cold review is hard to get: even a reviewer told nothing reads assets that were shaped by that history. Take cold findings with that in mind, and use two kinds of reviewer. Name which in each brief.
+
+  - **A cold reviewer** sees only the assets under review (a title, a draft entry) and a one-line role to read them as, such as "a first-time visitor to this page". No notes, no narrative, no history.
+  - **A context-primed (luke-warm) reviewer** reads the assets with the narrative or strategy they were written from, and judges whether the assets carry it.
+
+Both are fresh instances (THE CORE #4). "Primed" means handed the narrative document, never the author's conversation. Findings from both go back to whoever holds the narrative, who polishes the result with Sean. Reviewers advise; they don't decide.
+
+None of this changes the accuracy checks above or the gate. A cold check of a ledger, a routed doc, a plan, or a brief still gets the sources it checks against: there, "cold" means no conversation state, not no material. Researchers aren't reviewers either; they get the context the research needs.
+
+In his words: "they're cold so they should know nothing about my notes, etc. They should only be seeing my assets", "At this point it will be hard to use complete cold review because even with no information, the bias is clear because their knowledge comes from history. So that's what we take it as.", and "Have cold review look and then take their feedback to you/us/agent who has the narrative. Luke-warm review? Context primed reviews."
 
 **Tend the auto-memory.** `~/.claude/projects/<project>/memory/` — keep it trimmed and current, and leave a note on what's next before a session ends, whatever kind of session it was. The best memories come from the two-orchestrator pattern (a planning thread, then a fresh execution thread, each writing for the next), but the habit is not limited to that pattern — a cold-started fresh instance should never have to reconstruct where things stood from git alone.
 
