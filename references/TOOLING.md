@@ -1,6 +1,6 @@
 # Tooling Ledger
 
-**Version**: v1.2.1 · **Last Updated**: 2026-12-04
+**Version**: v1.2.2 · **Last Updated**: 2026-12-04
 **Purpose**: the tools that have proven out on this machine, one per job, with the gotcha each one taught us. Reach here first. Look for something new only when no entry covers the job, or the listed tool fell short.
 
 ---
@@ -40,6 +40,7 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
     - **Quit Sean's everyday Safari first (⌘Q).** If it's already running, `safaridriver` attaches to it instead of launching its own automation window: Safari jumps to the front and the run times out with "session not created … timed out while connecting to a Safari instance" or "… Request creation of a new automation session". Ask him to quit it before a pass; never quit it yourself (his tabs).
     - **A Safari update can reset automation.** If sessions still time out with Safari quit, he runs `safaridriver --enable` (asks for his password) and checks the Developer setting again. Both happened 2026-12-04 after Safari 27.2.
     - **A locked screen** also stops sessions from starting.
+    - **Keep the display awake for long runs.** A sleeping or locked display makes every Safari capture a solid black frame, with no error logged. Wrap soaks and overnight passes in `caffeinate -d` (for example `caffeinate -d node ~/.agents/tools/shot.mjs … --soak 30`), and check each shot is not black before trusting it. An overnight soak on 2026-12-04 lost every capture after the display slept.
     - **The orchestrator runs it, not render agents.** After a funnel run, one batched pass shoots the finalists (`DESIGN_FUNNEL.md`, "After the run"). Render agents judge glass in Chromium.
     - **Run Safari and soak shots with `run_in_background`.** The queue and soaks outlast the Bash tool's foreground timeout (2 minutes by default, 10 at most), and a killed foreground run loses its place.
     - **One session at a time:** a second session fails with "already paired with another WebDriver session". The script waits its turn, for up to 15 minutes. After a minute it prints a hint: if no other run is active, a stale `safaridriver` holds Safari, and `pkill safaridriver` frees it. Ctrl-C or SIGTERM ends the session and stops the driver.
@@ -99,6 +100,7 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
 ## Changelog
 
+  - **v1.2.2** (2026-12-04): long Safari runs need `caffeinate -d`; a sleeping display returns black frames with no error.
   - **v1.2.1** (2026-12-04): real Safari needs his everyday Safari quit first (otherwise `safaridriver` attaches to it and times out); a Safari update can reset automation (`safaridriver --enable`); a locked screen blocks sessions.
   - **v1.2.0** (2026-12-03): real Safari through `safaridriver` (`--engine safari`, one session at a time, queued) and `--soak`, after Playwright WebKit's missing `backdrop-filter` paint led every agent in a header funnel to drop CSS glass for canvas workarounds that later broke. The orchestrator runs Safari in one batched background pass; render agents judge glass in Chromium. WebKit runs warn on `backdrop-filter`, forced-engine shots name their engine, and `errors.txt` is appended per run. The Safari server serves the git root (`--root`) and logs 404s.
   - **v1.1.0** (2026-12-02): Playwright gets a permanent home in `~/.agents/tools/` with a general `shot.mjs` (WebKit for phones), after the scratchpad install was lost to a restart twice. The `claude-artifacts` MCP tools replace the `Artifact` tool: full documents, `publish_files`, plain `#name` hashes.
