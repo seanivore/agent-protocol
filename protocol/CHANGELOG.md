@@ -6,6 +6,10 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.12.2 — 2026-12-04 — Keep the display awake for Safari soaks
+
+- `references/TOOLING.md` v1.2.2: wrap long Safari runs in `caffeinate -d`; a sleeping display returns solid black captures with no error.
+
 ## v5.12.1 — 2026-12-04 — Real Safari needs the everyday Safari quit
 
 - `references/TOOLING.md` v1.2.1: before a real-Safari pass, the owner quits his everyday Safari (otherwise `safaridriver` attaches to it and the session times out); a Safari update can reset automation (`safaridriver --enable`); a locked screen blocks sessions.
