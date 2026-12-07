@@ -6,6 +6,15 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.14.0 — 2026-12-07 — Public repos keep intake private; the session loop; the permissions copy
+
+**Why**: Thot moved to working in a public repo, where raw notes must stay out of view. Sean also wanted every session to end ready for the next, and a way to keep permissions current without agents editing their own.
+
+- `AGENTS.md` § V: a project with a public working repo keeps intake in its private companion repo, and public docs carry the decision and ledger ID, not his words.
+- `AGENTS.md` § V: the session loop. A standing `NEXT_SESSION.md` and `KICKOFF.md`, rewritten at every close, which ends with roadmap, compact argument, and kickoff.
+- `AGENTS.md` § V: the permissions copy at `tools/claude-settings.json`, global by default, announced in one plain sentence with the copy command.
+- `protocol/MEMORY_ROUTING.md` and `protocol/DIRECTORY_PROTOCOL.md`: the intake folder's private home for public repos.
+
 ## v5.13.1 — 2026-12-07 — Agent browser runs stay headless
 
 - `references/TOOLING.md` v1.2.3: render and check agents run browsers headless only (`shot.mjs`, or Playwright with `headless: true`), never a headed browser or Claude-in-Chrome. A render agent's visible window interrupted Sean's other work. The orchestrator's scheduled real-Safari pass is the one visible exception.
