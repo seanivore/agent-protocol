@@ -1,6 +1,6 @@
 # Tooling Ledger
 
-**Version**: v1.2.2 · **Last Updated**: 2026-12-04
+**Version**: v1.2.3 · **Last Updated**: 2026-12-07
 **Purpose**: the tools that have proven out on this machine, one per job, with the gotcha each one taught us. Reach here first. Look for something new only when no entry covers the job, or the listed tool fell short.
 
 ---
@@ -31,6 +31,7 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
     - **File names carry the engine when `--engine` is given** (`390x844-chromium.png`), so a forced-engine check never overwrites a default run's shots. `errors.txt` is appended under a header per run.
     - A script that imports Playwright resolves it from its own folder, so a new script that needs it lives in `~/.agents/tools/`, or imports it by absolute path.
     - Use it for exact viewports, full-page shots, scroll stops, reduced motion, `recordVideo`, and console and failed-request logs.
+    - **Background and agent runs stay headless** (Sean, 2026-12-07: "it is rad when it all happens in the back end instead of inturrupting me while I"m working on other stuff"). `shot.mjs` runs headless, and new Playwright scripts set `headless: true`. A render or check agent never launches a headed browser and never uses Claude-in-Chrome, because both open windows over his work. The only visible window allowed is the orchestrator's real-Safari pass, which he schedules.
     - Gotchas:
       - Claude-in-Chrome can't set an exact viewport, so recordings and design checks use Playwright.
       - Image-heavy pages tear in `recordVideo`; build those videos from per-frame screenshots.
@@ -100,6 +101,7 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
 ## Changelog
 
+  - **v1.2.3** (2026-12-07): background and agent browser runs stay headless; no headed browsers or Claude-in-Chrome from render or check agents, which open windows over Sean's work.
   - **v1.2.2** (2026-12-04): long Safari runs need `caffeinate -d`; a sleeping display returns black frames with no error.
   - **v1.2.1** (2026-12-04): real Safari needs his everyday Safari quit first (otherwise `safaridriver` attaches to it and times out); a Safari update can reset automation (`safaridriver --enable`); a locked screen blocks sessions.
   - **v1.2.0** (2026-12-03): real Safari through `safaridriver` (`--engine safari`, one session at a time, queued) and `--soak`, after Playwright WebKit's missing `backdrop-filter` paint led every agent in a header funnel to drop CSS glass for canvas workarounds that later broke. The orchestrator runs Safari in one batched background pass; render agents judge glass in Chromium. WebKit runs warn on `backdrop-filter`, forced-engine shots name their engine, and `errors.txt` is appended per run. The Safari server serves the git root (`--root`) and logs 404s.
