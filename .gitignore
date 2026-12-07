@@ -12,3 +12,6 @@ human_things/
 
 # Shared tool installs (tools/package.json pins them; install once per machine)
 tools/node_modules/
+
+# The local mirror of ~/.claude/settings.json (AGENTS.md § V). Personal; never commit it.
+tools/claude-settings.json

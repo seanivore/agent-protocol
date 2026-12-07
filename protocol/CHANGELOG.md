@@ -12,7 +12,7 @@ Version numbers here track the protocol itself, not any project.
 
 - `AGENTS.md` § V: a project with a public working repo keeps intake in its private companion repo, and public docs carry the decision and ledger ID, not his words.
 - `AGENTS.md` § V: the session loop. A standing `NEXT_SESSION.md` and `KICKOFF.md`, rewritten at every close, which ends with roadmap, compact argument, and kickoff.
-- `AGENTS.md` § V: the permissions copy at `tools/claude-settings.json`, global by default, announced in one plain sentence with the copy command.
+- `AGENTS.md` § V: the permissions copy at `tools/claude-settings.json`, global by default, announced in one plain sentence with the copy command. The copy is gitignored and stays local, since this repo is public.
 - `protocol/MEMORY_ROUTING.md` and `protocol/DIRECTORY_PROTOCOL.md`: the intake folder's private home for public repos.
 
 ## v5.13.1 — 2026-12-07 — Agent browser runs stay headless
