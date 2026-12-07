@@ -6,6 +6,10 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.13.1 — 2026-12-07 — Agent browser runs stay headless
+
+- `references/TOOLING.md` v1.2.3: render and check agents run browsers headless only (`shot.mjs`, or Playwright with `headless: true`), never a headed browser or Claude-in-Chrome. A render agent's visible window interrupted Sean's other work. The orchestrator's scheduled real-Safari pass is the one visible exception.
+
 ## v5.13.0 — 2026-12-04 — Voice-note transcripts settle first; cold and context-primed review
 
 **Why (voice notes)**: a plan put a voice note's mis-transcriptions on an end-of-session question list while the ledger and docs were built from it. Sean: "we need it accurate to do the rest of the work." He expects to send more voice notes, so the order is now protocol.
