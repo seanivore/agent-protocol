@@ -26,6 +26,7 @@ export const meta = {
     { title: 'R2 Board Debate' },
     { title: 'R3 Curate Directions' },
     { title: 'R4 Render' },
+    { title: 'R5 Critique' },
   ],
 }
 
@@ -164,6 +165,11 @@ const RENDER_SCHEMA = {
   properties: {
     name: { type: 'string', description: 'the direction name' },
     file: { type: 'string', description: 'the path of the HTML file you wrote' },
+    variant: {
+      type: 'object', additionalProperties: false, required: ['file', 'breaks', 'why'],
+      description: 'ONLY if the brief blocked you from making it work: a second render that breaks the blocking constraint',
+      properties: { file: { type: 'string' }, breaks: { type: 'string', description: 'the constraint it breaks' }, why: { type: 'string' } },
+    },
     decisions: { type: 'string', description: 'faces, palette, layout, and signature moves, in a few lines' },
     proposed_additions: { type: 'array', items: { type: 'string' }, description: 'UI you think the surface list is missing. You did NOT build these; empty if none' },
   },
@@ -175,9 +181,33 @@ const renderJobs = []
 for (const d of directions) for (const c of RENDER_CLUSTERS) renderJobs.push({ d, c })
 const renders = (await parallel(renderJobs.map(({ d, c }) => () => {
   const file = `${RENDER_DIR}/${fileSlug(d.name)}-${c.key}.html`
-  return agent(`${readSpec}\n\nBuild to THIS named direction — build it faithfully and do NOT blend it with any other direction:\n${JSON.stringify(d)}\n\nWrite ONE self-contained HTML document (single inline <style>, ${STACK}) to ${file}, creating the folder if needed, implementing: ${c.items}. Real press/hover/focus/state responses, mobile-first at real phone sizes (the spec's phone sizing, from ~/.agents/design/MOBILE_DESIGN.md), reduced-motion support. It must open in a browser and look finished. The surface list is the whole surface: add no UI it doesn't name, and put anything you think is missing in proposed_additions instead. You are not in a race: take the time, and sub-delegate checks (screenshots at 390 and 1440, a second look) to improve quality. Check your shots with: node ~/.agents/tools/shot.mjs ${file} <dir> --engine chromium --sizes 1440x900,390x844 (judge glass and blur in Chromium; never drop backdrop-filter because Playwright WebKit can't paint it; don't run --engine safari, the orchestrator does that). Return only the summary per the schema, not the HTML.`,
+  return agent(`${readSpec}\n\nBuild to THIS named direction — build it faithfully and do NOT blend it with any other direction:\n${JSON.stringify(d)}\n\nWrite ONE self-contained HTML document (single inline <style>, ${STACK}) to ${file}, creating the folder if needed, implementing: ${c.items}. Real press/hover/focus/state responses, mobile-first at real phone sizes (the spec's phone sizing, from ~/.agents/design/MOBILE_DESIGN.md), reduced-motion support. It must open in a browser and look finished. The surface list is the whole surface: add no UI it doesn't name, and put anything you think is missing in proposed_additions instead. You are not in a race: take the time, and sub-delegate checks (screenshots at 390 and 1440, a second look) to improve quality. Check your shots with: node ~/.agents/tools/shot.mjs ${file} <dir> --engine chromium --sizes 1440x900,390x844 (judge glass and blur in Chromium; never drop backdrop-filter because Playwright WebKit can't paint it; don't run --engine safari, the orchestrator does that). Judge your own render at actual size and zoomed in: does it look good? Fix it until it does. If the brief itself blocks you from making it work, don't freeze and don't ship the weaker version: copy your render to a second file and build one that breaks the blocking constraint, and return it as variant, naming the constraint and why. Return only the summary per the schema, not the HTML.`,
     { label: `R4:${d.name}:${c.key}`, phase: 'R4 Render', schema: RENDER_SCHEMA, model: MODELS.render })
     .then((summary) => ({ direction: d.name, cluster: c.key, ...summary }))
 }))).filter(Boolean)
 
-return { directions, renders, debate: { cases, critiques, rebuttals }, corpus, pitches }
+// R5 common-sense critique (DESIGN_FUNNEL.md): a fresh critic per render file, beside what it was
+// built from; pass, or send back to a builder, at most twice. Variants get critiqued like any render.
+const VERDICT_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['verdict', 'obvious_problems'],
+  properties: { verdict: { type: 'string', enum: ['pass', 'send_back'] }, obvious_problems: { type: 'array', items: { type: 'string' } } },
+}
+const files = renders.flatMap((r) => [{ ...r, kind: 'render' }, ...(r.variant ? [{ ...r, file: r.variant.file, kind: `variant (breaks: ${r.variant.breaks})` }] : [])])
+const critiqued = await pipeline(files, async (f) => {
+  let v = null
+  for (let round = 1; round <= 3; round++) {
+    v = await agent(`${readSpec}
+
+You are a common-sense critic with no stake in this work. Shoot ${f.file} (node ~/.agents/tools/shot.mjs ${f.file} <dir> --engine chromium --sizes 1440x900,390x844) and look at it at actual size and zoomed in, beside what it was built from (the spec's references, its pick, or the earlier round). What is obviously wrong, the kind of thing a person sees in one second? Is anything worse than its source? Would you be proud to show it? Grade the look, not spec compliance. Don't edit files.`,
+      { label: `R5:critic:${f.direction}:${round}`, phase: 'R5 Critique', schema: VERDICT_SCHEMA })
+    if (!v || v.verdict === 'pass' || round === 3) break
+    await agent(`${readSpec}
+
+A critic sent back ${f.file} (${f.kind}, direction ${f.direction}). Read the file, then fix every point with creative control, in place:
+${JSON.stringify(v.obvious_problems)}`,
+      { label: `R5:rebuild:${f.direction}:${round + 1}`, phase: 'R5 Critique', model: MODELS.render })
+  }
+  return { ...f, verdict: v }
+})
+
+return { directions, renders: critiqued.filter(Boolean), debate: { cases, critiques, rebuttals }, corpus, pitches }
