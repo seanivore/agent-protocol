@@ -213,7 +213,7 @@ Discussion with the orchestrator should occur to plan the funnel spec, helping b
 ### The script
 
   + Where the example lives
-    - `~/.agents/design/design_funnel.mjs` — the worked-example R1–R4 script, multi-direction default
+    - `~/.agents/design/design_funnel.mjs` — the worked-example R1–R5 script, multi-direction default, with variants and the critique loop
     - `~/.agents/design/DESIGN_FUNNEL_SPEC.md` — the per-project spec template it reads
 
   + Running the example as-is: what you edit (the block at the top of the script)
@@ -223,6 +223,7 @@ Discussion with the orchestrator should occur to plan the funnel spec, helping b
     - `MODELS` — optional per-phase model overrides
     - `RENDER_CLUSTERS` — one showcase per direction by default; add clusters to slice each direction into component sets
 
+  + **The script serves the judgment, never the other way round.** A script only routes work: who runs, in what order, in parallel. Every funnel script must let any builder return a second, named variant (make two), loop a critic per render with send-backs (R5), and let any agent stop and report instead of finishing. A script that can't do those is a bad script: rewrite it, or run the funnel by hand with peer agents. Sean: "if it doersnt because of th script then thats a bad workflow and we dont need the script right?"
   + Authoring a bespoke script (the normal path)
     - state the two planning inputs (what you're working with / what you need to figure out), then describe the funnel you want — rounds, how many renders, what gets compared — and have the orchestrator/an agent write a new Workflow script modeled on the example
     - what carries over between funnels is not an engine but the **craft**: render-real-HTML always, keep directions distinct until the human ranks, preserve pitch sketches, expect a composed-from-parts winner, and the Calibration gotchas below
