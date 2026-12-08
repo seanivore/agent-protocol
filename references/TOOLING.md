@@ -79,6 +79,7 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
 
   - **JSON Schema 2020-12:** `npx -y ajv-cli@5 validate --spec=draft2020 --strict-tuples=false -s <schema> -d "<glob>"`.
   - **`jq`:** quick JSON reads.
+  - **Verbatim quotes:** `python3 -I ~/.agents/tools/quote_check.py DOC.md SOURCE.md [...] --blockquotes`. It checks that every quote in a ledger, brief, or routed doc appears in the sources, ignoring case, whitespace, smart quotes, and emphasis, and allowing `[...]` omissions. Misses print with the closest real passage. Without `--blockquotes` it also checks inline "quoted spans", which is advisory, because quotes of other documents miss by design. On the 12-08 portfolio ledger it checked 103 blockquotes in about two seconds. It replaces the slow part of every cold quote check (`AGENTS.md` § V, steps 2 and 3).
 
 ### Design Review in claude.ai
 
