@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.16.0 — 2026-12-08 — Component funnels keep the look at the new size
+
+**Why**: the portfolio's glass-keys round 3 fitted picked keys into the site's header. Every spec check passed, and the look was lost: the ridge band shrank into hard hairlines and the crystal bevel into flat rings. No agent stopped, and the orchestrator passed it on placement. Sean: "that should have been reason for them to stop and either regroup internally, to you, or hard stop".
+
+- `design/DESIGN_FUNNEL.md` v2.8.0, component mode: fitting into a host is a redesign at the new size, with the look as the goal and latitude to change the recipe; every builder, reviewer, and the orchestrator judge the look at actual size and stop when it's lost; builders get creative control, with firm and starting constraints marked.
+
 ## v5.15.0 — 2026-12-08 — Cloud sessions fetch the protocol; ledger models; component funnels
 
 **Why (cloud)**: Sean began running sessions in the cloud, from a Claude Project. A cloud session clones only the project repo, so it never saw `~/.agents`, his `~/.claude/CLAUDE.md`, his settings, or memory. Its commits carried trailers, and its protocol edits reached GitHub but not his Mac, which then needed a manual pull. Per the Claude Code docs, a cloud session loads the repo's root `CLAUDE.md`, and cloud threads in a Claude Project don't apply the repo's `.claude/settings.json`, so a settings hook can't be the fix.
