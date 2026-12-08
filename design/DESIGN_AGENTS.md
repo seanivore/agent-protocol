@@ -1,6 +1,6 @@
 # Design Agents
 
-**Version**: v1.0.0 · **Last Updated**: 2026-12-08
+**Version**: v1.1.0 · **Last Updated**: 2026-12-08
 **Purpose**: how every agent doing design work runs, whatever the job: a funnel, a single builder, a fix, or a critic. Read this before briefing any design agent. The funnel itself is in `DESIGN_FUNNEL.md`. Building the real front end after the picks is in `FRONTEND_DESIGN.md`.
 
 It comes from the portfolio's glass-keys rounds (2026-12-07 and 2026-12-08). Every first output in that project missed, while funnels in Sean's other projects didn't. In his words: "Seems like these scripts just aren't for art!"
@@ -40,6 +40,7 @@ Choose by what you already know, not by habit.
     - judge your own work;
     - report in your own words.
     Grow that section when a run teaches something general. Sean: "the kind of general operational things that we want to always be applied".
+  + **Brief from the latest words only.** When a newer review covers a component, its briefs carry only the human's current words, the reference images, and hard technical limits. Older notes on the same thing are dropped, not carried as context or limits; a hedged question from an earlier round must never become a rule that blocks a newer idea. Sean, 2026-12-08: "seems like this should be all through clean lens, no carried over notes. cut and dry".
   + **Mark what's firm.** Only the human's words (quoted, with their source) and hard technical limits are firm. Every number and method from the orchestrator is a starting value. Say plainly that departures that serve the look are wanted. Sean: "Damn I wish the designers had taking a little creative control in this one".
 
 ## Keep the Look
@@ -65,4 +66,5 @@ Choose by what you already know, not by habit.
 
 ## Changelog
 
+- **v1.1.0** (2026-12-08): brief from the latest words only; older notes aren't carried as context or limits.
 - **v1.0.0** (2026-12-08): split from `DESIGN_FUNNEL.md` v2.8.0. Covers picking the mode (funnel, builder, artifact chat, component, Frontend Design), peer agents over scripts, design agents as designers, keeping the look at a new size, making two, and the critic. From the glass-keys rounds and Sean's comparison with his other projects.
