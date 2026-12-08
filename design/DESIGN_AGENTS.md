@@ -12,6 +12,7 @@ Choose by what you already know, not by habit.
   + **The direction is open:** run a funnel (`DESIGN_FUNNEL.md`). It renders several distinct directions for the human to rank and pull pieces from.
   + **You know what you want:** use one builder, not a funnel. That covers fitting a picked component into its host, matching a reference, and polishing. Run one designer as a peer agent, look at its work yourself, and iterate. The glass keys took three funnel rounds after the look was already chosen. Sean: "we know what we want so we don't need a funnel", and "we didn't need a funnel anyway, we needed a builder".
   + **A small change to one design:** the human can push it straight through the artifact's built-in Claude chat on claude.ai. Sean: it's "only handy when it is little things, not a big chunk of feedback". A big chunk of feedback still comes back to the orchestrator, which ledgers it (`AGENTS.md` § V) and briefs the builder.
+  + **When words aren't landing, get a reference image early.** It's fast and cheap. Sean made the glass-keys reference in Nano Banana: "that was easy and fast. Super cheap might as well use it more." Ask for one, or offer to help make one, before the second miss, not after the third.
   + **One hard component that keeps missing:** a reference image and a measured sheet (`DESIGN_FUNNEL.md` § Component mode). Then build it, by builder or funnel, under the rules below.
   + **The whole front end, after the picks:** Frontend Design (`FRONTEND_DESIGN.md`).
 
@@ -58,6 +59,7 @@ Choose by what you already know, not by habit.
     - what's obviously wrong, the kind of thing a person sees in one second;
     - whether anything is worse than its source;
     - whether it would be proud to show it.
+    **Brief the critic with the human's firm words,** quoted, beside the reference. Name every place where they override the reference. Without them, the critic judges against the reference alone: in glass-keys round 3, a critic shown only the reference asked for keys sticking out past the edge, which Sean had ruled out. Sean: "always reads as 'aye, they don't understand the vision'".
     The critic passes the result or sends it back, at most twice. Then the orchestrator drops it, or tells the human plainly that it couldn't get there and why. For funnels this is round R5 (`DESIGN_FUNNEL.md`). Sean: "some kind of critical thinking common sense rounds to save us time on the straight up bad work that is just objectly bad especially when working from something good".
   + **The orchestrator's own review is a taste review,** at actual size and zoomed in, beside the reference. Passing on placement isn't passing. Work that has lost the look never goes to the human as a choice.
 
