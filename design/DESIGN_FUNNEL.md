@@ -57,6 +57,16 @@ Four rounds, run as a Workflow. ~two dozen agents; bounded; watch with `/workflo
     - each direction rendered as self-contained HTML that opens in a browser, tagged by direction name
     - you rank *directions*
 
+  + **R5 — Common-sense critique** — every funnel, any mode, before the human sees anything
+    - **Who:** a fresh critic per render, with no stake in it. It sees the render at actual size and zoomed in, beside what the render was built from: the reference image, the pick it adapts, or the earlier round.
+    - **What it answers:**
+      - What's obviously wrong, the kind of thing a person sees in one second?
+      - Is anything worse than what it was built from?
+      - Would I be proud to show this?
+      It names the problems in plain words, never as a score.
+    - **Verdict:** pass, or send back. A sent-back render goes to a builder for another round with the critique, then to a fresh critic again. After two send-backs, the orchestrator drops the render or tells the human plainly that it couldn't get there, and why.
+    - **Why:** the glass-keys funnels only worked once they had extra rounds (round 2's reviewers), and round 3 passed every spec check while its look was lost. Sean: "some kind of critical thinking common sense rounds to save us time on the straight up bad work that is just objectly bad especially when working from something good".
+    - It doesn't replace the human's taste. It catches what needs no taste to see, so his review stays on real choices.
   + After the run (the main loop does this, not the script)
     - save each render to its own file, then publish it as an artifact (or open it locally when it must load project media)
     - **by default, publish one overview artifact for the run** (Sean, 2026-12-02: "It was great"): a comparison page with every render side by side, desktop and phone screenshots for each, each render's name, model, and key decisions, and a link to each render's own live artifact. Sean ranks from this page. Its source stays in the funnel folder (`compare.html`), and its link goes in the funnel's README. Example: round 1 of the portfolio funnel, `360-design/assets/docs/design/funnel-r1/`
@@ -299,7 +309,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
-- **v2.8.0** (2026-12-08) — Component mode: fitting a component into its host is a redesign at the new size; judge the look, not only the spec, and stop when it's lost; give builders creative control. From the glass-keys round 3, where every check passed and the look was lost.
+- **v2.8.0** (2026-12-08) — R5, a common-sense critique round in every funnel: a fresh critic per render, beside what it was built from, passes it or sends it back, at most twice. Component mode: fitting a component into its host is a redesign at the new size; judge the look, not only the spec, and stop when it's lost; give builders creative control. From the glass-keys round 3, where every check passed and the look was lost.
 - **v2.7.0** (2026-12-08) — Component mode (optional): a funnel for one hard component, rendered alone. It covers a reference image as the target (an image model can make one), a measured construction sheet with a cold check, plan-first builders with side-by-side compare rounds, a fresh reviewer per render, convergence from one shared sheet, an integration review of the component against its host layout, and naming what the medium can't reach. From the portfolio's glass-keys rounds.
 - **v2.6.0** (2026-12-03) — From the portfolio's header and nav review. Authoring a spec gains: explore versus adapt, stated in every spec (an adapting funnel gets the current design's code as its base), purpose before specifics, the Settled Voice block (scoped to the initiative, with a stated-departure exception), no silent additions (`proposed_additions`), and a cold check of the spec before launch. Models: render agents in a refinement funnel are Opus and Fable only, a first funnel has at most one Sonnet render agent, and picks are logged in the funnel's README. "After the run" gains one batched, backgrounded real-Safari pass over the finalists, run by the orchestrator; render agents judge glass in Chromium. Calibration gains the header and nav lessons: a test tool's gap became a design decision, build with the platform, soak the finalists (one size, in the background), and picks by model.
 - **v2.5.0** (2026-12-02) — An overview artifact (a comparison page linking every render's artifact) is a default step after every funnel run.
