@@ -4,6 +4,10 @@
 
 **There is exactly one copy of everything here.** It lives at `~/.agents/`. Projects do not carry their own copies — the files in a project that mention this system are one-line redirects pointing back here. Every path below is real and absolute. Open them.
 
+**Sync it before you read on.** The one copy lives on GitHub (`github.com/seanivore/agent-protocol`), and sessions on other machines and in the cloud push to it.
+  - **On Sean's Mac** (`~/.agents` exists): run `git -C ~/.agents pull --ff-only` first. If the pull fails, say so in your first reply, and read the local copy.
+  - **In a cloud session** (`~/.agents` is missing): run `git clone --depth 1 https://github.com/seanivore/agent-protocol.git ~/.agents` first. Then read § V "Cloud sessions" for what isn't there.
+
 ---
 
 ## I. THE MAP
@@ -98,7 +102,11 @@ git push -u origin main
 git checkout -b dev
 ```
 
-`_git_init/` carries `.agents/AGENTS.md` and `.cursor/CURSOR.md` — both one-line redirects to this file. Nothing else about this protocol lives in a project.
+`_git_init/` carries three redirects to this file, and nothing else about this protocol lives in a project:
+  - **`CLAUDE.md`, at the repo root:** the one a cloud session loads (§ V, Cloud sessions). It carries the sync step: pull on the Mac, clone in the cloud.
+  - **`.agents/AGENTS.md`** and **`.cursor/CURSOR.md`:** one-line redirects for other tools.
+
+A project started before 2026-12-08 gets the root `CLAUDE.md` copied in from `_git_init/` the next time a session works in it.
 
 **In the first session**, `PROJECT_NAME.md`, `README.md`, and `GOALS.md` become the project's source of truth. Keep them that way — § V names the full set of core files and the session-close habit that keeps them honest.
 
@@ -129,8 +137,8 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 **Ledger his notes before you plan from them.** When Sean sends feedback or an update with more than a few distinct points (a document, a multi-paragraph message, a review of renders), don't plan from your own reading of it. A single read compresses his prose into your paraphrase, and the paraphrase drifts: specifics survive while their purpose drops, hedges harden into decisions, and an intent can flip. You won't notice, because you fill the gaps from memory (THE CORE #4). Do this instead:
 
   0. Save his words byte-exact to a file before any agent reads them. Paste the message as-is, or copy the document. Never retype or summarize it. The home is `assets/docs/intake/<YYYY-MM-DD>/` (in a repo without `assets/docs/`, the same folder under its docs folder). A project whose working repo is public keeps its intake in its private companion repo instead (`<project>-archive`, as `intake/<YYYY-MM-DD>/` there), and the public docs get each routed row's decision and ledger ID, never his quoted words. Each source is saved as `SOURCE_<PREFIX>.md`, where the prefix is a short code for that source, such as `FB` for a feedback document or `UM` for an update message.
-  1. A fresh agent writes `LEDGER.md` in that folder from the saved sources. Each distinct point gets one row: an ID (`<PREFIX>-NN`, such as `FB-03`), his words quoted verbatim, the purpose in his words (or "not stated"), his estimates marked as estimates, its kind (decision, request, delegated, question, or context), and where it gets recorded.
-  2. A cold agent checks the ledger against the saved sources and writes `CHECK_LEDGER.md` beside it. The ledger is fixed.
+  1. A fresh agent writes `LEDGER.md` in that folder from the saved sources. Each distinct point gets one row: an ID (`<PREFIX>-NN`, such as `FB-03`), his words quoted verbatim, the purpose in his words (or "not stated"), his estimates marked as estimates, its kind (decision, request, delegated, question, or context), and where it gets recorded. Sonnet is enough for this agent: the work is quoting and splitting, and the cold check behind it catches what it misses (Sean: "it gets reviewed anyway").
+  2. A cold agent checks the ledger against the saved sources and writes `CHECK_LEDGER.md` beside it. The ledger is fixed. The checker runs on Opus, since catching drift is the step that needs the most care.
   3. The rows are routed into the project docs, quoted rather than summarized. A cold agent checks the routed docs against the ledger (`CHECK_ROUTED.md`).
   4. The work plan cites ledger IDs, and a cold agent checks it against the ledger before work starts (`CHECK_PLAN.md`).
 
@@ -175,6 +183,13 @@ In his words: "they're cold so they should know nothing about my notes, etc. The
 **Compaction is the handoff.** You write your own compact argument **when Sean asks** — he watches the context and asks while it is fresh — and at the round boundaries `protocol/GAP_REVIEW.md` § Orchestrator hygiene names for the gap-review loop. Otherwise not proactively, and never into a file. Long is fine; context restarts at zero, so carry everything forward. Worked example: `~/.agents/templates/COMPACT_ARG_example.md`. Every compact argument, like every kickoff, carries the decision mode.
 
 **The session loop.** A project that runs on it says so in its README (the companion repo's, when the working repo is public) and keeps two standing files: `NEXT_SESSION.md`, the handoff (read order, where things stand, what's settled, next steps, known traps), and `KICKOFF.md`, the one prompt Sean pastes to start a session, which points at it. Both live in the private companion repo when the working repo is public. Every session in the loop starts by reading `NEXT_SESSION.md` and closes by rewriting it whole (never appending), pushing every repo it touched, and ending its last reply with the roadmap, a compact argument, and the kickoff. That close is the standing request for a compact argument the paragraph above waits for.
+
+**Cloud sessions.** A cloud session clones only the project repo. It loads the repo's root `CLAUDE.md`, which is why every project carries one (§ IV), but none of Sean's Mac: not his `~/.claude/CLAUDE.md`, not his settings, and not this project's auto-memory. Cloud threads inside a Claude Project don't apply the repo's `.claude/settings.json` either. So a cloud session works from text alone:
+  - **The protocol** comes from GitHub (the sync step at the top of this file). Protocol edits made in the cloud go up as a pull request for Sean to merge, as the first cloud edit did.
+  - **Commit messages** carry no trailer of any kind, `Co-Authored-By` and `Claude-Session` included (§ IX). Without Sean's settings, the harness's default asks for one, so leave it out yourself.
+  - **The memory** isn't there. Write anything the next session needs into the project's handoff (`NEXT_SESSION.md`, the session loop above), not only into memory.
+  - **Local-only files** aren't there: `skills/`, `tools/node_modules/` (install with `npm ci --prefix ~/.agents/tools` if you need the screenshot script), and the permissions copy. Never recreate the permissions copy in the cloud.
+  - **Sean's Mac doesn't update itself.** It gets cloud changes when its next session runs the sync step.
 
 **Permissions travel as a copy.** Agents can't edit their own Claude Code permissions, so the maintained copy of Sean's global `~/.claude/settings.json` is `~/.agents/tools/claude-settings.json`. Permissions are global by default: add a rule there when work needs it, assuming other projects will too. Then tell Sean in one plain sentence what changed and why, with the copy command: `cp ~/.agents/tools/claude-settings.json ~/.claude/settings.json`. The file is a byte-exact mirror and stays local: it is gitignored, so it never reaches this public repo, and it carries no changelog.
 
@@ -266,4 +281,4 @@ Much of the older text in these documents predates this section. Bring it in lin
 
 Fix drift you hit, whether or not you caused it. If you are unsure it is drift, ask.
 
-There is one copy of this system. Edit it at `~/.agents/`, record what changed in `~/.agents/protocol/CHANGELOG.md`, and commit — the repository is the history, and every project sees the change immediately because every project is reading this file.
+There is one copy of this system. Edit it at `~/.agents/`, record what changed in `~/.agents/protocol/CHANGELOG.md`, add a line for any MINOR or MAJOR version to the README's What's New and its current-version line, and commit. The repository is the history, and every project sees the change at its next sync (the top of this file). In Sean's words, the README should show "these kind of updates always right on the README.md front so people can understand how current it is."
