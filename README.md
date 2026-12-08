@@ -1,79 +1,153 @@
 # Agent Protocol
 
-A working method for building software with agentic tools, refined over about a year of real projects and rewritten from scratch in July 2026.
+A working method for doing real work with agentic tools, such as Claude Code. It started as a method for building software, and now runs every kind of session: product builds, design, writing, research, and a job search.
 
-It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning, 10% building — as a measurement, not a slogan. Everything here is machinery for making that real.
+It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
+
+**Current version:** v5.15.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
-## Start here
+## Start Here
 
-**[`AGENTS.md`](AGENTS.md)** is the entry point — the one document an agent reads at the start of every session. It maps everything else.
+**[`AGENTS.md`](AGENTS.md)** is the entry point: the one document an agent reads at the start of every session. It maps everything else.
 
 The core of it, briefly:
 
-- **Plan until it is *exclusively executable*.** The agent that builds it arrives with no prior context, looks nothing up, and decides nothing. It only locates and applies. If the builder has to decide something, the plan failed — it could decide wrong, and you will not be there.
-- **You cannot certify your own plan.** An author is structurally the worst judge of their own gaps: you fill them from memory while reading and experience the result as completeness. Certification takes many perspectives, each a genuinely clean instance sharing no conversation state with you.
-- **There is always something left, and that is the design.** A residual gap survives every round. Findings are the method working. A review that returns nothing has told you about the review, not about the plan.
+  - **Plan until it's *exclusively executable*.** The agent that builds it arrives with no prior context, looks nothing up, and decides nothing. It only locates and applies. If the builder has to decide something, the plan failed: it could decide wrong, and you won't be there.
+  - **You can't certify your own plan.** An author is structurally the worst judge of their own gaps, filling them from memory while reading. Certification takes many perspectives, each a clean instance that shares no conversation state with you.
+  - **There's always something left, and that's the design.** A residual gap survives every round. Findings are the method working. A review that returns nothing has told you about the review, not about the plan.
 
 ---
 
-## The documents
+## What It Covers
+
+**Every session starts the same way.** Each session reads the protocol, then routes its work:
+  - **Feature:** a software build, which gets the full planning loop and the gap-review gate;
+  - **Patch:** a known bug fix, done and verified, with git as the record;
+  - **Not a build:** writing, research, content, job-search work, and exploration, which get self-review and the human's review, with no gates.
+
+**Every session also states its decision mode:** the lens the agent makes calls through, and how many items reach the human. The human answers about ten one-line items, each with the agent's default in brackets, instead of being asked about everything.
+
+**The parts:**
+
+  + **The gap-review gate** (the star; [`protocol/GAP_REVIEW.md`](protocol/GAP_REVIEW.md)), for feature builds:
+    - A plan being "exclusively executable" is a claim. The gate tests it with cold instances trying to break it before any code exists.
+    - **A, cold:** the documents only, no repository. Wherever it gets stuck is where a builder would have guessed.
+    - **B, fidelity:** every quoted code block byte-matches the real code.
+    - **C, integration:** whether a call can happen at all.
+    - **D, contract seam:** what the call carries.
+    - Each pass is a new instance. The loop ends when a fresh pass of each angle finds nothing load-bearing, never when it feels close.
+  + **The intake ledger** ([`AGENTS.md`](AGENTS.md) § V), for the human's feedback:
+    - Long notes are saved byte-exact.
+    - A fresh agent splits them into a ledger of quoted rows, each with its purpose, and a cold agent checks the ledger before anyone plans from it.
+    - A single read compresses a person's prose into the agent's paraphrase, and the paraphrase drifts. The ledger lets the person write as it flows.
+    - Voice notes settle their transcript first.
+  + **Cold and context-primed review** of outward work, such as copy, a profile, or a page:
+    - **A cold reviewer** sees only the assets.
+    - **A context-primed reviewer** also reads the narrative they were written from.
+  + **The design method** ([`design/`](design/)), for anything with a UI:
+    - **Design funnels:** multi-agent runs that render several real directions for the human to rank and compose from. They include a component mode for one hard piece, built to a measured reference image.
+    - **Frontend Design:** the picks are built and polished into the real front end before the plan is gated, so the gate certifies a plan that already contains the UI.
+    - **Corrective phone sizing,** because agents oversize mobile by habit.
+    - It's set up for Claude Design now living inside Claude: renders and designs are published as private artifacts that the human reviews and comments on at claude.ai.
+  + **The session loop:** a standing `NEXT_SESSION.md` handoff and `KICKOFF.md` prompt, rewritten at every close. Every session ends with a roadmap, a compact argument, and the next kickoff, so a fresh instance never reconstructs where things stood from git alone.
+  + **Orchestration:** a standing yes for multi-agent runs (peer agents and scripted workflows), right-sized to the job, with the scale stated at launch.
+  + **A tools ledger** ([`references/TOOLING.md`](references/TOOLING.md)): the proven tool for each job, a standing yes to install what keeps the work agentic, and shared installs in [`tools/`](tools/), such as a headless screenshot script with a real-Safari engine.
+  + **One writing standard** ([`AGENTS.md`](AGENTS.md) § IX): one clear structure for every reader, whether a person or an agent.
+
+---
+
+## What's New
+
+The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+
+  + **v5.15.0** (2026-12-08):
+    - Cloud sessions fetch the protocol from GitHub, and local sessions pull it first.
+    - Ledger writers run on Sonnet, and the cold checker on Opus.
+    - Design funnels gain a component mode.
+  + **v5.14.0** (2026-12-07):
+    - Public working repos keep raw intake in a private companion repo.
+    - The session loop (`NEXT_SESSION.md` and `KICKOFF.md`).
+    - A local permissions copy.
+  + **v5.13.0** (2026-12-04):
+    - Voice-note transcripts settle before the ledger.
+    - Cold and context-primed review.
+    - Agent browser runs stay headless.
+  + **v5.12.0** (2026-12-03):
+    - The intake ledger.
+    - Real-Safari checks for glass effects.
+    - The settled voice carried into every design funnel.
+  + **v5.11.0** (2026-12-02):
+    - Frontend Design replaces the separate Claude Design pass.
+    - The decision mode.
+    - The *Not a build* route.
+    - A permanent tools folder.
+  + **v5.10.0 and v5.9.0** (2026-12-02 and 11-30):
+    - Mobile sizing.
+    - How funnel runs execute.
+    - The tools ledger and the standing yes to install.
+  + **v5.8.0** (2026-11-30):
+    - Claude Design lives in Claude.
+    - A standing yes for orchestration.
+
+---
+
+## The Documents
 
 | | |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | the always-on starting point; read in full, every session |
 | [`DEVELOPER_PROFILE.md`](DEVELOPER_PROFILE.md) | who the agent is working with, and how |
-| [`protocol/GAP_REVIEW.md`](protocol/GAP_REVIEW.md) | the review gate, end to end — the heart of the method |
+| [`protocol/GAP_REVIEW.md`](protocol/GAP_REVIEW.md) | the review gate, end to end: the heart of the method |
 | [`protocol/DIRECTORY_PROTOCOL.md`](protocol/DIRECTORY_PROTOCOL.md) | naming, versioning, retention |
 | [`protocol/GIT_AND_DEPLOY.md`](protocol/GIT_AND_DEPLOY.md) | branching, tags, environments, key discipline |
 | [`protocol/MEMORY_ROUTING.md`](protocol/MEMORY_ROUTING.md) | which tier a given fact belongs in |
-| [`design/`](design/) | the interactive-design method: funnels, Frontend Design, and phone sizing |
-| [`references/`](references/) | reference guides — CDN, Stripe, research, copywriting, writing layout |
-| [`templates/`](templates/) | starting points for a project's architecture doc, README, and build guide |
+| [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md) | every version, with its reason |
+| [`design/`](design/) | funnels, Frontend Design, the design language, phone sizing |
+| [`references/`](references/) | tooling, CDN, Stripe, research, copywriting, writing layout |
+| [`templates/`](templates/) | a project's architecture doc, README, goals, and build guide |
+| [`tools/`](tools/) | shared installs, such as the screenshot script |
 
 ---
 
-## The gap-review gate
+## Why It's One Repository
 
-The part that does the most work. A plan being "exclusively executable" is a *claim*; the gate is how the claim gets tested, by cold instances trying to break it before any code exists.
+This used to be a single large file, copied into every project and synced by hand. It reached about 12,700 words after a year of appending, each hard-won lesson arriving as a new paragraph beside the old ones. Agents started searching it instead of reading it, which defeats the point of a must-read document.
 
-Four angles, each defined by what its **access** lets it find:
-
-- **A — cold.** The documents only, no repository. The absence is the entire point: a reviewer that cannot open a file cannot quietly fill a gap from the code, so wherever it gets stuck is exactly where the builder would have had to guess.
-- **B — fidelity.** Every quoted before/after block byte-matches the real code; every new block applies cleanly.
-- **C — integration.** Does it fit the wider system? C audits *the pipes* — whether a call can happen at all.
-- **D — contract seam.** D audits *the payload* — what the call carries.
-
-Each pass is a new instance. Each writes its own findings file, kept standing forever. Angles close one at a time, and a passed angle re-runs only when a change lands in its lane. The loop ends when a fresh pass of each angle finds nothing load-bearing — never when it feels close.
+So it was rewritten from its concepts, split into purpose-built documents, and moved to one canonical copy. Projects hold a one-line pointer and nothing else. `.agents/` is the cross-tool convention, and it's used here deliberately. Where a tool insists on its own file, that file is a redirect.
 
 ---
 
-## Why it is one repository
+## Using It Yourself
 
-This used to be a single large file copied into every project and synced by hand. It reached about 12,700 words after a year of appending — each hard-won lesson arriving as a new paragraph beside the old ones, with its own war story — and agents started searching it instead of reading it, which defeats the point of a must-read document.
-
-So it was rewritten from its concepts rather than edited, split into purpose-built documents, and moved to one canonical copy. Projects hold a one-line pointer and nothing else. The always-on file, `AGENTS.md`, is about 4,000 words, down from ~12,700.
-
-`.agents/` is the cross-tool convention, and this uses it deliberately. Where a specific tool insists on its own file, that file is a redirect and holds nothing else.
-
----
-
-## Using it yourself
-
-Clone to `~/.agents/`, then point your tool at it:
+**On your own machine,** clone it to `~/.agents/` and point your tool at it:
 
 ```bash
-git clone git@github.com:seanivore/agent-protocol.git ~/.agents
+git clone https://github.com/seanivore/agent-protocol.git ~/.agents
 mkdir -p ~/.claude
-echo '@~/.agents/AGENTS.md' >> ~/.claude/CLAUDE.md
+echo 'Agents must follow Agent Protocol: read ~/.agents/AGENTS.md in full at the start of every session.' >> ~/.claude/CLAUDE.md
 ```
 
-`skills/` is gitignored — that directory is managed by the [skills CLI](https://github.com/vercel-labs/skills) and belongs to its own upstream repos.
+Pull it at the start of a session (`git -C ~/.agents pull --ff-only`), so edits made from other machines or cloud sessions arrive.
+
+**In cloud sessions,** which clone only the project repo, nothing from your machine is there: not `~/.agents`, not your `~/.claude/CLAUDE.md`, and not your settings or memory. A cloud session does load the repo's root `CLAUDE.md`, so give every project one that fetches the protocol:
+
+```markdown
+This project follows the Agent Protocol. Read ~/.agents/AGENTS.md in full first.
+If ~/.agents exists: git -C ~/.agents pull --ff-only
+If it's missing (a cloud session): git clone --depth 1 https://github.com/seanivore/agent-protocol.git ~/.agents
+```
+
+Two details from the Claude Code docs:
+  - Cloud threads inside a Claude Project don't apply the repo's `.claude/settings.json`, including hooks and the commit `attribution` setting. That's why the protocol carries its rules as text that the agent follows, for example "no commit trailers".
+  - A cloud environment's setup script can clone the protocol once and cache it, if you'd rather not depend on the agent doing it.
+
+**What stays local:** `skills/` is managed by the [skills CLI](https://github.com/vercel-labs/skills), and `tools/node_modules/` installs with `npm ci --prefix ~/.agents/tools`. Both are gitignored, as is a personal permissions copy (`tools/claude-settings.json`). Only the protocol text travels through GitHub.
 
 The repository is licensed under [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0): reuse and adapt it with credit.
 
-Fair warning: [`DEVELOPER_PROFILE.md`](DEVELOPER_PROFILE.md) and parts of `references/` are specific to one person and one set of services. The method in [`AGENTS.md`](AGENTS.md) and [`protocol/`](protocol/) is the portable part.
+Fair warning: [`DEVELOPER_PROFILE.md`](DEVELOPER_PROFILE.md) and parts of `references/` are specific to one person and one set of services. The method in [`AGENTS.md`](AGENTS.md), [`protocol/`](protocol/), and [`design/`](design/) is the portable part.
 
 ---
 
