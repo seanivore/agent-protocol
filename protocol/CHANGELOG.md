@@ -6,6 +6,21 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.15.0 — 2026-12-08 — Cloud sessions fetch the protocol; ledger models; component funnels
+
+**Why (cloud)**: Sean began running sessions in the cloud, from a Claude Project. A cloud session clones only the project repo, so it never saw `~/.agents`, his `~/.claude/CLAUDE.md`, his settings, or memory. Its commits carried trailers, and its protocol edits reached GitHub but not his Mac, which then needed a manual pull. Per the Claude Code docs, a cloud session loads the repo's root `CLAUDE.md`, and cloud threads in a Claude Project don't apply the repo's `.claude/settings.json`, so a settings hook can't be the fix.
+
+**Why (ledger models)**: Sean asked whether ledger writers need Opus: "it gets reviewed anyway".
+
+**Why (component mode)**: the portfolio's glass keys missed twice from prose, then matched in structure once built to a measured reference image.
+
+- `AGENTS.md`, top: sync before reading. Pull with `--ff-only` on the Mac, or clone with `--depth 1` in the cloud.
+- `AGENTS.md` § IV: `_git_init/` carries a root `CLAUDE.md` with the sync step. Older projects get it the next time a session works in them.
+- `AGENTS.md` § V, "Cloud sessions": what a cloud session lacks, no commit trailers of any kind, the handoff carries what memory would, and cloud protocol edits go up as a pull request.
+- `AGENTS.md` § V: ledger writers run on Sonnet, and the cold checker on Opus.
+- `design/DESIGN_FUNNEL.md` v2.7.0: component mode (optional). It covers a reference image as the target, a measured construction sheet with a cold check, plan-first builders with compare rounds, a fresh reviewer per render, convergence from one shared sheet, an integration review against the host layout, and naming what the medium can't reach.
+- `README.md`: rewritten for every kind of session, with a What's New section kept current at each version, and accurate cloud-setup notes.
+
 ## v5.14.0 — 2026-12-07 — Public repos keep intake private; the session loop; the permissions copy
 
 **Why**: Thot moved to working in a public repo, where raw notes must stay out of view. Sean also wanted every session to end ready for the next, and a way to keep permissions current without agents editing their own.
