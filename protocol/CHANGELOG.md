@@ -16,7 +16,7 @@ Version numbers here track the protocol itself, not any project.
 
 - `AGENTS.md`, top: sync before reading. Pull with `--ff-only` on the Mac, or clone with `--depth 1` in the cloud.
 - `AGENTS.md` § IV: `_git_init/` carries a root `CLAUDE.md` with the sync step. Older projects get it the next time a session works in them.
-- `AGENTS.md` § V, "Cloud sessions": what a cloud session lacks, no commit trailers of any kind, the handoff carries what memory would, and cloud protocol edits go up as a pull request.
+- `AGENTS.md` § V, "Cloud sessions": what a cloud session lacks, no commit trailers of any kind, the handoff carries what memory would, and cloud protocol edits push straight to `main` once Sean okays the push in that session, never as a pull request (Sean, 2026-12-08).
 - `AGENTS.md` § V: ledger writers run on Sonnet, and the cold checker on Opus.
 - `design/DESIGN_FUNNEL.md` v2.7.0: component mode (optional). It covers a reference image as the target, a measured construction sheet with a cold check, plan-first builders with compare rounds, a fresh reviewer per render, convergence from one shared sheet, an integration review against the host layout, and naming what the medium can't reach.
 - `README.md`: rewritten for every kind of session, with a What's New section kept current at each version, and accurate cloud-setup notes.
