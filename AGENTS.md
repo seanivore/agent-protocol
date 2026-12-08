@@ -224,7 +224,7 @@ Reach for the document that matches where you are:
 
 - `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` — the aesthetic and interaction vocabulary. Use it to *name* a direction.
 - `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` — how to wield the Language: levers, briefing checklist, feedback vocabulary, the anti-slop acceptance checklist.
-- `~/.agents/design/DESIGN_FUNNEL.md` — the re-runnable funnel that renders several distinct named directions to rank. Use it when the direction is open. Ships with `DESIGN_FUNNEL_SPEC.md` and `design_funnel.mjs`.
+- `~/.agents/design/DESIGN_FUNNEL.md` — the re-runnable funnel that renders several distinct named directions to rank. Use it when the direction is open. When you know what you want, use one builder instead, as a peer agent, and iterate; small changes to one design can go through the artifact's own chat. Ships with `DESIGN_FUNNEL_SPEC.md` and `design_funnel.mjs`.
 - `~/.agents/design/MOBILE_DESIGN.md` — viewport facts and corrective phone sizing. Agents oversize mobile by habit; read it before designing or briefing any UI, and copy its sizing section into every funnel spec.
 - `~/.agents/design/FRONTEND_DESIGN.md` — the Frontend Design phase: after planning and the funnels, the picks are built and polished into the real front end, as artifacts Sean comments on, and the result is baked into the plan before the gate. Also the contract seam and the reverse-gap discipline. **Read this together with `protocol/GAP_REVIEW.md`** (Phase 1b and § The Frontend Design seam). Where the front end lands in a build guide, and what to do when it surfaces backend needs nobody planned, is part of the build sequence, not a side topic.
 
