@@ -14,7 +14,7 @@ Checks two kinds of quotes in DOC:
 A quote passes when it appears in any source after whitespace, case, smart
 quotes, dashes, and markdown emphasis are normalized. "[...]" or "..." marks
 an omission: each piece between them must appear, in order, in one source.
-Line citations inside a quote, such as "(L7)" or "(L12-L14)", are ignored.
+Line citations inside a quote, such as "(L7)", "(L12-L14)", or "(L12 to L14)", are ignored.
 Misses print with the closest real passage, so they can be fixed in place.
 Inline spans also catch quotes of other documents; those misses are expected
 when only his sources are passed, so read them, don't blindly "fix" them.
@@ -40,7 +40,7 @@ def pieces(q):
     return [p.strip(" \"'") for p in OMIT.split(q) if len(p.strip(" \"'")) >= 4]
 
 
-CITE = re.compile(r"\s*[(\[]\s*(?:L|lines?\s*)\d+(?:\s*[-\u2013,]\s*L?\d+)*\s*[)\]]\s*", re.I)
+CITE = re.compile(r"\s*[(\[]\s*(?:L|lines?\s*)\d+(?:\s*(?:[-\u2013,]|to|and)\s*L?\d+)*\s*[)\]]\s*", re.I)
 
 
 def strip_cites(q):
