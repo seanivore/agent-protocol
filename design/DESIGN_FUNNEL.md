@@ -152,6 +152,8 @@ Sometimes one piece needs a funnel of its own: a single component that keeps mis
 
 ### Authoring a funnel spec
 
+  + **Every brief opens with the template's § 0, "How You Work",** copied as is: the goal outranks the recipe, common sense wins, turn in two when a rule blocks the look, come back to the orchestrator, judge your own work, report in your own words. It's the standing operating layer for every render agent, rebuilder, and critic, and it grows when a run teaches something general.
+
   + Start from images if words are the hard part
     - hand the orchestrator reference images, a mood board, or screenshots and have it translate them into the "§2 The bar" vocabulary — putting a vision into words is exactly what the planner is for, and it should never block starting
     - this is the "describe what you built" round-trip run the other direction: pictures in, vocabulary out
