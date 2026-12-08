@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.17.0 — 2026-12-08 — Cloud environments sync the protocol in their setup script
+
+**Why**: Sean asked whether the protocol noted the cloud environment's setup script, which an earlier cloud agent suggested could pull the protocol and the other things cloud sessions lack. Only the README mentioned it, as an optional one-liner, and no script existed.
+
+- `tools/cloud-setup.sh`, new: clones or pulls the protocol and installs `tools/`, never exits non-zero. Pasted once into each cloud environment's "Setup script" field.
+- `AGENTS.md` § V, "Cloud sessions": the setup script, why the root `CLAUDE.md` pull still runs (the setup result is cached for up to about seven days), and why permissions can't travel this way.
+
 ## v5.16.0 — 2026-12-08 — Component funnels keep the look at the new size
 
 **Why**: the portfolio's glass-keys round 3 fitted picked keys into the site's header. Every spec check passed, and the look was lost: the ridge band shrank into hard hairlines and the crystal bevel into flat rings. No agent stopped, and the orchestrator passed it on placement. Sean: "that should have been reason for them to stop and either regroup internally, to you, or hard stop".

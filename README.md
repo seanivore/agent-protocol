@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v5.16.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v5.17.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -62,6 +62,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v5.17.0** (2026-12-08): a cloud environment's setup script (`tools/cloud-setup.sh`) syncs the protocol before each session starts.
   + **v5.16.0** (2026-12-08): a new `DESIGN_AGENTS.md` for every design job; design agents run as peer agents with creative control, never scripts, and every design funnel gets a common-sense critique round before the human sees anything. Components fitted into a host are redesigned at the new size, and agents stop when the look is lost.
   + **v5.15.0** (2026-12-08):
     - Cloud sessions fetch the protocol from GitHub, and local sessions pull it first.
@@ -143,7 +144,7 @@ If it's missing (a cloud session): git clone --depth 1 https://github.com/seaniv
 
 Two details from the Claude Code docs:
   - Cloud threads inside a Claude Project don't apply the repo's `.claude/settings.json`, including hooks and the commit `attribution` setting. That's why the protocol carries its rules as text that the agent follows, for example "no commit trailers".
-  - A cloud environment's setup script can clone the protocol once and cache it, if you'd rather not depend on the agent doing it.
+  - A cloud environment's setup script can clone the protocol before the session starts: paste the body of [`tools/cloud-setup.sh`](tools/cloud-setup.sh) into the environment's "Setup script" field. Its result is cached for up to about seven days, so keep the `CLAUDE.md` pull as well.
 
 **What stays local:** `skills/` is managed by the [skills CLI](https://github.com/vercel-labs/skills), and `tools/node_modules/` installs with `npm ci --prefix ~/.agents/tools`. Both are gitignored, as is a personal permissions copy (`tools/claude-settings.json`). Only the protocol text travels through GitHub.
 
