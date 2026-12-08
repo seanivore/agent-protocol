@@ -148,6 +148,10 @@ Sometimes one piece needs a funnel of its own: a single component that keeps mis
     - default: no — keep the spec self-contained, so embed the concrete meaning of any named start or axis term the spec uses, not just its name (a lens agent should not have to go read a dictionary to render faithfully)
     - option: if you would rather reference than embed, tell the agents in the spec they may read `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` for the vocabulary — but the spec must still stand alone
 
+  + A reference image (optional, the orchestrator's call)
+    - when a description isn't landing, in any funnel, ask the human for a reference image. They can make one with an image model, such as Nano Banana. In Sean's words, it's "another item the DESIGN_FUNNEL.md could suggest", and it's "for the agent orchestrating the project to decide what is needed".
+    - Component mode, above, shows how to measure an image and build to it.
+
   + Know whether the funnel explores or adapts
     - every spec says which, in § 1 of the template ("Adapting or exploring"), first funnel included
     - **Exploring** a new look: keep the current UI out of it. Don't feed agents current-state screenshots; they design to the requirements, not the existing mess (keep those as your own reference).
