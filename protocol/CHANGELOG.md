@@ -6,6 +6,14 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.19.0 — 2026-12-08 — A script checks quotes; cold checks read for meaning
+
+**Why**: Sean, waiting on another ledger check: "why are simple mistakes being made when copying text form one place to another". The same slow review of copied text was happening in another project. Models retype quotes rather than copy them, so drift is normal, and a reader is a slow way to find it.
+
+- `tools/quote_check.py`, new: confirms every quote in a doc is verbatim from its sources, and prints the closest real passage for each miss.
+- `AGENTS.md` § V, steps 2 and 3: run the script first. The cold agent then checks coverage and meaning, not quote wording. Long notes (past about 80 lines or 30 points) fan out by section across parallel ledger agents, and routing can run one agent per doc.
+- `references/TOOLING.md` § Validation: the entry.
+
 ## v5.18.0 — 2026-12-08 — The last design review runs on the dev deployment
 
 **Why**: Sean, reviewing his portfolio's front end: "the real last design pass, though hopefully with no feedback, should always be on the dev deployement not an artifact. It could even soak that way". The hard break, where design ended before the build, existed because Claude Design and Claude Code were two different tools.
