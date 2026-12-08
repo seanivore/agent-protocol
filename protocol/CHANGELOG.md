@@ -10,7 +10,7 @@ Version numbers here track the protocol itself, not any project.
 
 **Why**: Sean, reviewing his portfolio's front end: "the real last design pass, though hopefully with no feedback, should always be on the dev deployement not an artifact. It could even soak that way". The hard break, where design ended before the build, existed because Claude Design and Claude Code were two different tools.
 
-- `design/FRONTEND_DESIGN.md` v3.1.0: step 7, the last review on the dev deployment, and the reason for it. Notes from that review are fixed in code and logged in `BUG_REPORT`, with no re-pin. Artifact rounds stay the review surface before the gate.
+- `design/FRONTEND_DESIGN.md` v3.1.0: step 7, the last review on the dev deployment, and the reason for it. It's an everything pass, covering design and function together (Sean: "it will be about funcitonality too"); an artifact can't show the real spacing, the footer, or the flows. Notes from that review are fixed in code and logged in `BUG_REPORT`, with no re-pin. Artifact rounds stay the review surface before the gate.
 - `protocol/GAP_REVIEW.md`: the order ends with that review, and "no return trip" becomes "no new design phase".
 
 ## v5.17.0 — 2026-12-08 — Cloud environments sync the protocol in their setup script
