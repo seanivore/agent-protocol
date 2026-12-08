@@ -1,17 +1,17 @@
 # Design Funnel
 
-**Version**: v2.7.0 · **Last Updated**: 2026-12-08
+**Version**: v2.8.0 · **Last Updated**: 2026-12-08
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
-**Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
+**Companions**: `~/.agents/design/DESIGN_AGENTS.md` (how every design agent works, and which mode to use: read it first), `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
 
 ---
 
 ## Who does what (this trips people up — read it)
 
   + **Claude Code runs funnels**
-    - the orchestrator and its peer agents, through the Workflow tool
-    - a funnel is filesystem, Workflow-tool, and many-agents territory, so it executes here
+    - the orchestrator and its peer agents, launched with the Agent tool (not Workflow scripts; `DESIGN_AGENTS.md`)
+    - a funnel is filesystem and many-agents territory, so it executes here
   + **The renders can be viewed in claude.ai**
     - the main loop can publish them as private artifacts: one HTML page per direction, one comparison page with every direction side by side, or a Design canvas with one artboard per direction
     - the human then views, ranks, and comments on claude.ai instead of opening local files
@@ -25,12 +25,11 @@
 
 ## When to reach for it
 
+**First, check you need a funnel at all** (`DESIGN_AGENTS.md` § Pick the Mode). A funnel is for choosing among directions. When you know what you want, use a builder.
+
 You want something nice, confirmed modern through research, but otherwise don't have a current specific vision. This could mean providing parts you already have like a palette, or types of potential palettes, but it could also mean providing a general vibe or archetype that should be aimed for. If you already can see exactly what you want, then you probably don't need a funnel, unless it is to get a concrete example and put into words what is only in the mind.
 
 It also earns its cost on surfaces you'd never call design-led: a render-heavy funnel over a "boring" `/admin` panel for an online store once returned six similar results — **and one was immaculate and polished in a way no single attempt would have found**. Surfacing that one outlier is the tool's value.
-
-**When you know what you want, don't funnel: use a builder.** A funnel is for choosing among directions. Once the direction is picked and the work left is fidelity (fitting a component into its host, matching a reference, polishing), run one designer as a peer agent with the § 0 brief, look at its work yourself, and iterate. The glass keys took three funnel rounds after the look was already chosen. Sean: "we know what we want so we don't need a funnel", and "we didn't need a funnel anyway, we needed a builder".
-  - **Small changes to one design** can go straight through the artifact's built-in Claude chat on claude.ai, where the human pushes it a certain way themselves. Sean: it's "only handy when it is little things, not a big chunk of feedback". A big chunk of feedback still comes back to the orchestrator, which ledgers it and briefs the builder.
 
 ---
 
@@ -140,16 +139,7 @@ Sometimes one piece needs a funnel of its own: a single component that keeps mis
     - Say in the overview page what's the component and what's scaffolding. Where you can, show the component placed into a shot of the real layout.
     - An integration reviewer, an agent given the host page's layout, checks size, placement, and what the host already provides, so the human's review can stay on taste. In Sean's words: "components seem like they might always need feedback from a 'how to integrate' perspective, not necessarily always from me".
   + **Name what the medium can't reach.** Flat CSS can't show light refracting through a thick bevel, for example. List such gaps for the human; don't claim them as matched.
-  + **Fitting a component into its host is a redesign at the new size, not a scale-down.**
-    - In the glass-keys round 3, the picked keys shrank from 108 px to 67 px tall to fit the site's header, and the spec scaled the ridge band and the bevel with them. The many-line band became a barcode of hard hairlines, and the thick crystal bevel thinned to flat rings. Sean: "it seems very clear to me what was lost in resizing and stuff and i want our process to better take those things into account."
-    - So the spec names the look to keep as the goal (here, the reference's glass depth), and gives the builder latitude to change the recipe to keep it at the new size: fewer strokes, inset lines, a bevel redrawn for the smaller key. Measured numbers are a starting point, never a reason to ship a look that's gone.
-  + **Judge the look, not only the spec. Stop when the look is lost.**
-    - Every compliance check in round 3 passed (positions, contrast ratios, pixel-aligned ribs) while the result looked wrong.
-    - Every builder and every reviewer answers one question at actual size, beside the reference: does this still read as the same object, and is it beautiful? If not, fix it with that latitude. If it can't be fixed within the brief, stop and report to the orchestrator instead of finishing.
-    - The orchestrator's own review before the human sees anything is a taste review too, at actual size and zoomed in. A render that has lost the look doesn't go to the human as a choice.
-    - Sean: "the entire glass effect that was so beautifully achieved in the nano banana image was completely lost here and that should have been reason for them to stop and either regroup internally, to you, or hard stop".
-  + **Give the builders creative control.** Agents copying a recipe exactly wait for the human to apply taste. Brief the goal and the reason for each constraint, mark which constraints are firm (the human's words) and which are the orchestrator's starting values, and invite departures that serve the goal, recorded with a reason. Sean: "Damn I wish the designers had taking a little creative control in this one".
-  + **When a constraint blocks the look, make two.** A builder that finds the brief stopping it from making the thing work doesn't freeze or ship the weaker version. It copies its render and builds a second one that breaks the blocking constraint, named for what it breaks and why. The human then sees the brief-faithful version beside the one that works. Sean: "its like they're too afraid to make things work. it almost makes me want them to just copy their work and make two if they hit that point".
+  + **Fitting the component into its host, judging the look, creative control, and making two** are general to all design agents: `DESIGN_AGENTS.md`.
 
 ## The setup 
 
@@ -228,8 +218,7 @@ Discussion with the orchestrator should occur to plan the funnel spec, helping b
     - `MODELS` — optional per-phase model overrides
     - `RENDER_CLUSTERS` — one showcase per direction by default; add clusters to slice each direction into component sets
 
-  + **Run design funnels as peer agents, not Workflow scripts** (Sean's call, 2026-12-08: "i'd rather just run them as normal peer agents instead"). Launch each renderer and critic with the Agent tool, in the background, and stay in the loop: read each report, look at the render, send a builder back with SendMessage, and let any agent stop and ask. The example script and the shapes below still describe the rounds; the orchestrator runs them by hand.
-  + **A render agent is a designer, not an execution builder.** `AGENTS.md` THE CORE #3 ("the builder decides nothing") is for building software from a certified plan. It never applies to rendering a design. Funnels A and B (2026-12-02) were Workflow runs with open, goal-first briefs, and Sean liked them. The glass-keys rounds were Workflow runs with recipe briefs ("follow it exactly", every number from a sheet, "a Call is settled, don't reopen it"), and the agents never deviated, even when they could see it wasn't working. A Workflow agent can't come back to ask mid-run, so a strict brief turns into strict copying. Brief the goal and the look first, mark which constraints are the human's and which are starting values, and say plainly that departures that serve the look are wanted. Sean: "i thikn they make the agents NEVER deviate". Rule-heavy briefs aren't the problem on their own: in Sean's other projects, peer agents with strict briefs still deviated when common sense said to. "Seems like these scripts just aren't for art!"
+  + **Funnels run as peer agents, not Workflow scripts** (Sean, 2026-12-08), and render agents are briefed as designers: `DESIGN_AGENTS.md`.
   + **The script serves the judgment, never the other way round.** A script only routes work: who runs, in what order, in parallel. Every funnel script must let any builder return a second, named variant (make two), loop a critic per render with send-backs (R5), and let any agent stop and report instead of finishing. A script that can't do those is a bad script: rewrite it, or run the funnel by hand with peer agents. Sean: "if it doersnt because of th script then thats a bad workflow and we dont need the script right?"
   + Authoring a bespoke script (the normal path)
     - state the two planning inputs (what you're working with / what you need to figure out), then describe the funnel you want — rounds, how many renders, what gets compared — and have the orchestrator/an agent write a new Workflow script modeled on the example
