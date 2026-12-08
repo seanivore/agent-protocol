@@ -37,7 +37,7 @@ The four-round shape below is what `design_funnel.mjs` implements and what the f
 
 ### The rounds (as implemented in the example script)
 
-Four rounds, run as a Workflow. ~two dozen agents; bounded; watch with `/workflows`.
+Four rounds, plus R5's critique. Run them as peer agents with the Agent tool (Sean, 2026-12-08), not as a Workflow script; the script below records the shape.
 
   + **R1 — Research + Pitch** — parallel lenses, each web-grounded
     - angles: current-year trends (fresh vs stale) · palette + type + finish · motion + interaction · archetype-first · innovation/showcase
@@ -223,6 +223,7 @@ Discussion with the orchestrator should occur to plan the funnel spec, helping b
     - `MODELS` — optional per-phase model overrides
     - `RENDER_CLUSTERS` — one showcase per direction by default; add clusters to slice each direction into component sets
 
+  + **Run design funnels as peer agents, not Workflow scripts** (Sean's call, 2026-12-08: "i'd rather just run them as normal peer agents instead"). Launch each renderer and critic with the Agent tool, in the background, and stay in the loop: read each report, look at the render, send a builder back with SendMessage, and let any agent stop and ask. The example script and the shapes below still describe the rounds; the orchestrator runs them by hand.
   + **A render agent is a designer, not an execution builder.** `AGENTS.md` THE CORE #3 ("the builder decides nothing") is for building software from a certified plan. It never applies to rendering a design. Funnels A and B (2026-12-02) were Workflow runs with open, goal-first briefs, and Sean liked them. The glass-keys rounds were Workflow runs with recipe briefs ("follow it exactly", every number from a sheet, "a Call is settled, don't reopen it"), and the agents never deviated, even when they could see it wasn't working. A Workflow agent can't come back to ask mid-run, so a strict brief turns into strict copying. Brief the goal and the look first, mark which constraints are the human's and which are starting values, and say plainly that departures that serve the look are wanted. Sean: "i thikn they make the agents NEVER deviate".
   + **The script serves the judgment, never the other way round.** A script only routes work: who runs, in what order, in parallel. Every funnel script must let any builder return a second, named variant (make two), loop a critic per render with send-backs (R5), and let any agent stop and report instead of finishing. A script that can't do those is a bad script: rewrite it, or run the funnel by hand with peer agents. Sean: "if it doersnt because of th script then thats a bad workflow and we dont need the script right?"
   + Authoring a bespoke script (the normal path)
