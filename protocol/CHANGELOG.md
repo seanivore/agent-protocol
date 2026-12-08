@@ -11,7 +11,7 @@ Version numbers here track the protocol itself, not any project.
 **Why**: the portfolio's glass-keys round 3 fitted picked keys into the site's header. Every spec check passed, and the look was lost: the ridge band shrank into hard hairlines and the crystal bevel into flat rings. No agent stopped, and the orchestrator passed it on placement. Sean: "that should have been reason for them to stop and either regroup internally, to you, or hard stop".
 
 - `design/DESIGN_FUNNEL.md` v2.8.0: R5, a common-sense critique round in every funnel. A fresh critic per render, beside what it was built from, passes it or sends it back, at most twice, so obviously bad work never reaches the human (Sean: "critical thinking common sense rounds").
-- `design/DESIGN_FUNNEL.md` v2.8.0, component mode: fitting into a host is a redesign at the new size, with the look as the goal and latitude to change the recipe; every builder, reviewer, and the orchestrator judge the look at actual size and stop when it's lost; builders get creative control, with firm and starting constraints marked.
+- `design/DESIGN_FUNNEL.md` v2.8.0, component mode: fitting into a host is a redesign at the new size, with the look as the goal and latitude to change the recipe; every builder, reviewer, and the orchestrator judge the look at actual size and stop when it's lost; builders get creative control, with firm and starting constraints marked, and a builder blocked by a constraint makes a second render that breaks it, named, rather than freezing.
 
 ## v5.15.0 — 2026-12-08 — Cloud sessions fetch the protocol; ledger models; component funnels
 
