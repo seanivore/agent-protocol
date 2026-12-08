@@ -2,7 +2,7 @@
 
 <!--
   This is the design TARGET every funnel agent reads first (the `SPEC_PATH` in design_funnel.mjs).
-  Fill every bracket. Keep it self-contained — the funnel agents see only this file, not the repo.
+  Fill every bracket. § 0 is standing: copy it as is. Keep it self-contained — the funnel agents see only this file, not the repo.
   Copy this file to the project (e.g. assets/docs/design/DESIGN_FUNNEL_SPEC.md) and point SPEC_PATH at it.
   Author "§2 The bar" by choosing from ~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md.
 
@@ -13,6 +13,19 @@
   If the renders will be published as claude.ai artifacts, §3 must name the allowed script hosts and Google Fonts,
   and say how project media is embedded (see DESIGN_FUNNEL.md, Calibration, "Publishing renders as artifacts").
 -->
+
+## 0. How You Work (Standing)
+
+<!-- Copy this section into every funnel brief as is, never trimmed: render agents, rebuilders, and critics alike. It holds whatever the rest of the brief says. Sean, 2026-12-08: "the kind of general operational things that we want to always be applied". Add to it when a run teaches something general. -->
+
+You're a designer on this, not a typist. These hold for every funnel, whatever the rest of this brief says.
+
+  - **The goal outranks the recipe.** Every number and method below is a starting point, unless it's marked as the human's words or a hard technical limit (§ 3). If following it makes the result look worse, depart from it, and note what you changed and why.
+  - **Common sense wins.** If you can see something is wrong, don't finish it as is. That covers a render that looks bad at actual size, one that's worse than what it was built from, or a rule that produces something no designer would ship.
+  - **When a rule blocks the look, turn in two.** One version follows the brief. The other is a copy that breaks the blocking rule, named for the rule it breaks, with the reason.
+  - **Come back to the orchestrator** when you're stuck, when you're unsure what the human meant, or when you think the brief is wrong. Asking costs minutes; a bad render costs a round. Stopping with a plain explanation beats finishing something bad.
+  - **Judge your own work before you return it,** at actual size and zoomed in, beside its reference or source. Is it the same kind of object? Is it beautiful? Would you be proud to show it?
+  - **Report in your own words:** what you did, what you changed from the brief and why, and what still falls short. Never claim a match you can't see.
 
 ## 1. What this is + who it's for
 
