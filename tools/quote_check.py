@@ -14,6 +14,7 @@ Checks two kinds of quotes in DOC:
 A quote passes when it appears in any source after whitespace, case, smart
 quotes, dashes, and markdown emphasis are normalized. "[...]" or "..." marks
 an omission: each piece between them must appear, in order, in one source.
+Line citations inside a quote, such as "(L7)" or "(L12-L14)", are ignored.
 Misses print with the closest real passage, so they can be fixed in place.
 Inline spans also catch quotes of other documents; those misses are expected
 when only his sources are passed, so read them, don't blindly "fix" them.
@@ -39,7 +40,16 @@ def pieces(q):
     return [p.strip(" \"'") for p in OMIT.split(q) if len(p.strip(" \"'")) >= 4]
 
 
+CITE = re.compile(r"\s*[(\[]\s*(?:L|lines?\s*)\d+(?:\s*[-\u2013,]\s*L?\d+)*\s*[)\]]\s*", re.I)
+
+
+def strip_cites(q):
+    """Drop line citations a ledger adds inside a quote, such as (L7) or (L12-L14)."""
+    return CITE.sub(" ", q)
+
+
 def found(q, src):
+    q = strip_cites(q)
     pos = 0
     for p in pieces(norm(q)):
         i = src.find(p, pos)
@@ -50,7 +60,7 @@ def found(q, src):
 
 
 def nearest(q, src):
-    q = norm(q)
+    q = norm(strip_cites(q))
     width = max(len(q), 8)
     best, best_r = "", 0.0
     for i in range(0, max(1, len(src) - width + 1), max(1, width // 8)):
@@ -69,7 +79,7 @@ def quotes(doc, minlen, blockquotes_only):
             while i < len(lines) and re.match(r"^\s*>", lines[i]):
                 buf.append(lines[i])
                 i += 1
-            text = " ".join(buf)
+            text = " ".join(re.sub(r"^\s*>\s?", "", ln) for ln in buf)
             if len(norm(text)) >= 4:
                 out.append((start, text))
             continue
