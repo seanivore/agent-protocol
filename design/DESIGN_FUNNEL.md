@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.6.0 · **Last Updated**: 2026-12-03
+**Version**: v2.7.0 · **Last Updated**: 2026-12-08
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
@@ -100,6 +100,33 @@ Peer agents inherit the orchestrator's model and effort by default. What you can
     - record, in the funnel folder's README, which model's render was picked, so the rule keeps learning. No scorecard beyond that. Promote a summary into Calibration here only when a pattern holds across funnels.
 
 ---
+
+### Component mode (optional)
+
+Sometimes one piece needs a funnel of its own: a single component that keeps missing, or one that's hard because it imitates a physical material, such as glass keys cut into a glass panel. Component mode renders that piece alone, without the site around it, so agents "won't get rescricted by what we already created" (Sean). The orchestrator decides whether a project needs it, and which of the steps below to use.
+
+  + **When a description isn't landing, get a reference image.**
+    - Ask the human for one. They can make it with an image model (Sean used Nano Banana for the portfolio's glass keys), or with your help.
+    - The image becomes the target ("that images is bible"), with any changes the human states stated as overrides.
+    - In the glass-keys funnel, two rounds built from prose all missed the same way. The round built from an image matched its structure in every render.
+  + **Measure the image before anyone builds.**
+    - One agent writes a construction sheet from pixel profiles, never by eye. It holds:
+      - every layer, outside in, with its numbers as ratios of the component;
+      - one CSS recipe per layer, with no "optional" and no "or";
+      - target crops;
+      - a 15–20 item visual checklist.
+    - A cold agent checks the sheet against the image and the human's words, and the findings are folded before any build.
+  + **Builders plan first, then compare.**
+    - Each builder writes `render-N.PLAN.md` (the DOM, the layer stack with its CSS, the states, and the phone) before any HTML.
+    - It then runs at least two rounds of side-by-side comparison against the target crops, fixing what it finds.
+    - In Sean's words, the earlier agents were "jumping in and figuring it out as they go in a flow" instead of "planning out the work first".
+  + **A fresh reviewer per render.** A new agent compares each render with the image, scores the checklist, fixes the mismatches, and records them. It looks at the shots before reading the builder's plan.
+  + **One shared sheet makes renders converge.** Four renders from one sheet came out nearly alike. If the human should get real choices, vary something per render, such as the construction method, or one named taste parameter like the rim weight or the tint.
+  + **Review a component for how it integrates, not only for taste.**
+    - A standalone render carries scaffolding the real page won't have. In the glass-keys round, that was a panel shaped like the reference image's, where the site's own panel bleeds off three edges. Sean was confused by it.
+    - Say in the overview page what's the component and what's scaffolding. Where you can, show the component placed into a shot of the real layout.
+    - An integration reviewer, an agent given the host page's layout, checks size, placement, and what the host already provides, so the human's review can stay on taste. In Sean's words: "components seem like they might always need feedback from a 'how to integrate' perspective, not necessarily always from me".
+  + **Name what the medium can't reach.** Flat CSS can't show light refracting through a thick bevel, for example. List such gaps for the human; don't claim them as matched.
 
 ## The setup 
 
@@ -259,6 +286,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.7.0** (2026-12-08) — Component mode (optional): a funnel for one hard component, rendered alone. It covers a reference image as the target (an image model can make one), a measured construction sheet with a cold check, plan-first builders with side-by-side compare rounds, a fresh reviewer per render, convergence from one shared sheet, an integration review of the component against its host layout, and naming what the medium can't reach. From the portfolio's glass-keys rounds.
 - **v2.6.0** (2026-12-03) — From the portfolio's header and nav review. Authoring a spec gains: explore versus adapt, stated in every spec (an adapting funnel gets the current design's code as its base), purpose before specifics, the Settled Voice block (scoped to the initiative, with a stated-departure exception), no silent additions (`proposed_additions`), and a cold check of the spec before launch. Models: render agents in a refinement funnel are Opus and Fable only, a first funnel has at most one Sonnet render agent, and picks are logged in the funnel's README. "After the run" gains one batched, backgrounded real-Safari pass over the finalists, run by the orchestrator; render agents judge glass in Chromium. Calibration gains the header and nav lessons: a test tool's gap became a design decision, build with the platform, soak the finalists (one size, in the background), and picks by model.
 - **v2.5.0** (2026-12-02) — An overview artifact (a comparison page linking every render's artifact) is a default step after every funnel run.
 - **v2.4.0** (2026-12-02) — The funnel hands its picks to Frontend Design (`FRONTEND_DESIGN.md`), which replaces the Claude Design pass. The shared shot script is `~/.agents/tools/shot.mjs`, and renders publish with `publish_files`.
