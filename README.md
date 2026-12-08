@@ -62,7 +62,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
-  + **v5.16.0** (2026-12-08): every design funnel gets a common-sense critique round before the human sees anything. Components fitted into a host are redesigned at the new size, and agents stop when the look is lost.
+  + **v5.16.0** (2026-12-08): design funnels run as peer agents with creative control, not scripts, and every design funnel gets a common-sense critique round before the human sees anything. Components fitted into a host are redesigned at the new size, and agents stop when the look is lost.
   + **v5.15.0** (2026-12-08):
     - Cloud sessions fetch the protocol from GitHub, and local sessions pull it first.
     - Ledger writers run on Sonnet, and the cold checker on Opus.
