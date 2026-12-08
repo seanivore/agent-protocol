@@ -65,6 +65,7 @@ The last few versions, newest first. The full history is in [`protocol/CHANGELOG
   + **v5.15.0** (2026-12-08):
     - Cloud sessions fetch the protocol from GitHub, and local sessions pull it first.
     - Ledger writers run on Sonnet, and the cold checker on Opus.
+    - Cloud sessions push protocol edits on the human's in-session okay, never as a pull request.
     - Design funnels gain a component mode.
   + **v5.14.0** (2026-12-07):
     - Public working repos keep raw intake in a private companion repo.
@@ -126,10 +127,10 @@ So it was rewritten from its concepts, split into purpose-built documents, and m
 ```bash
 git clone https://github.com/seanivore/agent-protocol.git ~/.agents
 mkdir -p ~/.claude
-echo 'Agents must follow Agent Protocol: read ~/.agents/AGENTS.md in full at the start of every session.' >> ~/.claude/CLAUDE.md
+echo '@~/.agents/AGENTS.md' >> ~/.claude/CLAUDE.md
 ```
 
-Pull it at the start of a session (`git -C ~/.agents pull --ff-only`), so edits made from other machines or cloud sessions arrive.
+The `@` line makes Claude Code load the protocol into every session automatically. Pull it at the start of a session (`git -C ~/.agents pull --ff-only`), so edits made from other machines or cloud sessions arrive.
 
 **In cloud sessions,** which clone only the project repo, nothing from your machine is there: not `~/.agents`, not your `~/.claude/CLAUDE.md`, and not your settings or memory. A cloud session does load the repo's root `CLAUDE.md`, so give every project one that fetches the protocol:
 
