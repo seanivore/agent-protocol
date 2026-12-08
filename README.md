@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v5.15.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v5.16.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -62,6 +62,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v5.16.0** (2026-12-08): design funnels fit a component into its host as a redesign at the new size, and agents stop when the look is lost.
   + **v5.15.0** (2026-12-08):
     - Cloud sessions fetch the protocol from GitHub, and local sessions pull it first.
     - Ledger writers run on Sonnet, and the cold checker on Opus.
