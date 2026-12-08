@@ -29,6 +29,9 @@ You want something nice, confirmed modern through research, but otherwise don't 
 
 It also earns its cost on surfaces you'd never call design-led: a render-heavy funnel over a "boring" `/admin` panel for an online store once returned six similar results — **and one was immaculate and polished in a way no single attempt would have found**. Surfacing that one outlier is the tool's value.
 
+**When you know what you want, don't funnel: use a builder.** A funnel is for choosing among directions. Once the direction is picked and the work left is fidelity (fitting a component into its host, matching a reference, polishing), run one designer as a peer agent with the § 0 brief, look at its work yourself, and iterate. The glass keys took three funnel rounds after the look was already chosen. Sean: "we know what we want so we don't need a funnel", and "we didn't need a funnel anyway, we needed a builder".
+  - **Small changes to one design** can go straight through the artifact's built-in Claude chat on claude.ai, where the human pushes it a certain way themselves. Sean: it's "only handy when it is little things, not a big chunk of feedback". A big chunk of feedback still comes back to the orchestrator, which ledgers it and briefs the builder.
+
 ---
 
 ## How it works — a worked example shape (not a fixed procedure)
