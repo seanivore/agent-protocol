@@ -13,6 +13,7 @@ Version numbers here track the protocol itself, not any project.
 - `tools/quote_check.py`, new: confirms every quote in a doc is verbatim from its sources, and prints the closest real passage for each miss.
 - `AGENTS.md` § V, steps 2 and 3: run the script first. The cold agent then checks coverage and meaning, not quote wording. Long notes (past about 80 lines or 30 points) fan out by section across parallel ledger agents, and routing can run one agent per doc.
 - `references/TOOLING.md` § Validation: the entry.
+- `design/DESIGN_AGENTS.md` v1.1.0: design briefs carry only the latest words on a component, never older notes as context or limits (Sean: "cut and dry").
 - Model and effort, set explicitly: the ledger writer and the routing agents run on Sonnet at medium effort, as separate agents; the cold meaning checks run on Opus at normal effort. Line citations inside quotes, such as "(L7)", are ignored by the script, and chat replies get their own `SOURCE_*.md` like any note.
 
 ## v5.18.0 — 2026-12-08 — The last design review runs on the dev deployment
