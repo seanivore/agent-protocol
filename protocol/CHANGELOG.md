@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.18.0 — 2026-12-08 — The last design review runs on the dev deployment
+
+**Why**: Sean, reviewing his portfolio's front end: "the real last design pass, though hopefully with no feedback, should always be on the dev deployement not an artifact. It could even soak that way". The hard break, where design ended before the build, existed because Claude Design and Claude Code were two different tools.
+
+- `design/FRONTEND_DESIGN.md` v3.1.0: step 7, the last review on the dev deployment, and the reason for it. Notes from that review are fixed in code and logged in `BUG_REPORT`, with no re-pin. Artifact rounds stay the review surface before the gate.
+- `protocol/GAP_REVIEW.md`: the order ends with that review, and "no return trip" becomes "no new design phase".
+
 ## v5.17.0 — 2026-12-08 — Cloud environments sync the protocol in their setup script
 
 **Why**: Sean asked whether the protocol noted the cloud environment's setup script, which an earlier cloud agent suggested could pull the protocol and the other things cloud sessions lack. Only the README mentioned it, as an optional one-liner, and no script existed.
