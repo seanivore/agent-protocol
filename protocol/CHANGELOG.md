@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.24.0 — 2026-12-09 — Size a build by the experience it delivers
+
+**Why**: Sean keeps correcting agents who propose small runs (a bug here, a settings screen there) instead of one planned upgrade, and traces the habit to pre-AI tools and processes.
+
+- `AGENTS.md` § VI: a new paragraph beside "Route it first". The experience change being sought sets a build's size; everything it needs is planned together; no stream of small runs; the daily-use tool stays as it is, apart from real breakage, until the polished upgrade ships; the aim is fewer bug hunts and fewer loops.
+
 ## v5.23.0 — 2026-12-09 — Reviewers check their own work
 
 **Why**: Sean noticed the gap-review prompts hadn't been revisited in months, and asked that reviewers be encouraged "to think and review their work to be thorough."
