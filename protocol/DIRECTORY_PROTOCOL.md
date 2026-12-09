@@ -60,7 +60,7 @@ assets/docs/
 └── BRAND.md
 ```
 
-At the repo root, a project on the session loop keeps `NEXT_SESSION.md` and `KICKOFF.md` (in the private companion repo when the working repo is public). The hub repo also keeps `dash/`: `template/` (the shared renderer), `projects/<project>.json` (one data file per project), `all/` (the All-Project Dash), and a `README.md` with the artifact URLs (`references/DASHBOARDS.md`).
+At the repo root, a project on the session loop keeps `NEXT_SESSION.md` and `KICKOFF.md` (in the private companion repo when the working repo is public). The hub repo also keeps `dash/`: `template/` (the shared renderer), `projects/<project>.json` (one data file per project), `all/` (the All-Project dashboard), and a `README.md` with the artifact URLs (`protocol/DASHBOARDS.md`).
 
 `assets/docs/` is the path. Older projects used a bare `docs/` and some documentation still repeats that — the template and every recent project use `assets/docs/`, and that is the standard.
 
