@@ -8,6 +8,14 @@ Run it top to bottom. Every phase names its **precondition**, its **actor**, and
 
 ---
 
+## Running This After Protocol Changes
+
+The protocol changes between runs, sometimes a lot. Treat this file as current, and when something here looks duplicated, contradictory, or out of step with how the reviews really run, don't guess and go down the wrong path.
+  + **The standing order.** The orchestrator keeps `PROTOCOL_NOTES.md` beside the build guide for the whole loop. It logs every friction point: a step that reads twice, an instruction the reviewers' prompts don't carry, a reviewer's view of the plan that the prompts never asked for, anything the orchestrator had to work around. It decides its way past each one with its best reading and keeps going.
+  + **At the end of the loop,** the notes become protocol fixes, made as clean rewrites (`AGENTS.md` § X), and the open questions join the one short list for Sean.
+  + **The reviewers never see this.** Their prompts stay as lean as this file says. The orchestrator thinks about their view for them.
+  + **The aim:** by the end of each project the gap review is clean. Sean: "by the end of this project the gap review will be super polished".
+
 ## The cast
 
 - **Build Guide Orchestrator** — the long-lived *named* thread that owns the build guide across many sessions. It holds the plan, validates every finding, folds what survives, regenerates prompts, and bumps versions. It writes its own compact arguments and its own kick-off prompts, and keeps memory throughout. It is also the one actor that cannot certify its own work, which is why everything below exists.
@@ -123,7 +131,7 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 **The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then two breadth subagents, then a straight **end-to-end read** to confirm the guide still flows as one document.
 
-**On READY:** bump **MINOR** and copy the build guide into a new `vX_X/` directory — a clean workspace for B, C, and D.
+**On READY:** bump **MINOR** and copy the build guide into a new `vX_X/` directory — a clean workspace for B, C, and D. Copy it as a fresh document, not a patched one: anything that still reads as edited over gets rewritten clean, and the rewrite gets checked for accuracy (`AGENTS.md` § X).
 
 ## Phase 3b — B / C / D, in parallel
 
@@ -145,6 +153,8 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 ## Phase 4 — Final cuts
 
 **Precondition:** every angle READY, final breadth fold done. **Actor:** the orchestrator.
+
+The cut is a clean rewrite into a fresh document, never a round of deletions over the reviewed text, and its accuracy is checked against the reviewed guide before the handoff.
 
 Strip everything that is the wrong context for the *execution* orchestrator: changelog, provenance, slipped-scope rationale, resolved edges, owner-decision tags, gap-review framing, excess prose. **Keep the byte-exact anchors** — those are the load.
 
