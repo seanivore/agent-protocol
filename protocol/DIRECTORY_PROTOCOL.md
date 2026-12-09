@@ -46,7 +46,7 @@ assets/docs/
 │   ├── EARLY_PASS_BRIEF.md           an early pass's reduced brief, if one ran
 │   ├── EARLY_PASS.md                 findings from an early pass, if one ran
 │   ├── brief.md, INTEGRATION.md      Frontend Design's brief and surface-to-file map
-│   ├── REVERSE_GAPS.md               what the front end pushed beyond the contract
+│   ├── BACKEND_NEEDS.md              what the front end pushed beyond the contract
 │   ├── frontend/                     the approved front-end files, pinned by ADDENDUM_DESIGN
 │   └── archive/<version>/            a finished initiative's design work, moved here by the orchestrator before the next initiative writes to `design/`
 ├── intake/                           Sean's feedback, saved byte-exact and ledgered, plus a voice note's TRANSCRIPTION.md (AGENTS.md § V); unversioned, kept standing; in the private companion repo when this repo is public

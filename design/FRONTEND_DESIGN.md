@@ -12,8 +12,8 @@
 
   1. **Planning basics** (GAP_REVIEW Phase 1): goals, the Functionality & Experience Specification, the IMPLEMENT's slices, and the data shapes each surface needs.
   2. **Design funnels,** when the direction is open (`DESIGN_FUNNEL.md`). Sean ranks the renders and composes picks from parts.
-  3. **Frontend Design** (GAP_REVIEW Phase 1b): the picks become one real, polished front end. Sean reviews and comments on artifacts. Back-end gaps surface here, as `REVERSE_GAPS.md`.
-  4. **The fold:** every reverse gap is folded into the IMPLEMENT, and the front-end files become the build's pinned source, which makes the IMPLEMENT the final integration build plan.
+  3. **Frontend Design** (GAP_REVIEW Phase 1b): the picks become one real, polished front end. Sean reviews and comments on artifacts. Back-end needs surface here, as `BACKEND_NEEDS.md`.
+  4. **The fold:** every back-end need is folded into the IMPLEMENT, and the front-end files become the build's pinned source, which makes the IMPLEMENT the final integration build plan.
   5. **Gap review** (GAP_REVIEW Phases 2–4), until the plan is exclusively executable.
   6. **One execution orchestrator** executes the plan and tests it, following the guide's orchestration pattern. Polish happens in step 3, while it's cheap, so there's no new design phase after the build.
   7. **The last review on the dev deployment: an everything pass.** Sean's final pass, hopefully with nothing to change, runs on the built site's dev deployment, never on an artifact. It checks design and function together: real spacing, the footer, routing, forms, media, and every flow end to end. Sean: "that final pass is barely a design pass it is liek an everything pass really cause it will be about funcitonality too". A soak there is optional when the elements were already soaked as renders. Anything he catches is a small code change in the build's files, logged in its `BUG_REPORT`. Then the production push, with his yes.
@@ -109,7 +109,7 @@ These are documented for artifact pages. Assume a Design canvas behaves the same
   + **The Build Guide Orchestrator owns everything around the design**
     - the data contract, the back end, the gap reviews, and the build
     - everything upstream of Frontend Design: design funnels, design research, the composite and spec authoring, and the contract seam
-    - the fold: the line-by-line trap hunt and the disposition of every reverse gap
+    - the fold: the line-by-line trap hunt and the disposition of every back-end need
   + **The Frontend Design session builds and polishes the front end**
     - the orchestrator writes its brief and a kickoff. It runs as a fresh Claude Code session Sean opens from that kickoff, and that session owns the comment loop with Sean for the whole phase. It may fan the building out to peer agents or a Workflow (one surface each, then an assembly step). It is never the orchestrator's own context.
     - run it as its own session, separate from back-end planning, so its context stays on UI needs and design
@@ -130,7 +130,7 @@ The session can read the whole repo, so this rule is a choice, and it holds for 
 
   + a design session that reads the build guide drifts into back-end decisions, which is exactly what the one invariant forbids
   + the design may be iterated where no repo exists: a claude.ai conversation, the mobile apps, an editor on the artifact
-  + the brief is the yardstick. Reviews and `REVERSE_GAPS.md` measure the design against it, and that only works if the brief says everything the design was given.
+  + the brief is the yardstick. Reviews and `BACKEND_NEEDS.md` measure the design against it, and that only works if the brief says everything the design was given.
 
 So the per-surface descriptions must be self-contained: behavior, states, data fields, verbatim copy or its source text, and constraints, all distilled into the brief. If the session would have to ask or read elsewhere, the distillation failed, not the session.
 
@@ -143,7 +143,7 @@ So the per-surface descriptions must be self-contained: behavior, states, data f
   + **State the architecture line**
     - what must MATCH the project: token variable names, the vanilla no-build constraint, seam files untouched, the accessibility floor
     - where the design is FREE: internal CSS organization, markup structure, technique choices, so long as the output integrates and its PORTABLE files port clean
-    - one boundary: the session builds front-end files and publishes artifacts. It does not change the back end, the data layer, or the build guide. Those changes travel as reverse gaps.
+    - one boundary: the session builds front-end files and publishes artifacts. It does not change the back end, the data layer, or the build guide. Those changes travel as back-end needs.
 
 ### Precision goes to the seam; looseness goes to the design
 
@@ -166,7 +166,7 @@ This is the under-specification doctrine.
   + The prototype is a discovery tool. Plan for it; don't fight it.
     - a design built from the brief will surface needs nobody specced: a trigger, a field, a state
     - that is the superpower, not a planning failure
-    - expansions beyond the brief land in `REVERSE_GAPS.md` (surface · what the UX needs · why), where the orchestrator disposes of each in writing
+    - expansions beyond the brief land in `BACKEND_NEEDS.md` (surface · what the UX needs · why), where the orchestrator disposes of each in writing
   + The whole method in one line: pin the seam tight · decide the behavior and list every surface · leave the design wide open · hand over a taste sample for the look · expect the prototype to teach you the backend needs
 
 ### When to use it
@@ -190,13 +190,13 @@ Expect to re-plan it each time, not reuse it.
     - the brief contents (below)
     - the PORTABLE / SEAM / ARTIFACT-ONLY import discipline
     - the line-by-line trap hunt at the fold
-    - the reverse gap list (§ The loop)
+    - the back-end needs list (§ The loop)
 
 ---
 
 ## The one invariant
 
-**The whole point, in one line: the orchestrator declares the data in and out BEFORE the front end is designed, so that Frontend Design is never doing back-end work and `REVERSE_GAPS` only ever collects what the built front end pushes BEYOND what was declared.**
+**The whole point, in one line: the orchestrator declares the data in and out BEFORE the front end is designed, so that Frontend Design is never doing back-end work and `BACKEND_NEEDS` only ever collects what the built front end pushes BEYOND what was declared.**
 
 That sentence is the collaboration. Everything below implements it, and every failure of this model is the same failure: the shapes weren't declared first.
 
@@ -204,10 +204,10 @@ That sentence is the collaboration. Everything below implements it, and every fa
     - that invented shape is a back-end decision made by the design side, discovered at the fold, and expensive to unwind
     - the session is not doing anything wrong. It cannot draw a screen without knowing what is on it.
     - a session with repo access can invent a shape that looks grounded because it read a schema nearby
-  + `REVERSE_GAPS` then stops working as designed
+  + `BACKEND_NEEDS` then stops working as designed
     - its job is the delta: what building the UI pushed into existence that planning genuinely could not foresee
     - the classic case is a temperature readout beside a change-temperature dial, obvious once drawn, invisible before
-    - if half the entries are "we never told them what fields exist," the channel is absorbing our own homework, and the real reverse gaps get lost in the noise
+    - if half the entries are "we never told them what fields exist," the channel is absorbing our own homework, and the real back-end needs get lost in the noise
   + Sean's written UX/UI descriptions are the input to that declaration, not a separate nicety
     - he supplies behavior and feel in prose. Deriving the entities, fields, states, and endpoints from it is Claude Code's work (`AGENTS.md` § V, the twin capture and the harvest rule).
     - a surface may be handed over as data-free ONLY after harvesting confirms nothing was ever described about it
@@ -221,7 +221,7 @@ A data shape may ship labelled `PROVISIONAL` when, and only when, all four hold:
   + the surface's behavior is described (from Sean's prose or a design session) but its entities and fields have genuinely not been decided yet
   + the provisional shape is complete enough to bind a mock, so the session is never handed a blank
   + it is marked `PROVISIONAL` in `data-flow.md`, so the session knows it is being asked to test a shape rather than honour one
-  + every divergence lands in `REVERSE_GAPS.md` as a first-class entry. A prototype that quietly drifts from a provisional shape has produced nothing.
+  + every divergence lands in `BACKEND_NEEDS.md` as a first-class entry. A prototype that quietly drifts from a provisional shape has produced nothing.
 
 This is the early pass's mechanism and belongs nowhere else. In the ordinary phase the shapes are decided, and provisional is a cop-out. The distinction is intent: the early pass declares provisionally *in order to* be corrected; the ordinary phase declares definitively and treats correction as a finding.
 
@@ -269,7 +269,7 @@ Optional, and NOT the default. It is a Phase 1 sub-step that can run at any poin
 
 So never wait on prose that may never come. If a surface needs the walk, route it to the early pass.
 
-**But when the prose already exists, skip it. It is a fallback, not a warm-up.** Sean's experience is that the ordinary phase arrives final or near-final with minimal reverse gaps, on builds as large as a complete storefront admin back end. An early prototype round ahead of a well-described build costs a lap and returns nothing. It fires for genuinely undescribed flows, and it stays available mid-flight: if the ordinary phase starts revealing that the shape is moving, back up to the early pass at that moment. To back up: the Frontend Design session pauses those surfaces, lists them in a Moving Surfaces section of `INTEGRATION.md`, commits, and tells Sean, who takes it to the orchestrator. The orchestrator writes an early-pass kickoff and `EARLY_PASS_BRIEF.md` for just those surfaces, folds the findings into `data-flow.md` and `brief.md` (a PATCH bump), and Sean resumes the session from the updated brief. Approvals Sean already gave on unaffected surfaces stand.
+**But when the prose already exists, skip it. It is a fallback, not a warm-up.** Sean's experience is that the ordinary phase arrives final or near-final with minimal back-end needs, on builds as large as a complete storefront admin back end. An early prototype round ahead of a well-described build costs a lap and returns nothing. It fires for genuinely undescribed flows, and it stays available mid-flight: if the ordinary phase starts revealing that the shape is moving, back up to the early pass at that moment. To back up: the Frontend Design session pauses those surfaces, lists them in a Moving Surfaces section of `INTEGRATION.md`, commits, and tells Sean, who takes it to the orchestrator. The orchestrator writes an early-pass kickoff and `EARLY_PASS_BRIEF.md` for just those surfaces, folds the findings into `data-flow.md` and `brief.md` (a PATCH bump), and Sean resumes the session from the updated brief. Approvals Sean already gave on unaffected surfaces stand.
 
   + The orchestrator writes a reduced brief, `assets/docs/design/EARLY_PASS_BRIEF.md` (never `brief.md`, which belongs to the ordinary phase)
     - the complete UI build list
@@ -283,7 +283,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + The real deliverable is the divergences
     - every place the drawn flow needed something the brief did not have
     - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls and an Experience Notes section for Sean's prose, verbatim; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, and harvests the Experience Notes into the Functionality & Experience Specification in that same fold, then deepens, designs, and gates against the corrected picture
-    - they are not reverse gaps. `REVERSE_GAPS.md` holds only what the ordinary phase pushes beyond the declared contract.
+    - they are not back-end needs. `BACKEND_NEEDS.md` holds only what the ordinary phase pushes beyond the declared contract.
 
 **Expect the plan to change, and do not read that as waste.** *"The need to fix plans already written feels like inefficiency but that is not the case."* A decision revised before code exists costs a paragraph. The same decision revised after the back end is built costs a rebuild. An agent that has just watched its careful work superseded by Sean's prose or a prototype is looking at the method succeeding.
 
@@ -306,19 +306,19 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + **Sean reviews on claude.ai, and the session polishes**
     - he edits elements directly, comments inline, and sends threads to Claude
     - the session reads the threads, changes the files, replies, and republishes to the same URL
-    - back-end needs raised in a thread go to `REVERSE_GAPS.md`, never only into the reply
+    - back-end needs raised in a thread go to `BACKEND_NEEDS.md`, never only into the reply
     - anything Sean edits directly on the canvas or page is read back from the artifact, diffed against the repo files, and committed. The repo stays the only copy.
   + **The session closes with**
     - the approved front-end files, tagged
     - `INTEGRATION.md`: the surface-to-file map, the design/back-end boundary, a Decisions section recording the session's own calls, and an Experience Notes section holding, verbatim, any behavior-and-feel prose Sean wrote in comments or chat during the phase. It is the map's one source; `ADDENDUM_DESIGN` points to it.
-    - `REVERSE_GAPS.md`
+    - `BACKEND_NEEDS.md`
   + **Exit:** Sean approves the front end, by a named commit.
 
 ### The fold: baking it into the plan
 
-  + The orchestrator runs the line-by-line trap hunt over every front-end file. Each back-end need it finds becomes a `REVERSE_GAPS.md` line.
-  + Every reverse gap is disposed of in writing: folded into the IMPLEMENT (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
-  + A large reverse gap means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
+  + The orchestrator runs the line-by-line trap hunt over every front-end file. Each back-end need it finds becomes a `BACKEND_NEEDS.md` line.
+  + Every back-end need is disposed of in writing: folded into the IMPLEMENT (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
+  + A large back-end need means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
   + The orchestrator writes `ADDENDUM_DESIGN` (GAP_REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, adds the wiring, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before `ADDENDUM_DESIGN` is written), with the import tags deciding what ports. The build orders them by dependency, usually last, since they sit on the data layer.
   + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, with any not-yet-built part marked `[spec-only]` as the architecture template does, and the Experience Notes from `INTEGRATION.md` are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
   + Two breadth subagents run after the fold, and it bumps PATCH.
@@ -336,13 +336,13 @@ So never wait on prose that may never come. If a surface needs the walk, route i
 
 ## The loop: don't engineer it away
 
-  + The reverse gap list IS the loop
+  + The back-end needs list IS the loop
     - a real front end surfaces requirements you could not spec up front ("oh, it needs to work *this* way"). That is the superpower, not a planning failure.
     - comments and republishes make the loop cheap. Keep the written record anyway, and expect at least one lap.
-  + **`REVERSE_GAPS.md` is a first-class artifact, not a hunt**
+  + **`BACKEND_NEEDS.md` is a first-class artifact, not a hunt**
     - the UI build WILL surface backend needs nobody planned: a popup that needs a trigger, a field that must persist, a state the API doesn't expose
     - they arrive two ways: the session self-reports them (in a comment thread or its close-out), and the trap hunt at the fold finds the silent ones
-    - either way, every one becomes a `REVERSE_GAPS.md` line: surface · what the UX needs · why the UX needs it
+    - either way, every one becomes a `BACKEND_NEEDS.md` line: surface · what the UX needs · why the UX needs it
     - this is the artifact gap reviews read to verify that the UI's technical requirements and the backend actually match
   + The end state
     - one live copy of the front end: before the build, the approved files in `assets/docs/design/frontend/`; after it, the app's own files. The design folder then stays as the frozen record of what Sean approved.
