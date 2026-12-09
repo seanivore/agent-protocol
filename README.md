@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v5.22.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v5.23.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -63,6 +63,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v5.23.0** (2026-12-09): gap reviewers check their own work before writing: evidence and confidence on every finding, a coverage list, and a last walk through the build as its executor.
   + **v5.22.0** (2026-12-09): the session handoff runs through the dashboards (a Next session section with the items for the human and a small roadmap; silence takes the default, within limits; a short last reply); per-section content rules; a look per project. `DASHBOARDS.md` moves to `protocol/`.
   + **v5.21.0** (2026-12-09): nothing waits on the human mid-run, so questions come once, at the end; rewrite docs clean instead of adding disclaimers; the gap review keeps protocol notes and runs fresh documents at its stage points.
   + **v5.20.0** (2026-12-09): dashboards (`protocol/DASHBOARDS.md`), with a Per-Project Dash for each project and an All-Project Dash in the hub; All-Project and Per-Project sessions; "reverse gaps" are now back-end needs (`BACKEND_NEEDS.md`).
