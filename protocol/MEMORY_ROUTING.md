@@ -22,7 +22,7 @@ Route by two questions: **who needs this**, and **does it have to travel** — t
 
 **`NEXT_SESSION.md` and `KICKOFF.md` — where things stand.** The session loop's handoff and its one-paste prompt (`AGENTS.md` § V), rewritten whole at every close, never appended. In the private companion repo when the working repo is public.
 
-**The hub's `dash/` — the dashboards.** Per-Project Dashes and the All-Project Dash, rendered from each project's real docs (`references/DASHBOARDS.md`). A dashboard is a view, never the only home of a fact: every item cites the doc it comes from. Sean's notes on a dashboard live in its artifact's storage until an agent reads them and routes each one to its tier.
+**The hub's `dash/` — the dashboards.** Per-Project dashboards and the All-Project dashboard, rendered from each project's real docs (`protocol/DASHBOARDS.md`). A dashboard is a view, never the only home of a fact: every item cites the doc it comes from. Sean's notes on a dashboard live in its artifact's storage until an agent reads them and routes each one to its tier.
 
 **Git history — what actually happened.** Frequent, descriptive, per-file commits. There is no session log, no build report, no completion write-up. If you want a future agent to know a change was made and why, that is what the commit message is for.
 
