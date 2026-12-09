@@ -188,9 +188,11 @@ One fully self-contained copy-paste block per angle, each carrying inline:
 
 **6. No manufactured persona.** Lead with the task and the lens, not "you are a senior engineer." The model gets its role from context; the costume only displaces real instruction.
 
+**7. A self-review before the file is written.** The reviewer thinks as it reads, drafts its findings, then checks its own work: every finding against the text it rests on, its coverage of the whole packet, and one more walk through the build as the person who has to execute it. It writes the file only when a sweep adds nothing that survives its own check. Each finding carries its evidence and a confidence mark, and the file ends with a coverage list. Without this step, a first draft goes out as the final file: false findings cost the orchestrator a validation each, and a skimmed section reads exactly like a clean one. Sean, 2026-12-09: "we should encourage them to think and review their work to be thorough."
+
 **For a DELTA build on a shipped, tested system, every block says so:** the current system is the fixed substrate, review the delta and whether it fits, do not re-litigate settled shipped behavior. Without that line, reviewers manufacture blockers out of proven production code and the round returns nothing usable.
 
-**The loud repeated instructions — read in full, don't ration tokens, don't shrink scope, flag-don't-assert — are counter-reflex instrumentation.** They read as redundant because they are fighting a default. Never trim them for tidiness; the tidy-up reopens exactly the narrowing they were written to beat back.
+**The loud repeated instructions — read in full, don't ration tokens, don't shrink scope, flag-don't-assert, check your own work — are counter-reflex instrumentation.** They read as redundant because they are fighting a default. Never trim them for tidiness; the tidy-up reopens exactly the narrowing they were written to beat back.
 
 ### The per-block skeleton the generator fills
 
@@ -219,6 +221,18 @@ something the build should address and omitted.
 If a finding depends on runtime or code you cannot see, FLAG it for verification.
 Never assert "broken."
 
+HOW TO WORK
+Before you start, list every document, slice, addendum, and design file in your packet.
+Think as you read. After the first full read, draft your findings, then review your
+own work before you write the file:
+- Check each finding against the text it rests on. Quote the line, or name the
+  section. Drop any finding the text disproves. Mark any you can't confirm as FLAG.
+- Check your coverage. For each item on your list: did you read it closely and test
+  it against your charge? Re-read anything you skimmed, and add what that turns up.
+- Walk the build once more as the person who has to execute it, start to finish.
+  Note every point where you would have to guess, look elsewhere, or stop.
+Repeat until a full sweep adds nothing that survives your own check. Then write.
+
 SETTLED — DO NOT RE-RAISE
 <the full current landmines ledger, inlined here, identical in every block>
 
@@ -232,7 +246,10 @@ YOUR CHARGE
 OUTPUT
 Write your findings to: assets/docs/archive/vX_X/vX_X_X_GAP_REVIEW_<X>.md
 Rank the gaps by how likely each is to derail the build: location, what is wrong or
-missing, the concrete fix. Add the single most important "if you fix one thing" insight.
+missing, the concrete fix, the evidence (the quoted line or the section), and a
+confidence mark (CONFIRMED in the text, or FLAG for verification).
+Add the single most important "if you fix one thing" insight.
+Add a coverage list: every item in your packet, marked read closely.
 Write it for any reader: categorical headings, short sentences, no em-dash run-ons,
 at most one emphasis per bullet, each formatting device used for one purpose.
 End with exactly one verdict line:
