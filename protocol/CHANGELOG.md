@@ -6,6 +6,14 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.22.0 — 2026-12-09 — The handoff runs through the dashboards
+
+**Why**: Sean found the dashboards an "epic shift in workflow" and asked to end sessions with the dashboard links and a short call-out, instead of long closing messages, since pages improve his "accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
+
+- `protocol/DASHBOARDS.md` v2.0.0, moved from `references/`: a Next session section on every dashboard (For you items with defaults, a small roadmap, the kickoff); choosing a default needs no action, except when the page's storage can't be read, for public voice, and for design review; a kickoff that points at the page; a short last reply; content and length rules for every section; titles that are the project name only, and a look per project. Agent additions are marked [proposed] until he confirms them.
+- `AGENTS.md` § V: the session loop's close updates both dashboards and ends with the short last reply.
+- Pointers updated in `README.md`, `protocol/MEMORY_ROUTING.md`, and `protocol/DIRECTORY_PROTOCOL.md`.
+
 ## v5.21.0 — 2026-12-09 — Uninterrupted runs, clean rewrites, protocol notes
 
 **Why**: Sean, before the first gap review in a while: in past runs, agents asked many small questions, scattered them through documents, and stopped reviews and builds to ask. The habit of patching docs and adding disclaimers, instead of rewriting them clean, kept costing him time.
