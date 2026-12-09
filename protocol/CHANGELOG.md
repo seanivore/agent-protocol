@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.24.1 — 2026-12-09 — Dev hosts where routing reads the host
+
+**Why**: a build fold read "do not create a custom staging subdomain" as an absolute and planned to test host-based routing on production after launch. Sean: "this is a weird rule ... there are other options"; the rule was meant to stop a dev subdomain for every project by default.
+
+- `protocol/GIT_AND_DEPLOY.md`: a third exception, routing keyed to the hostname, gets real dev hosts on the `dev` branch (one DNS record per host), with host checks run there before launch. The rule's purpose is stated.
+
 ## v5.24.0 — 2026-12-09 — Size a build by the experience it delivers
 
 **Why**: Sean keeps correcting agents who propose small runs (a bug here, a settings screen there) instead of one planned upgrade, and traces the habit to pre-AI tools and processes.
