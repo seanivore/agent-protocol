@@ -6,6 +6,20 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.20.0 — 2026-12-09 — Dashboards, two session types, and back-end needs
+
+**Why**: Sean found that a formatted project tracker page read far faster than the same words as plain text, and asked for a dashboard per project and one across all of them. He named the two kinds of session they imply. He also asked that dated material be rewritten rather than carry disclaimers, since agents read whole files.
+
+- `references/DASHBOARDS.md`, new: what goes on a dashboard (load control first, decisions capped at about ten with defaults, FYI kept secondary, done items cleared) and how it's built:
+  - each section type gets its own look;
+  - headlines show, with details folded;
+  - checkboxes only for progress;
+  - confirm controls, notes, copy buttons, and workshop fields, kept in the artifact's `db` storage so agents read and write them;
+  - the hub layout and the update at every close.
+- `AGENTS.md` § V: Session types and dashboards. An All-Project session runs from the hub. A Per-Project session runs in the project's own repo as a named thread, since `CLAUDE.md`, skills, and auto-memory load only from the launch folder. Every close updates the dashboards.
+- `protocol/MEMORY_ROUTING.md`: tiers for `NEXT_SESSION.md` and `KICKOFF.md`, and for the hub's `dash/`. `protocol/DIRECTORY_PROTOCOL.md`: where they live.
+- "Reverse gaps" are now **back-end needs**, in `BACKEND_NEEDS.md`. The concept is unchanged: everything the built front end needs from the back end beyond the data contract, folded into the plan at the fold. The old name came from a handback by a separate design tool, which no longer exists. Changed in `design/FRONTEND_DESIGN.md`, `protocol/GAP_REVIEW.md`, `AGENTS.md`, and `protocol/DIRECTORY_PROTOCOL.md`. `FRONTEND_DESIGN.md`'s History note is replaced by a plain statement of today's flow.
+
 ## v5.19.0 — 2026-12-08 — A script checks quotes; cold checks read for meaning
 
 **Why**: Sean, waiting on another ledger check: "why are simple mistakes being made when copying text form one place to another". The same slow review of copied text was happening in another project. Models retype quotes rather than copy them, so drift is normal, and a reader is a slow way to find it.
