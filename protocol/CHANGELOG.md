@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.23.0 — 2026-12-09 — Reviewers check their own work
+
+**Why**: Sean noticed the gap-review prompts hadn't been revisited in months, and asked that reviewers be encouraged "to think and review their work to be thorough."
+
+- `protocol/GAP_REVIEW.md` § The reviewer prompts: a seventh element, the self-review, and a HOW TO WORK block in the skeleton. The reviewer lists its packet, thinks as it reads, drafts, then checks each finding against its text, checks its coverage, and walks the build once more as its executor, until a sweep adds nothing. OUTPUT now asks for evidence and a confidence mark on each finding, and a coverage list.
+
 ## v5.22.0 — 2026-12-09 — The handoff runs through the dashboards
 
 **Why**: Sean found the dashboards an "epic shift in workflow" and asked to end sessions with the dashboard links and a short call-out, instead of long closing messages, since pages improve his "accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
