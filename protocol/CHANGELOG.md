@@ -6,6 +6,14 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v5.21.0 — 2026-12-09 — Uninterrupted runs, clean rewrites, protocol notes
+
+**Why**: Sean, before the first gap review in a while: in past runs, agents asked many small questions, scattered them through documents, and stopped reviews and builds to ask. The habit of patching docs and adding disclaimers, instead of rewriting them clean, kept costing him time.
+
+- `AGENTS.md` § V, decision mode: nothing waits on Sean mid-run. Decide with defaults, record the call, and collect what truly needs him into the one short list at the end.
+- `AGENTS.md` § X: rewrite, don't disclaim; stage points are when to make fresh documents; once a protocol doc is right, it can restart clean with a dated "polished" line.
+- `protocol/GAP_REVIEW.md`: a new section, "Running This After Protocol Changes", with a standing order that the orchestrator keeps `PROTOCOL_NOTES.md` and turns it into clean fixes at the end of the loop. A's READY workspace and the final cuts are clean rewrites, checked for accuracy.
+
 ## v5.20.0 — 2026-12-09 — Dashboards, two session types, and back-end needs
 
 **Why**: Sean found that a formatted project tracker page read far faster than the same words as plain text, and asked for a dashboard per project and one across all of them. He named the two kinds of session they imply. He also asked that dated material be rewritten rather than carry disclaimers, since agents read whole files.
