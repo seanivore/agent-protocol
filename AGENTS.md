@@ -122,6 +122,7 @@ A project started before 2026-12-08 gets the root `CLAUDE.md` copied in from `_g
   - A question about one control inside a flow nobody has walked is not a small or medium call. Bring Sean the walk instead (`protocol/GAP_REVIEW.md` § The Frontend Design seam).
   - Bring Sean only what truly needs him: a fact only he knows, his own files, his hands (a credential, a sign-off), a taste call that needs his eyes, and any destructive or outward-facing action his delegation didn't cover.
   - Keep that list to about ten one-line items, each ending with your default in [brackets], so he can answer by exception.
+  - **Nothing waits on him mid-run.** Inside a review loop, a build, or testing, never stop to ask and never leave questions scattered through documents. Decide with your default through the lens, record it, and keep going. What truly needs him collects into that one short list, delivered only at the end of the run or the round, in plain form. Sean: "anything that involves me should either be eliminated during the gap reviews and build and testing, only provided at the very end and in simplified form, never buried in documents", and "Agentic work works best when uninterrupted".
   - Every kickoff prompt and compact argument you write carries the mode forward, project exceptions included.
 
 In his words, on why the mode belongs here: it is "something I think of mentioning at the start of a session once, is clearly incredibly helpful, but will not always come to my mind when starting a session."
@@ -290,5 +291,9 @@ Much of the older text in these documents predates this section. Bring it in lin
 ## X. WHEN THE PROTOCOL IS WRONG
 
 Fix drift you hit, whether or not you caused it. If you are unsure it is drift, ask.
+
+**Rewrite, don't disclaim.** When a doc is out of date, rewrite it clean and check the rewrite for accuracy. Don't add a note on top saying part of it is old: agents read whole files and take what they find as current. The same holds for project docs. Stage points are the natural time for fresh documents: the fold, angle A's READY, and the final READY before the builder. Sean: "I'm consciously trying to push towards clean rewrites (with any necessary review for accuracy) and fresh documents often".
+
+**Polish, then start fresh.** Once a protocol doc is right, it can drop its piled-up changelog and archaeology and restart with one line saying when it was polished, so an agent with an old memory knows to trust the doc over the memory. The repository keeps the history. Sean: "once we have it GOOD it seems like we should start fresh with maybe just a note about it being polished and the date".
 
 There is one copy of this system. Edit it at `~/.agents/`, record what changed in `~/.agents/protocol/CHANGELOG.md`, add a line for any MINOR or MAJOR version to the README's What's New and its current-version line, and commit. The repository is the history, and every project sees the change at its next sync (the top of this file). In Sean's words, the README should show "these kind of updates always right on the README.md front so people can understand how current it is."
