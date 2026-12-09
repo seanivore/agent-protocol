@@ -22,7 +22,7 @@ Load control governs everything else. Show only what needs his attention, in pri
   + **Each section type has its own unmistakable visual form.** He finds a section by its look without reading. So "For you" looks nothing like "Next build", which looks nothing like "Bugs", "Decisions made", "FYI", or "Big picture". Each type gets a different shape, color field, and layout, not the same list under a new heading.
   + **A visual of size and flow**, not only lists: a lane or flow of stages with counts, a stacked bar by group, or progress over time.
   + **Headlines first, details folded.** Every item shows its headline. Its detail is an accordion, so what he already knows never re-enters his head.
-  + **Checkboxes only for progress.** Use them where they show progress through a specific list, such as a build's steps or the overall launch list. Bugs and similar items get no checkbox: agents remove them when they're resolved.
+  + **Checkboxes where they earn their place.** Use them to show progress through a specific list, such as a build's steps or the overall launch list, and as the confirm mark below. Bugs and similar items don't need one: agents remove them when they're resolved.
   + **A confirm control on answers and notes.** He marks an item "understood", or "needs more detail".
     - "Understood" is the agent's cue to clear it at the next update.
     - "Needs more detail" moves it to an Unresolved section, which the next session answers.
