@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v5.19.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v5.20.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -50,8 +50,9 @@ The core of it, briefly:
     - **Design funnels:** multi-agent runs that render several real directions for the human to rank and compose from. They include a component mode for one hard piece, built to a measured reference image.
     - **Frontend Design:** the picks are built and polished into the real front end before the plan is gated, so the gate certifies a plan that already contains the UI.
     - **Corrective phone sizing,** because agents oversize mobile by habit.
-    - It's set up for Claude Design now living inside Claude: renders and designs are published as private artifacts that the human reviews and comments on at claude.ai.
+    - Renders and designs are published as private artifacts that the human reviews and comments on at claude.ai. The design session runs in Claude Code, so design and build share one set of files.
   + **The session loop:** a standing `NEXT_SESSION.md` handoff and `KICKOFF.md` prompt, rewritten at every close. Every session ends with a roadmap, a compact argument, and the next kickoff, so a fresh instance never reconstructs where things stood from git alone.
+  + **Dashboards and two session types:** each project keeps a Per-Project Dash and the hub keeps an All-Project Dash, as private artifact pages built for a person to scan, decide, and leave notes on ([`references/DASHBOARDS.md`](references/DASHBOARDS.md)). All-Project sessions run from the hub; Per-Project sessions run in the project's own repo as a named thread.
   + **Orchestration:** a standing yes for multi-agent runs (peer agents and scripted workflows), right-sized to the job, with the scale stated at launch.
   + **A tools ledger** ([`references/TOOLING.md`](references/TOOLING.md)): the proven tool for each job, a standing yes to install what keeps the work agentic, and shared installs in [`tools/`](tools/), such as a headless screenshot script with a real-Safari engine.
   + **One writing standard** ([`AGENTS.md`](AGENTS.md) § IX): one clear structure for every reader, whether a person or an agent.
@@ -62,6 +63,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v5.20.0** (2026-12-09): dashboards (`references/DASHBOARDS.md`), with a Per-Project Dash for each project and an All-Project Dash in the hub; All-Project and Per-Project sessions; "reverse gaps" are now back-end needs (`BACKEND_NEEDS.md`).
   + **v5.19.0** (2026-12-08): `tools/quote_check.py` checks ledger quotes in seconds; cold checks read for meaning, and long notes fan out by section.
   + **v5.18.0** (2026-12-08): the last design review runs on the dev deployment, not an artifact (`design/FRONTEND_DESIGN.md` step 7).
   + **v5.17.0** (2026-12-08): a cloud environment's setup script (`tools/cloud-setup.sh`) syncs the protocol before each session starts.
