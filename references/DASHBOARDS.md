@@ -29,7 +29,8 @@ Load control governs everything else. Show only what needs his attention, in pri
   + **A notes field on items that invite comment,** such as bugs, build items, and decisions. He gathers notes on the page instead of elsewhere.
   + **Copy buttons.** One on each note copies the item's id, title, and note. A "Copy all notes" button gathers every note as grouped Markdown, for one paste into a feedback doc. Artifact comments are for one-off notes; a batch of related notes reaches the agent better as one doc.
   + **Workshop fields.** A shared, editable text block for something worked on together over time, such as a design north star or an entry's story.
-    - The agent writes a draft into it, and he edits it in place.
+    - It has two layers. The long form is a roomy drawer where he writes freely; it folds once it has text. The distilled text is the concise version, shown on top.
+    - The agent condenses the long form into the distilled text, and he edits it in place. Thinking often arrives long and ends concise, and the field carries it the whole way.
     - It shows who edited it last and when, and the previous version is one click away.
   + **Links to sources.** Every item's ID or source path links to the file on GitHub (`/blob/<branch>/<path>#L<n>`). Use a plain `<a href>`, since `window.open` fails in artifacts.
   + **Nothing unexplained.** Every visual element explains itself, or it isn't on the page.
