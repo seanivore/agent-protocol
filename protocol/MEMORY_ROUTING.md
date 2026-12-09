@@ -20,6 +20,10 @@ Route by two questions: **who needs this**, and **does it have to travel** — t
 
 **`<project>/assets/docs/intake/<YYYY-MM-DD>/` — Sean's words as he sent them.** Feedback with more than a few points, saved byte-exact, with its ledger and cold checks, and for a voice note its `TRANSCRIPTION.md` (`AGENTS.md` § V). Kept standing. The ledger routes each point to its tier; the intake folder holds the source, never the decision. When the working repo is public, this folder lives in the private companion repo instead (`AGENTS.md` § V).
 
+**`NEXT_SESSION.md` and `KICKOFF.md` — where things stand.** The session loop's handoff and its one-paste prompt (`AGENTS.md` § V), rewritten whole at every close, never appended. In the private companion repo when the working repo is public.
+
+**The hub's `dash/` — the dashboards.** Per-Project Dashes and the All-Project Dash, rendered from each project's real docs (`references/DASHBOARDS.md`). A dashboard is a view, never the only home of a fact: every item cites the doc it comes from. Sean's notes on a dashboard live in its artifact's storage until an agent reads them and routes each one to its tier.
+
 **Git history — what actually happened.** Frequent, descriptive, per-file commits. There is no session log, no build report, no completion write-up. If you want a future agent to know a change was made and why, that is what the commit message is for.
 
 ---
