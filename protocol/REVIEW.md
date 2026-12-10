@@ -108,7 +108,7 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 **Precondition:** Phase 1b exited, or Phase 1 exited for a build that skips 1b. **Actor:** the orchestrator, plus breadth subagents.
 
 1. **Compact the orchestrator forward.** The fresh instance runs a **self-review**, validates its own findings against live text, folds the real ones, and repeats until a pass returns nothing that survives validation.
-2. **Always two breadth subagents after any significant fold.** Validate, fold, repeat until exhausted.
+2. **Always two breadth subagents after any significant fold.** Validate, fold, repeat until they return only polish. Never narrow their bar to reach the gates sooner: a gap fixed here is cheaper than one the gates find, and it leaves the gates room to find what only they can.
 3. **Each completed loop bumps PATCH.**
 4. **Completion prep:** bump **MINOR** so the formal reviews open in a fresh `assets/docs/archive/vX_X/` → generate `REVIEW_PROMPTS.md` at the same version.
 
