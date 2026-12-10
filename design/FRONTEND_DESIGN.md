@@ -1,8 +1,8 @@
 # Frontend Design
 
-**Version**: v3.1.0 · **Last Updated**: 2026-12-08 (v3.1.0: the last design review runs on the dev deployment, not an artifact. See Changelog.)
-**Purpose**: how the front end of a build gets designed, polished, and folded into the plan before gap review. Frontend Design assembles the pieces the design funnels surfaced into the real front end, polishes it with Sean through artifacts, and records every back-end need the design exposes. It is distinct from the funnel: the funnel *surfaces and ranks* directions; Frontend Design *builds* the chosen ones into one front end.
-**Companions**: `~/.agents/design/DESIGN_FUNNEL.md` (surfacing and choosing the direction first), `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the vocabulary handed to the phase; its technique library plus the project's signature-moves spec cover animated-marketing-site FX), `~/.agents/design/MOBILE_DESIGN.md` (phone sizing), `~/.agents/protocol/GAP_REVIEW.md` § Phase 1b and § The Frontend Design seam (where this lands in the build sequence).
+**Version**: v4.0.0 · **Last Updated**: 2026-12-09 (v4.0.0: the front-end files are part of the plan; one build plan, no addenda; no separate pre-gate pass. See Changelog.)
+**Purpose**: how the front end of a build gets designed, polished, and folded into the plan before review. Frontend Design assembles the pieces the design funnels surfaced into the real front end, polishes it with Sean through artifacts, and records every back-end need the design exposes. It is distinct from the funnel: the funnel *surfaces and ranks* directions; Frontend Design *builds* the chosen ones into one front end.
+**Companions**: `~/.agents/design/DESIGN_FUNNEL.md` (surfacing and choosing the direction first), `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the vocabulary handed to the phase; its technique library plus the project's signature-moves spec cover animated-marketing-site FX), `~/.agents/design/MOBILE_DESIGN.md` (phone sizing), `~/.agents/protocol/REVIEW.md` § The flow, § Phase 1b, and § The Frontend Design seam (where this lands in the build sequence).
 
 > The trigger principle: now that writing code is cheap, build the admin/creator experience with the same care as the end-user experience — treat the client like we treat the client's customers.
 
@@ -10,12 +10,21 @@
 
 ## Where It Sits in a Build
 
-  1. **Planning basics** (GAP_REVIEW Phase 1): goals, the Functionality & Experience Specification, the IMPLEMENT's slices, and the data shapes each surface needs.
+**Everything before the gates is the plan, and the front-end files are part of it.** They're kept as files, not as text in the build plan, only because Sean reviews them by eye. Nothing is built into the product, or deployed as the product, until the review gates pass. The intended flow, in four steps (`protocol/REVIEW.md` § The flow):
+
+  + planning happens, and the needs are drafted;
+  + the front-end parts that need Sean's visual review are built first, because that detail-specific work can surface back-end needs the plan missed;
+  + the finished front-end files and the plan go through review together, "planning and trying to break all code written";
+  + all the code is written in planning, so the finished plan is exclusively executable, and the build orchestrator just executes it.
+
+The steps in full:
+
+  1. **Planning basics** (REVIEW Phase 1): goals, the Functionality & Experience Specification, the build plan's slices, and the data shapes each surface needs.
   2. **Design funnels,** when the direction is open (`DESIGN_FUNNEL.md`). Sean ranks the renders and composes picks from parts.
-  3. **Frontend Design** (GAP_REVIEW Phase 1b): the picks become one real, polished front end. Sean reviews and comments on artifacts. Back-end needs surface here, as `BACKEND_NEEDS.md`.
-  4. **The fold:** every back-end need is folded into the IMPLEMENT, and the front-end files become the build's pinned source, which makes the IMPLEMENT the final integration build plan.
-  5. **Gap review** (GAP_REVIEW Phases 2–4), until the plan is exclusively executable.
-  6. **One execution orchestrator** executes the plan and tests it, following the guide's orchestration pattern. Polish happens in step 3, while it's cheap, so there's no new design phase after the build.
+  3. **Frontend Design** (REVIEW Phase 1b): the picks become one real, polished front end. Sean reviews and comments on artifacts. Back-end needs surface here, as `BACKEND_NEEDS.md`.
+  4. **The fold:** every back-end need is folded into the build plan, and the front-end files become the build's pinned source, recorded in the build plan's front-end section with how the front end connects to the data.
+  5. **Review** (REVIEW Phases 2–4) of the whole plan, front-end files included, until it's exclusively executable. A change to an approved front-end file found here is a plan edit.
+  6. **One execution orchestrator** executes the plan and tests it, following the build plan's orchestration pattern. Polish happens in step 3, while it's cheap, so there's no new design phase after the build.
   7. **The last review on the dev deployment: an everything pass.** Sean's final pass, hopefully with nothing to change, runs on the built site's dev deployment, never on an artifact. It checks design and function together: real spacing, the footer, routing, forms, media, and every flow end to end. Sean: "that final pass is barely a design pass it is liek an everything pass really cause it will be about funcitonality too". A soak there is optional when the elements were already soaked as renders. Anything he catches is a small code change in the build's files, logged in its `BUG_REPORT`. Then the production push, with his yes.
 
   + **Why the front end comes before the gate.** Designing the front end is the part of the flow that most often finds planning that was missing but needed. Done before the gate, those findings fold into the plan as paragraphs, and the reviewers certify a plan that already contains the real front end. Done after, they arrive as rebuilds.
@@ -105,8 +114,8 @@ These are documented for artifact pages. Assume a Design canvas behaves the same
 
 ## Roles
 
-  + **The Build Guide Orchestrator owns everything around the design**
-    - the data contract, the back end, the gap reviews, and the build
+  + **The Build Plan Orchestrator owns everything around the design**
+    - the data contract, the back end, the reviews, and the build
     - everything upstream of Frontend Design: design funnels, design research, the composite and spec authoring, and the contract seam
     - the fold: the line-by-line trap hunt and the disposition of every back-end need
   + **The Frontend Design session builds and polishes the front end**
@@ -123,11 +132,11 @@ These are documented for artifact pages. Assume a Design canvas behaves the same
 
 ### The brief is the session's whole world
 
-Distill, never forward. The Frontend Design session never works from the IMPLEMENT set, addenda, schemas, or repo docs. Its context stays focused on UI needs and design.
+Distill, never forward. The Frontend Design session never works from the build plan, schemas, or repo docs. Its context stays focused on UI needs and design.
 
 The session can read the whole repo, so this rule is a choice, and it holds for three reasons:
 
-  + a design session that reads the build guide drifts into back-end decisions, which is exactly what the one invariant forbids
+  + a design session that reads the build plan drifts into back-end decisions, which is exactly what the one invariant forbids
   + the design may be iterated where no repo exists: a claude.ai conversation, the mobile apps, an editor on the artifact
   + the brief is the yardstick. Reviews and `BACKEND_NEEDS.md` measure the design against it, and that only works if the brief says everything the design was given.
 
@@ -142,13 +151,13 @@ So the per-surface descriptions must be self-contained: behavior, states, data f
   + **State the architecture line**
     - what must MATCH the project: token variable names, the vanilla no-build constraint, seam files untouched, the accessibility floor
     - where the design is FREE: internal CSS organization, markup structure, technique choices, so long as the output integrates and its PORTABLE files port clean
-    - one boundary: the session builds front-end files and publishes artifacts. It does not change the back end, the data layer, or the build guide. Those changes travel as back-end needs.
+    - one boundary: the session builds front-end files and publishes artifacts. It does not change the back end, the data layer, or the build plan. Those changes travel as back-end needs.
 
 ### Precision goes to the seam; looseness goes to the design
 
 This is the under-specification doctrine.
 
-  + The brief conveys what the session needs without making it read a build guide
+  + The brief conveys what the session needs without making it read a build plan
     - the current data flow in and out of each component or page it builds: which fields arrive, which actions leave
     - written UI and written UX per surface: how the functionality should feel and work, and which states exist (empty, error, loading, edge)
     - a state missing from the brief is a behavior gap, not a design freedom
@@ -262,7 +271,7 @@ The countermeasure is to ask for the walk: *"here is the flow as I understand it
 
 Optional, and NOT the default. It is a Phase 1 sub-step that can run at any point in Phase 1, before or during deepening, sometimes before the funnels, in which case a placeholder anchor (the project's current tokens, or plain system defaults) stands in for the look. Its output is not a front end you keep. Its output is findings.
 
-**Why it exists.** Written end-to-end UX/UI description and visual prototyping are the same mechanism, and they are interchangeable. Both force the *sequence* of a user's experience, and implied back-end decisions live in the sequence. A gap review reads a plan. Neither of these reads: they walk. That is why they surface things reviews structurally cannot, and why a plan can pass every review and still be missing a workflow.
+**Why it exists.** Written end-to-end UX/UI description and visual prototyping are the same mechanism, and they are interchangeable. Both force the *sequence* of a user's experience, and implied back-end decisions live in the sequence. A review reads a plan. Neither of these reads: they walk. That is why they surface things reviews structurally cannot, and why a plan can pass every review and still be missing a workflow.
 
 **The constraint that makes this doctrine rather than a nicety.** The prose is expensive and cannot be summoned to order. In Sean's words: *"writing that took hours and it is not a skill I can summon. That is why I'm pointing out that prototyping with CD [Claude Design] does the same thing as me writing like that. They are interchangable. I either write exactly what to design, or by working with CD we edit prototypes getting to that same exact point… With CD I don't need to do the writing. It replaces the writing, only rarely requiring it in much smaller form."*
 
@@ -281,7 +290,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - Sean walks it on claude.ai and comments where it goes wrong
   + The real deliverable is the divergences
     - every place the drawn flow needed something the brief did not have
-    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls and an Experience Notes section for Sean's prose, verbatim; the orchestrator folds each finding into `data-flow.md` and the IMPLEMENT with a written disposition, and harvests the Experience Notes into the Functionality & Experience Specification in that same fold, then deepens, designs, and gates against the corrected picture
+    - the early-pass session writes them in `assets/docs/design/EARLY_PASS.md`, with a Decisions section for its own calls and an Experience Notes section for Sean's prose, verbatim; the orchestrator folds each finding into `data-flow.md` and the build plan with a written disposition, and harvests the Experience Notes into the Functionality & Experience Specification in that same fold, then deepens, designs, and gates against the corrected picture
     - they are not back-end needs. `BACKEND_NEEDS.md` holds only what the ordinary phase pushes beyond the declared contract.
 
 **Expect the plan to change, and do not read that as waste.** *"The need to fix plans already written feels like inefficiency but that is not the case."* A decision revised before code exists costs a paragraph. The same decision revised after the back end is built costs a rebuild. An agent that has just watched its careful work superseded by Sean's prose or a prototype is looking at the method succeeding.
@@ -309,24 +318,24 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - anything Sean edits directly on the canvas or page is read back from the artifact, diffed against the repo files, and committed. The repo stays the only copy.
   + **The session closes with**
     - the approved front-end files, tagged
-    - `INTEGRATION.md`: the surface-to-file map, the design/back-end boundary, a Decisions section recording the session's own calls, and an Experience Notes section holding, verbatim, any behavior-and-feel prose Sean wrote in comments or chat during the phase. It is the map's one source; `ADDENDUM_DESIGN` points to it.
+    - `INTEGRATION.md`: the surface-to-file map, the design/back-end boundary, a Decisions section recording the session's own calls, and an Experience Notes section holding, verbatim, any behavior-and-feel prose Sean wrote in comments or chat during the phase. It is the map's one source; the build plan's front-end section points to it.
     - `BACKEND_NEEDS.md`
   + **Exit:** Sean approves the front end, by a named commit.
 
 ### The fold: baking it into the plan
 
   + The orchestrator runs the line-by-line trap hunt over every front-end file. Each back-end need it finds becomes a `BACKEND_NEEDS.md` line.
-  + Every back-end need is disposed of in writing: folded into the IMPLEMENT (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
+  + Every back-end need is disposed of in writing: folded into the build plan (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
   + A large back-end need means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
-  + The orchestrator writes `ADDENDUM_DESIGN` (GAP_REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, adds the wiring, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before `ADDENDUM_DESIGN` is written), with the import tags deciding what ports. The build orders them by dependency, usually last, since they sit on the data layer.
+  + The orchestrator writes the build plan's front-end section (REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, plans how the front end connects to the data, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before the section is written), with the import tags deciding what ports. The build orders the front-end files by dependency, usually last, since they sit on the data layer.
   + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, with any not-yet-built part marked `[spec-only]` as the architecture template does, and the Experience Notes from `INTEGRATION.md` are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
   + Two breadth subagents run after the fold, and it bumps PATCH.
-  + Then GAP_REVIEW Phase 2 opens on the whole plan, front end included.
+  + Then REVIEW Phase 2 opens on the whole plan, front end included.
 
-### During and after the build
+### During review, the build, and after
 
-  + **Before the build,** a fold that would change an approved front-end file goes back to this session as a small pass, and Sean re-approves the changed surfaces (GAP_REVIEW § The Frontend Design seam). The orchestrator never edits approved files inline. Updating `data-flow.md` to record what the approved front end already needs is part of the fold and needs no re-approval.
-  + **During the build,** a gap is a plan bug, handled by GAP_REVIEW's rule: the executor stops and commits it, and the orchestrator folds it. If the fix needs an approved front-end file to change, that one change gets a narrow pass on the named files, with Sean's re-approval and a re-pin.
+  + **During review,** a change to an approved front-end file is found and fixed as a plan edit, because the files are part of the plan. The fold that makes it edits the file and re-pins it (REVIEW § The Frontend Design seam). Nothing goes back to this session, and nothing waits on Sean mid-run (`AGENTS.md` § V). A change he'd judge by eye is listed in the build plan's front-end section for his everything pass on the dev deployment (step 7).
+  + **During the build,** a gap is a plan bug, handled by REVIEW's rule: the executor stops and commits it, and the orchestrator folds it. If the fix changes an approved front-end file, that fold edits and re-pins it the same way.
   + **In testing,** a bug is fixed in code. The build has ported the front end by then, so the app's files are the live copy; the fix goes in the build's `BUG_REPORT`, and no re-pin is needed.
   + **The last review, on the dev deployment** (step 7), an everything pass covering design and function. Sean reviews the built site at its dev URL. His notes are fixed in code, in the build's files, and logged in `BUG_REPORT`. Nothing goes back to the artifact, and no re-pin is needed. A note big enough to change the plan goes back through the fold.
   + **After the build ships,** a later polish round is a new initiative: its own Phase 1b, fold, and gates.
@@ -342,7 +351,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
     - the UI build WILL surface backend needs nobody planned: a popup that needs a trigger, a field that must persist, a state the API doesn't expose
     - they arrive two ways: the session self-reports them (in a comment thread or its close-out), and the trap hunt at the fold finds the silent ones
     - either way, every one becomes a `BACKEND_NEEDS.md` line: surface · what the UX needs · why the UX needs it
-    - this is the artifact gap reviews read to verify that the UI's technical requirements and the backend actually match
+    - this is the artifact the review reads to verify that the UI's technical requirements and the backend actually match
   + The end state
     - one live copy of the front end: before the build, the approved files in `assets/docs/design/frontend/`; after it, the app's own files. The design folder then stays as the frozen record of what Sean approved.
     - a lightweight record of which artifact URL shows which surface, and the commit it was last published from, so "the design" never quietly drifts from what shipped
@@ -384,6 +393,7 @@ Describe the vocabulary and the mechanism, not just the visible content — I'm 
 
 ## Changelog
 
+- **v4.0.0** (2026-12-09) — The front-end files are part of the plan, and nothing is built into the product until the review gates pass (§ Where It Sits in a Build). The fold writes a front-end section in the one build plan; `ADDENDUM_DESIGN` is gone. A change to an approved front-end file during review is a plan edit, with by-eye changes listed for the everything pass, instead of a separate pass back through this session. Sean: "Code and build is only done after the code is written and reviewed in the plan."
 - **v3.1.0** (2026-12-08) — The last design review runs on the dev deployment, not an artifact (step 7, and § During and after the build). Sean: the hard break existed because Claude Design and Claude Code were two different tools. Artifact rounds stay the way to review the front end before the gate; the final pass checks the real site at its dev URL, with fixes made in code.
 - **v3.0.0** (2026-12-02) — Renamed from `CLAUDE_DESIGN_COLLAB.md`; the Claude Design collaboration becomes the **Frontend Design** phase (Sean: the separate Claude Design steps are no longer needed now that Claude Design lives in every Claude and Claude Code chat). New order: planning basics, design funnels, Frontend Design, the fold into the IMPLEMENT, the gates, one execution orchestrator and testing. Frontend Design runs before the gate (GAP_REVIEW Phase 1b), builds and polishes the real front end with Sean through artifacts, and its files and `REVERSE_GAPS.md` are baked into the plan the gates certify. Removed: Phase B (the mid-build gap punch-list) and Phase C (returning to design after implementation), because polish happens before the build; build gaps follow the plan-bug rule, and test bugs are fixed in code. Phase A-0 becomes "the early pass". Kept: the one invariant, the `PROVISIONAL` carve-out, ask for the walk, the under-specification doctrine, the "safe to copy" trap (now run at the fold), the tool facts and limits, and the round-trip prompt. The artifact tools are now the `claude-artifacts` MCP server.
 - **v2.0.0** (2026-11-30) — Claude Design moved inside Claude; the standalone site at `claude.ai/design` closes December 14, 2026. Mechanics rewritten: Claude Code ran the design pass from a brief in the repo, Sean edited and commented on claude.ai, and the result came back by reading the artifact. Dropped the pasted packet, the GitHub sync channel, the 1:1 sandbox mirror, and the SANDBOX-ONLY shims (SANDBOX-ONLY became ARTIFACT-ONLY). Added the tool facts and limits.
