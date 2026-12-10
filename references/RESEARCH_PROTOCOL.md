@@ -102,7 +102,7 @@ Phase 1 ends when `final_recommendations.md` can be written and the open questio
 These are not optional. They're what make the protocol resilient.
 
 - **`RESEARCH_FINALIZATION.md`** — the process map for Phase 2. Lists every gap from Phase 1's `final_recommendations.md` and tracks which are now answered, which are flagged as open (with rationale), and which were dropped. This document is updated continuously through Phase 2.
-- **`FINAL_REVIEW_BEFORE_<NEXT>.md`** — the exit gate. Confirms Phase 2 is ready to consolidate into Phase 3 deliverables. Sections: what Phase 1 addressed, what Phase 2 unearthed, what remains open (with rationale for closing or carrying), what the next phase is. The `<NEXT>` token names the downstream activity (e.g., `FINAL_REVIEW_BEFORE_SWARM.md`, `FINAL_REVIEW_BEFORE_BUSINESS_PLAN.md`, `FINAL_REVIEW_BEFORE_IMPLEMENT.md`).
+- **`FINAL_REVIEW_BEFORE_<NEXT>.md`** — the exit gate. Confirms Phase 2 is ready to consolidate into Phase 3 deliverables. Sections: what Phase 1 addressed, what Phase 2 unearthed, what remains open (with rationale for closing or carrying), what the next phase is. The `<NEXT>` token names the downstream activity (e.g., `FINAL_REVIEW_BEFORE_SWARM.md`, `FINAL_REVIEW_BEFORE_BUSINESS_PLAN.md`, `FINAL_REVIEW_BEFORE_BUILD_PLAN.md`).
 
 ### Draft → final naming
 
