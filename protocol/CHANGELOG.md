@@ -6,12 +6,16 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.0.1 — 2026-12-09 — Cold-check fixes to v6.0.0
+
+- Pins after a review-time re-pin, a stray change at the copy treated as a finding, live addenda merge at the next MINOR copy, "the review" is Phases 2 and 3, and about 200 words of repetition cut (`REVIEW.md`, `FRONTEND_DESIGN.md`, `DIRECTORY_PROTOCOL.md`, `templates/BUILD_PLAN.md`, `README.md`).
+
 ## v6.0.0 — 2026-12-09 — One build plan, one review
 
 **Why**: a build session planned a pass before the gate that connected the front end to the real data, though all building waits for the review gates. The confusion traced to the move away from a separate design tool, and to names that blurred what gets reviewed. Sean: "Code and build is only done after the code is written and reviewed in the plan. Is "gap" review making it less clear that it is for the whole project?" On addenda: "I think we should completely ditch addendems." And: "We should probably just call it a build plan. And then just review."
 
 - `protocol/GAP_REVIEW.md` is now `protocol/REVIEW.md`, "Review", subtitled the review gates. A new § The flow states the intended order: planning drafts the needs; the front end that needs Sean's eyes is built first, since it can surface back-end needs; the finished front-end files and the plan go through review together; the build orchestrator executes a plan whose code was all written in planning. Everything before the gates is the plan, front-end files included, and nothing is built into the product until the gates pass.
-- Addenda are removed. One build plan, `vX_X_X_BUILD_PLAN.md` (was `vX_X_X_IMPLEMENT.md`), holds the whole plan: a front-end section with the pins, the pointer to `INTEGRATION.md`, and how the front end connects to the data, plus a testing section. Testing as a section is a call: Sean hedged ("Maybe testing separate still makes sense"), and since the parts are written and reviewed together, one document wins.
+- Addenda are removed. One build plan, `vX_X_X_BUILD_PLAN.md` (was `vX_X_X_IMPLEMENT.md`), holds the whole plan: a front-end section with the pins, the pointer to `INTEGRATION.md`, and how the front end connects to the data, plus a testing section. Testing as a section is an agent call, open to his override: Sean hedged ("Maybe testing separate still makes sense").
 - Findings files are `vX_X_X_REVIEW_<X>.md` (were `vX_X_X_GAP_REVIEW_<X>.md`). The Build Guide Orchestrator is the Build Plan Orchestrator. "Wiring" is gone from the protocol's text.
 - No separate pre-gate pass for the front end. A change to an approved front-end file is found and fixed during review as a plan edit, re-pinned in the fold; a change Sean would judge by eye is listed for his everything pass on the dev deployment.
 - Existing projects keep their old filenames for past versions; the new names apply from each project's next version (`protocol/DIRECTORY_PROTOCOL.md` § Filenames).
