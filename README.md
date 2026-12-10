@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v6.0.2, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v6.1.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -64,6 +64,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v6.1.0** (2026-12-10): design artifacts are numbered (`1.1-8 Modal`; a render `1.1-8.3`), with `Polish:`, `Mockup:`, and `Notes:` for the rest, and every review artifact meets one bar (`design/DESIGN_FUNNEL.md` § Naming and the review artifact).
   + **v6.0.0** (2026-12-09): one build plan, one review. `GAP_REVIEW.md` is now `protocol/REVIEW.md`, and `vX_X_X_IMPLEMENT.md` with its addenda becomes one `vX_X_X_BUILD_PLAN.md`, testing included. Everything before the gates is the plan, front-end files included; a change to them during review is a plan edit, not a separate pass.
   + **v5.24.0** (2026-12-09): a build is sized by the experience it delivers: everything that experience needs, planned and gated together, instead of a stream of small runs.
   + **v5.23.0** (2026-12-09): gap reviewers check their own work before writing: evidence and confidence on every finding, a coverage list, and a last walk through the build as its executor.
