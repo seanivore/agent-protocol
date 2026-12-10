@@ -78,7 +78,7 @@ At the repo root, a project on the session loop keeps `NEXT_SESSION.md` and `KIC
 - `v1_0_0_REVIEW_{A,B,C,D}.md` — one findings file per pass, kept standing
 - `_RATIONALE.md`, `_KICKOFF_PROMPT.md` — written at the end, no version in the name
 
-**Older projects** keep the names their past versions were written under: `vX_X_X_IMPLEMENT.md`, `vX_X_X_ADDENDUM_*.md`, and `vX_X_X_GAP_REVIEW_<X>.md`. The names above apply from each project's next version. Don't rename past files.
+**Older projects** keep the names their past versions were written under: `vX_X_X_IMPLEMENT.md`, `vX_X_X_ADDENDUM_*.md`, and `vX_X_X_GAP_REVIEW_<X>.md`. The names above apply from each project's next version. At that version, merge any live addenda into the build plan's Front end and Testing sections at its MINOR copy; past files stay as they are.
 
 **Anything else** follows the same shape, using the version number to place it in the development cycle: `v4_0_7_GPT_SCHEMA.txt`, `v0_2_1_CONCEPT_NOTES.md`. The Frontend Design set in `design/` is the exception: its files are unversioned working files, pinned by commit from the build plan's front-end section.
 
@@ -106,11 +106,11 @@ A higher bump resets the lower ones to zero. **No change, no bump**, and the num
 
 **Living planning documents are current-only through the gate.** The build plan and the review-prompt file get **renamed** to the new version with `git mv` so history is preserved and the directory does not fill with near-duplicates. Git and descriptive per-file commits hold the superseded state.
 
-**Terminal records are kept standing and never renamed.** Every `REVIEW_<angle>.md`, every `BUG_REPORT`, every `FEEDBACK`. They get cited forward, and they are the visible trail that the rigor actually happened.
+**Terminal records are kept standing and never renamed.** Every `REVIEW_{A,B,C,D}.md`, every `BUG_REPORT`, every `FEEDBACK`. They get cited forward, and they are the visible trail that the rigor actually happened.
 
 **Three carve-outs where you keep a copy instead of renaming:**
 
-1. **Early planning and human feedback.** Before the formal gate, the original genuinely is valuable context — a `v1_1_4_BUILD_PLAN.md` sitting next to `v1_1_5_BUILD_PLAN.md` shows what changed and why. Copy first, then edit the copy. This is the opposite of the gate-loop rule, and deliberately so: during the gate the valuable information lives in the `REVIEW_<angle>` files, so keeping every build plan is just clutter.
+1. **Early planning and human feedback.** Before the formal gate, the original genuinely is valuable context — a `v1_1_4_BUILD_PLAN.md` sitting next to `v1_1_5_BUILD_PLAN.md` shows what changed and why. Copy first, then edit the copy. This is the opposite of the gate-loop rule, and deliberately so: during the gate the valuable information lives in the `REVIEW_{A,B,C,D}` files, so keeping every build plan is just clutter.
 2. **A condense or whittle pass.** When a document is substantially rewritten rather than folded, keep a diffable pre-condense copy so Sean's inline notes are not silently lost.
 3. **Never strand an empty directory.** When work leaves a `vX_Y/` for the next one, leave a copy of that directory's final-state living documents behind. Standing records usually cover this; the rule is for the case where a directory would otherwise empty out.
 
