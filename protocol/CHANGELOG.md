@@ -6,6 +6,8 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.0.2 — 2026-12-09 — Phase 1b builds only the surfaces that need Sean's visual review; everything else is written in the build plan (`REVIEW.md`, `FRONTEND_DESIGN.md`).
+
 ## v6.0.1 — 2026-12-09 — Cold-check fixes to v6.0.0
 
 - Pins after a review-time re-pin, a stray change at the copy treated as a finding, live addenda merge at the next MINOR copy, "the review" is Phases 2 and 3, and about 200 words of repetition cut (`REVIEW.md`, `FRONTEND_DESIGN.md`, `DIRECTORY_PROTOCOL.md`, `templates/BUILD_PLAN.md`, `README.md`).
