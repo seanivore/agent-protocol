@@ -8,7 +8,7 @@ Route by two questions: **who needs this**, and **does it have to travel** — t
 
 ## The tiers
 
-**`~/.agents/` — the method.** How we plan and build: the protocol, the gap-review procedure, naming and versioning, git and deploy discipline, the design method, the reference guides. One canonical copy, git-versioned, and the only tier that reliably reaches another machine or another repo. Anything that must be portable protocol goes here. Nothing project-specific does.
+**`~/.agents/` — the method.** How we plan and build: the protocol, the review procedure, naming and versioning, git and deploy discipline, the design method, the reference guides. One canonical copy, git-versioned, and the only tier that reliably reaches another machine or another repo. Anything that must be portable protocol goes here. Nothing project-specific does.
 
 **`~/.agents/DEVELOPER_PROFILE.md` — the human.** Who Sean is, how he thinks, how he wants to be communicated with, and the posture expected of you. Stable across every project. Not a place for project facts.
 
