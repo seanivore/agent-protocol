@@ -294,7 +294,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
 ### The ordinary phase
 
   + **The orchestrator writes the brief,** in the repo (`assets/docs/design/brief.md`; the whole set is unversioned and lives in `assets/docs/design/`, per `~/.agents/protocol/DIRECTORY_PROTOCOL.md`)
-    - `brief.md`: the thesis, a KILL list, the complete UI build list (every page, screen, and section, with nothing discovered later), and a written functionality and UX description per surface
+    - `brief.md`: the thesis, a KILL list, the complete UI build list of the surfaces that need Sean's visual review, since everything else is written in the build plan (every such page, screen, and section, with nothing discovered later), and a written functionality and UX description per surface
     - the per-surface descriptions are HARVESTED from the architecture doc's Functionality & Experience Specification and Sean's prose, never re-derived thin. Behavior is DECIDED here; visual treatment is the session's.
     - a surface may enter the brief as data-free or pending ONLY after that harvest confirms nothing was described
     - `data-flow.md`: the literal entity, field, and action contract ("design to this; do not implement it"), already declared in Phase 1 and included as is
