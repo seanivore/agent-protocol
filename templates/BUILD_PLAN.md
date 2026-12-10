@@ -42,11 +42,11 @@ Anything that takes under three minutes does not belong here; it gets done now. 
 
 [For a build that ran Frontend Design (`~/.agents/protocol/REVIEW.md` Phase 1b). A build that skipped it records the skip and its reason here instead.]
 
-- **Pins:** `assets/docs/design/frontend/` at [the commit Sean approved]; `data-flow.md`, `brief.md`, `INTEGRATION.md`, and `BACKEND_NEEDS.md` at [the commit that last changed them, made before this section was written].
+- **Pins:** `assets/docs/design/frontend/` at [the commit Sean approved, or the fold that last re-pinned it]; `data-flow.md`, `brief.md`, `INTEGRATION.md`, and `BACKEND_NEEDS.md` at [the commit that last changed them, made before this section was written].
 - **Surface-to-file map:** `assets/docs/design/INTEGRATION.md`, its one source. Not repeated here.
 - **How the front end connects to the data:** [per surface: the endpoint or data-layer call that feeds it, the actions it sends, and the SEAM additions ported from `data.js`, in dependency order. Usually last in the build, since it sits on the data layer.]
 - **What ports:** PORTABLE files as-is from the pin; SEAM additions only, never mock rows; ARTIFACT-ONLY never.
-- **For Sean's everything pass:** [each change to an approved front-end file made during review or the build that he'd judge by eye, one line each. Shown to him at the last review on the dev deployment.]
+- **For Sean's everything pass:** [one line per by-eye change to an approved front-end file (`~/.agents/protocol/REVIEW.md` § The Frontend Design seam).]
 
 ---
 
