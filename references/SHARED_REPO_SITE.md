@@ -49,7 +49,7 @@
   What follows from that
 
   + **Shipping an update is: change files, commit, push.** Forever. No Vercel or DNS work after the first setup.
-  + **Deploy wiring lives account-side, not in the repo** — project, root directory, branch, and domain. A static folder holds just a `vercel.json`; a built one also carries its own `package.json` + lockfile, scoped to the folder. Never a `.vercel/`.
+  + **Deploy settings live account-side, not in the repo** — project, root directory, branch, and domain. A static folder holds just a `vercel.json`; a built one also carries its own `package.json` + lockfile, scoped to the folder. Never a `.vercel/`.
   + **Each site is independent.** One of them breaking is not the others breaking.
   + **A built site wants an Ignored Build Step** so a push that only touched other folders doesn't rebuild it — put `git diff --quiet HEAD^ HEAD -- <ROOT>` in the project's *Ignored Build Step* field. Static folders skip this; there is nothing to build.
   + **If the repo has no dev/prod split** — you push its default branch — then skip Step 3 entirely. Everything else is the same.
@@ -277,7 +277,7 @@ curl -s -X DELETE "https://api.vercel.com/v9/projects/$PRJ" -H "Authorization: B
 
 ## Keeping This True
 
-  `assets/standalone/README.md` in `design-360` holds the august.style-specific version of this — the portfolio-tile wiring and the exact CDN base.
+  `assets/standalone/README.md` in `design-360` holds the august.style-specific version of this — the portfolio-tile setup and the exact CDN base.
 
   **If you deviate from this guide, update it.** The `shop-admin` project was set up over this same API and the commands were never written down, which is the only reason this file had to be reconstructed at all.
 
