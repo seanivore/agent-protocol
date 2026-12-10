@@ -1,6 +1,6 @@
 # Design Funnel
 
-**Version**: v2.8.0 · **Last Updated**: 2026-12-08
+**Version**: v2.9.0 · **Last Updated**: 2026-12-10
 **Purpose**: a **loose, per-situation tool** — multi-agent rendering runs that surface several distinct rendered options to rank and pull pieces from. It is deliberately NOT one fixed procedure: funnels are not one-size-fits-all, and each one is **planned on the fly** from two inputs, then scripted bespoke for that run.
 **The two planning inputs** (know these before designing any funnel): **(1) what you're working with** — how much vision/palette/direction already exists — and **(2) what you need to figure out** — choosing between whole worlds? nuancing a decided look? surfacing one immaculate execution of a known surface? Once those two are clear, describe the funnel you want to the orchestrator/an agent, and it **authors a bespoke Workflow script for that run** — rounds, layers, agent counts, and models all sized to the job. `~/.agents/design/design_funnel.mjs` is a **worked example** of such a script (the four-round shape below), not THE engine.
 **Companions**: `~/.agents/design/DESIGN_AGENTS.md` (how every design agent works, and which mode to use: read it first), `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the axes + named starts to diverge across), `~/.agents/design/INTERACTIVE_DESIGN_PLAYBOOK.md` (how to brief), `~/.agents/design/FRONTEND_DESIGN.md` (building the front end after you pick).
@@ -71,11 +71,41 @@ Four rounds, plus R5's critique. Run them as peer agents with the Agent tool (Se
     - It doesn't replace the human's taste. It catches what needs no taste to see, so his review stays on real choices.
   + After the run (the main loop does this, not the script)
     - save each render to its own file, then publish it as an artifact (or open it locally when it must load project media)
-    - **by default, publish one overview artifact for the run** (Sean, 2026-12-02: "It was great"): a comparison page with every render side by side, desktop and phone screenshots for each, each render's name, model, and key decisions, and a link to each render's own live artifact. Sean ranks from this page. Its source stays in the funnel folder (`compare.html`), and its link goes in the funnel's README. Example: round 1 of the portfolio funnel, `360-design/assets/docs/design/funnel-r1/`
+    - **publish one review artifact for every run** (Sean, 2026-12-02: "It was great"). It's a comparison page with every render side by side, built to the bar in § Naming and the review artifact below, and Sean ranks from it. Its source stays in the funnel folder (`compare.html`), and its link goes in the funnel's README. Example: round 1 of the portfolio funnel, `360-design/assets/docs/design/funnel-r1/`.
     - **check the finalists in real Safari, in one batched pass:** `node ~/.agents/tools/shot.mjs <render> <dir> --engine safari --sizes 1440x900,390x844` for each finalist, one after another, run in the background (`run_in_background`). Safari allows one session at a time and drives a visible window, so render agents never run it; they judge glass in Chromium. Add the Safari shots to the overview page.
     - rank the directions; sanity-check them against the raw corpus
     - fold the human's picks into the composite doc (`assets/docs/design/COMPOSITE.md`), naming which render each piece comes from, and distill the anchor (`tokens.css` plus `controls.html`); see Calibration
     - carry the composite doc and the anchor into Frontend Design (`~/.agents/design/FRONTEND_DESIGN.md`)
+
+### Naming and the review artifact
+
+Sean (2026-12-10): "My memory is all about numbers and patterns > (rather than) names." Creative direction names didn't tell him which render was which, so a number leads every name.
+
+  + **Funnels and renders**
+    - **The pattern:**
+      - A funnel run is named `<batch>.<run>-<count> <Element>`. The batch counts the kinds of element funneled, in order, not the runs; the run counts the runs of that batch; the count is the number of renders.
+      - A render is the run's name plus `.<n>`.
+      - A filename is the same in lowercase with hyphens: `1.1-8 Modal` is `1.1-8-modal`, and its third render is `1.1-8.3-modal`.
+    - **Example:** the first modal funnel, with 8 renders, is `1.1-8 Modal`. A second run of the header and nav bar, with 3 renders, is `4.2-3 Header & Navbar`.
+    - **Where names go:**
+      - The artifact's title carries the number: `1.1-8 Modal` for the review artifact, `1.1-8.3 Modal · Plum Ledger` for a render.
+      - Creative direction names stay on the page as subtitles.
+      - A project keeps every artifact's number, title, id, and source file in one list (for example, `assets/docs/design/ARTIFACTS.md`).
+  + **Other artifacts** take a word instead of a number:
+    - `Polish: <Element>`: a single pre-build prototype polished before the build plan, usually the whole front end (`Polish: Front End`). It isn't a funnel, so it gets no run count. A "full" front end was Sean's other word for it.
+    - `Mockup: <Element>`: a static picture of what something would look like, such as a sample tile.
+    - `Notes:` a recap of Sean's feedback, which links the rounds it covers. Informal, with no numbering.
+  + **The review artifact's bar.** Every review artifact meets the same bar, because a project may show them publicly in order, and a reader shouldn't feel the quality drop by the last one. Sean: "showing it means we can't have the user getting through the rest and by the end being like 'hm well that got lazy or something'." The bar, set by the portfolio's first review artifact:
+    - **What each render shows:**
+      - scrolling screenshot frames: desktop, the opened or active state, and phone;
+      - its name and model;
+      - an "Open render N" button to its own artifact. A button, never a hyperlinked name, in every round.
+    - **The round:**
+      - its brief in one line;
+      - the pick and its reason, once picked.
+    - **Consistency:** one layout and type across every round of a project. A follow-up or a rebuild run gets its own review artifact too, never only loose render links.
+    - **Polish rounds** (`FRONTEND_DESIGN.md`) meet the same bar for their review pages.
+    - **Misses are kept.** A weak render stays in its review artifact with its note. Surfacing what doesn't work, such as a model that renders poorly, is what the funnel is for.
 
 ### Seed divergence through Language
 
@@ -307,6 +337,7 @@ Run one (the `workflow.august.style` case-study site): 26 agents · ~68 min · ~
 
 ## Changelog
 
+- **v2.9.0** (2026-12-10): Naming and the review artifact. Funnels and renders are numbered `<batch>.<run>-<count>` (`.<n>` for a render), with `Polish:`, `Mockup:`, and `Notes:` for the other artifacts. One bar applies to every review artifact (button per render, scrolling frames, brief and pick, one layout), and follow-ups get their own. From Sean's feedback batch 2 on the portfolio's funnel artifacts, which a hiring manager will click through in order.
 - **v2.8.0** (2026-12-08) — R5, a common-sense critique round in every funnel: a fresh critic per render, beside what it was built from, passes it or sends it back, at most twice. Component mode: fitting a component into its host is a redesign at the new size; judge the look, not only the spec, and stop when it's lost; give builders creative control, and make two when a constraint blocks the look. From the glass-keys round 3, where every check passed and the look was lost.
 - **v2.7.0** (2026-12-08) — Component mode (optional): a funnel for one hard component, rendered alone. It covers a reference image as the target (an image model can make one), a measured construction sheet with a cold check, plan-first builders with side-by-side compare rounds, a fresh reviewer per render, convergence from one shared sheet, an integration review of the component against its host layout, and naming what the medium can't reach. From the portfolio's glass-keys rounds.
 - **v2.6.0** (2026-12-03) — From the portfolio's header and nav review. Authoring a spec gains: explore versus adapt, stated in every spec (an adapting funnel gets the current design's code as its base), purpose before specifics, the Settled Voice block (scoped to the initiative, with a stated-departure exception), no silent additions (`proposed_additions`), and a cold check of the spec before launch. Models: render agents in a refinement funnel are Opus and Fable only, a first funnel has at most one Sonnet render agent, and picks are logged in the funnel's README. "After the run" gains one batched, backgrounded real-Safari pass over the finalists, run by the orchestrator; render agents judge glass in Chromium. Calibration gains the header and nav lessons: a test tool's gap became a design decision, build with the platform, soak the finalists (one size, in the background), and picks by model.
