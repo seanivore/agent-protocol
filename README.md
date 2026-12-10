@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v5.24.1, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v6.0.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -23,7 +23,7 @@ The core of it, briefly:
 ## What It Covers
 
 **Every session starts the same way.** Each session reads the protocol, then routes its work:
-  - **Feature:** a software build, which gets the full planning loop and the gap-review gate;
+  - **Feature:** a software build, which gets the full planning loop and the review gates;
   - **Patch:** a known bug fix, done and verified, with git as the record;
   - **Not a build:** writing, research, content, job-search work, and exploration, which get self-review and the human's review, with no gates.
 
@@ -31,8 +31,9 @@ The core of it, briefly:
 
 **The parts:**
 
-  + **The gap-review gate** (the star; [`protocol/GAP_REVIEW.md`](protocol/GAP_REVIEW.md)), for feature builds:
-    - A plan being "exclusively executable" is a claim. The gate tests it with cold instances trying to break it before any code exists.
+  + **The review gates** (the star; [`protocol/REVIEW.md`](protocol/REVIEW.md)), for feature builds:
+    - Everything before the gates is the plan, in one build plan document, with the approved front-end files part of it. Nothing is built into the product until the gates pass.
+    - A plan being "exclusively executable" is a claim. The gates test it with cold instances trying to break it before any code exists.
     - **A, cold:** the documents only, no repository. Wherever it gets stuck is where a builder would have guessed.
     - **B, fidelity:** every quoted code block byte-matches the real code.
     - **C, integration:** whether a call can happen at all.
@@ -48,7 +49,7 @@ The core of it, briefly:
     - **A context-primed reviewer** also reads the narrative they were written from.
   + **The design method** ([`design/`](design/)), for anything with a UI:
     - **Design funnels:** multi-agent runs that render several real directions for the human to rank and compose from. They include a component mode for one hard piece, built to a measured reference image.
-    - **Frontend Design:** the picks are built and polished into the real front end before the plan is gated, so the gate certifies a plan that already contains the UI.
+    - **Frontend Design:** the picks are built and polished into the real front end before the plan is gated, so the review certifies a plan that already contains the UI.
     - **Corrective phone sizing,** because agents oversize mobile by habit.
     - Renders and designs are published as private artifacts that the human reviews and comments on at claude.ai. The design session runs in Claude Code, so design and build share one set of files.
   + **The session loop:** a standing `NEXT_SESSION.md` handoff and `KICKOFF.md` prompt, rewritten at every close. Every session ends with a roadmap, a compact argument, and the next kickoff, so a fresh instance never reconstructs where things stood from git alone.
@@ -63,6 +64,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v6.0.0** (2026-12-09): one build plan, one review. `GAP_REVIEW.md` is now `protocol/REVIEW.md`, and `vX_X_X_IMPLEMENT.md` with its addenda becomes one `vX_X_X_BUILD_PLAN.md`, testing included. Everything before the gates is the plan, front-end files included; a change to them during review is a plan edit, not a separate pass.
   + **v5.24.0** (2026-12-09): a build is sized by the experience it delivers: everything that experience needs, planned and gated together, instead of a stream of small runs.
   + **v5.23.0** (2026-12-09): gap reviewers check their own work before writing: evidence and confidence on every finding, a coverage list, and a last walk through the build as its executor.
   + **v5.22.0** (2026-12-09): the session handoff runs through the dashboards (a Next session section with the items for the human and a small roadmap; silence takes the default, within limits; a short last reply); per-section content rules; a look per project. `DASHBOARDS.md` moves to `protocol/`.
@@ -110,14 +112,14 @@ The last few versions, newest first. The full history is in [`protocol/CHANGELOG
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | the always-on starting point; read in full, every session |
 | [`DEVELOPER_PROFILE.md`](DEVELOPER_PROFILE.md) | who the agent is working with, and how |
-| [`protocol/GAP_REVIEW.md`](protocol/GAP_REVIEW.md) | the review gate, end to end: the heart of the method |
+| [`protocol/REVIEW.md`](protocol/REVIEW.md) | the review gates, end to end: the heart of the method |
 | [`protocol/DIRECTORY_PROTOCOL.md`](protocol/DIRECTORY_PROTOCOL.md) | naming, versioning, retention |
 | [`protocol/GIT_AND_DEPLOY.md`](protocol/GIT_AND_DEPLOY.md) | branching, tags, environments, key discipline |
 | [`protocol/MEMORY_ROUTING.md`](protocol/MEMORY_ROUTING.md) | which tier a given fact belongs in |
 | [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md) | every version, with its reason |
 | [`design/`](design/) | funnels, Frontend Design, the design language, phone sizing |
 | [`references/`](references/) | tooling, CDN, Stripe, research, copywriting, writing layout |
-| [`templates/`](templates/) | a project's architecture doc, README, goals, and build guide |
+| [`templates/`](templates/) | a project's architecture doc, README, goals, and build plan |
 | [`tools/`](tools/) | shared installs, such as the screenshot script |
 
 ---
