@@ -178,7 +178,7 @@ Sometimes one piece needs a funnel of its own: a single component that keeps mis
 
   + Carry the settled voice into every spec
     - once any funnel in this initiative has picks, every later spec in it carries a **Settled Voice** block: the composite decisions so far, quoted; the human's own description of the voice, quoted (for the portfolio: "the formal, fine but sturdy aesthetic voice … something that gradients and fades completely change"); and the existing pieces to keep exactly, with their code.
-    - the exception is a departure the human asked for, such as a funnel meant to move away from the current look. Then the block states the departure, in the human's words, and what still stays. A new initiative starts without a settled voice, since its predecessor's design work is archived (`protocol/GAP_REVIEW.md` Phase 1, step 3), unless it keeps the look.
+    - the exception is a departure the human asked for, such as a funnel meant to move away from the current look. Then the block states the departure, in the human's words, and what still stays. A new initiative starts without a settled voice, since its predecessor's design work is archived (`protocol/REVIEW.md` Phase 1, step 3), unless it keeps the look.
     - file lists alone don't carry a voice. Without the quoted description, funnels A and B on the portfolio each spoke in their own voice. Sean asked that every funnel speak in the same voice "so that the funnel variation that we end up with is not irrelelvant [sic] for the picture we're already imagining."
 
   + No silent additions
