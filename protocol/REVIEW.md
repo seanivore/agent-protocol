@@ -1,38 +1,54 @@
-# Gap Review
+# Review
 
-The procedure for taking a build guide from *written* to *exclusively executable*, and handing it to execution.
+The review gates: the procedure for taking a build plan from *written* to *exclusively executable*, and handing it to execution.
 
-**Scope: feature builds only** (`AGENTS.md` § VI, "Route it first"): software that will be built from an IMPLEMENT. It does not apply to work that isn't a build (writing, research, content, job-search sessions) or to exploratory conversations before a build is decided, even in a project that also has builds. Once a build is decided, its first planning session is Phase 1. Don't run a gate, a breadth pass, or a version bump on those.
+**Scope: feature builds only** (`AGENTS.md` § VI, "Route it first"): software that will be built from a build plan. It does not apply to work that isn't a build (writing, research, content, job-search sessions) or to exploratory conversations before a build is decided, even in a project that also has builds. Once a build is decided, its first planning session is Phase 1. Don't run a gate, a breadth pass, or a version bump on those.
 
 Run it top to bottom. Every phase names its **precondition**, its **actor**, and its **exit condition** — if you are ever unsure what happens next, find the phase you are in and read its exit condition. Where a step looks like ceremony, the failure it prevents is named, because a procedure whose cost you understand survives contact with a tired context window and one you do not understand gets optimized away.
+
+---
+
+## The flow
+
+Planning writes the plan. The review certifies all of it. Building waits for both.
+
+  1. **Planning drafts the needs.** The goals, the described behavior, the slices, and the data each surface needs.
+  2. **The front end that needs Sean's eyes is built first** (Phase 1b, for a build with a UI). It's detail-specific work, and it can surface a back-end need the plan never drafted. Those needs fold into the plan.
+  3. **The finished front-end files and the plan go through review together.** In Sean's words: "planning and trying to break all code written".
+  4. **The build orchestrator executes.** All the code is written in planning, so the finished plan is exclusively executable, and the build only applies it.
+
+**Everything before the gates is the plan.** The front-end files are part of it. They're kept as files rather than as text in the build plan only because Sean reviews them by eye. Nothing is built into the product, or deployed as the product, until the review gates pass. So no step before the gates connects the front end to the product's real data layer: how the front end connects to the data is written in the build plan, reviewed with the rest, and built after the gates.
+
+**"The review" means Phases 2 to 4,** and it certifies the whole plan, front end included. Sean: "its just a plan and a review."
 
 ---
 
 ## Running This After Protocol Changes
 
 The protocol changes between runs, sometimes a lot. Treat this file as current, and when something here looks duplicated, contradictory, or out of step with how the reviews really run, don't guess and go down the wrong path.
-  + **The standing order.** The orchestrator keeps `PROTOCOL_NOTES.md` beside the build guide for the whole loop. It logs every friction point: a step that reads twice, an instruction the reviewers' prompts don't carry, a reviewer's view of the plan that the prompts never asked for, anything the orchestrator had to work around. It decides its way past each one with its best reading and keeps going.
+  + **The standing order.** The orchestrator keeps `PROTOCOL_NOTES.md` beside the build plan for the whole loop. It logs every friction point: a step that reads twice, an instruction the reviewers' prompts don't carry, a reviewer's view of the plan that the prompts never asked for, anything the orchestrator had to work around. It decides its way past each one with its best reading and keeps going.
   + **At the end of the loop,** the notes become protocol fixes, made as clean rewrites (`AGENTS.md` § X), and the open questions join the one short list for Sean.
   + **The reviewers never see this.** Their prompts stay as lean as this file says. The orchestrator thinks about their view for them.
-  + **The aim:** by the end of each project the gap review is clean. Sean: "by the end of this project the gap review will be super polished".
+  + **The aim:** by the end of each project the review is clean. Sean: "by the end of this project the gap review will be super polished".
 
 ## The cast
 
-- **Build Guide Orchestrator** — the long-lived *named* thread that owns the build guide across many sessions. It holds the plan, validates every finding, folds what survives, regenerates prompts, and bumps versions. It writes its own compact arguments and its own kick-off prompts, and keeps memory throughout. It is also the one actor that cannot certify its own work, which is why everything below exists.
+- **Build Plan Orchestrator** — the long-lived *named* thread that owns the build plan across many sessions. It holds the plan, validates every finding, folds what survives, regenerates prompts, and bumps versions. It writes its own compact arguments and its own kick-off prompts, and keeps memory throughout. It is also the one actor that cannot certify its own work, which is why everything below exists.
 - **Peer agents** — fresh instances the orchestrator spawns for the formal reviews. Same model, same effort setting, 1M context, and none of the orchestrator's conversation state. They are full agents running a review, not helpers running an errand — and treating them as helpers, by trimming their prompt or summarizing their output, is exactly how the independence leaks out.
-- **Breadth subagents** — always **two**, re-scanning the whole guide after any significant fold. Two rather than one, because a single scanner's blind spot becomes the guide's blind spot.
+- **Breadth subagents** — always **two**, re-scanning the whole plan after any significant fold. Two rather than one, because a single scanner's blind spot becomes the plan's blind spot.
 - **The Frontend Design session** (builds with a UI) — a fresh Claude Code session Sean opens from a brief and kickoff the orchestrator wrote. It owns the comment loop with Sean for all of Phase 1b, and it may fan the building out to peer agents or a Workflow. It is never the orchestrator's own context, so back-end planning and design stay apart.
-- **Sean** — the human. He kicks off every formal round, he runs angle A himself, and he approves the front end.
+- **Sean** — the human. He kicks off every formal round, he runs angle A himself, he approves the front end, and he judges the built site at his everything pass on the dev deployment.
 
 ## The documents
 
-- **`vX_X_X_IMPLEMENT.md`** — where the plan lives.
-- **`vX_X_X_ADDENDUM_*.md`** — DESIGN, TESTING, and any sibling split out to keep the IMPLEMENT scannable. Same version, bumped in lockstep, **always inside review scope: "review the build" means the IMPLEMENT plus every addendum, always.** A version skew between them means a reviewer validates a block against a superseded spec and reports clean on something broken.
+- **`vX_X_X_BUILD_PLAN.md`** — the build plan: the whole plan, in one document. **"Review the build" means the build plan plus the whole Frontend Design set, always.** Besides the slices, it holds two sections:
+  - **The front end** (a build that runs Phase 1b). Written at the fold, it points to `INTEGRATION.md` for the surface-to-file map and plans how the front end connects to the data. It records two pins: `frontend/` at the commit Sean approved, and the other four files of the set at the commit that last changed them, made before the section is written. A re-pin works the same way. It also lists any change made during review that Sean would judge by eye, for his everything pass (§ The Frontend Design seam). A build that skips Phase 1b records the skip, with its reason, here.
+  - **Testing:** what gets tested, how, and against what. It's a section of the plan, not a separate document. Sean hedged on this ("Maybe testing separate still makes sense"). The call is one document: the plan, the front end, and testing are written and reviewed together, and size no longer deters a reviewer. In his words: "They're all plans."
 - **The Frontend Design set** (builds with a UI) — exactly five things, unversioned, in the project's `assets/docs/design/` (`~/.agents/protocol/DIRECTORY_PROTOCOL.md`): `data-flow.md` (declared in Phase 1), `brief.md`, `INTEGRATION.md` (the surface-to-file map, its one source, plus the session's Decisions section), `BACKEND_NEEDS.md`, and the approved front-end files in `frontend/`. Other files in that folder (funnel folders, `COMPOSITE.md`, the anchor, `EARLY_PASS_BRIEF.md`, `EARLY_PASS.md`) are inputs, not the set.
-  - At the fold, the orchestrator writes **`vX_X_X_ADDENDUM_DESIGN.md`**: it points to `INTEGRATION.md`, adds the wiring to the data layer, and records two pins: `frontend/` at the commit Sean approved, and the other four files at the commit that last changed them, made before `ADDENDUM_DESIGN` is written (a re-pin works the same way). From then on, "the design addendum" means this file, and it bumps in lockstep like every addendum.
-  - The whole set is inside review scope with it, `BACKEND_NEEDS.md` included. The set stays in `assets/docs/design/` and is never copied into the build guide's `archive/vX_X/`. At each MINOR or MAJOR copy, `git diff` of each part against its pin must come back empty. A difference in `frontend/` stops the copy until the change goes through a small Phase 1b pass and Sean re-approves it; a difference in the other four means a fold skipped its re-pin, so re-pin it in that fold.
+  - The set stays in `assets/docs/design/` and is never copied into the build plan's `archive/vX_X/`.
+  - At each MINOR or MAJOR copy, `git diff` of each part against its pin must come back empty. A difference means a fold changed the file without re-pinning it, so re-pin it in that fold.
 - **`vX_X_X_REVIEW_PROMPTS.md`** — copy-paste-ready blocks, one per angle. Current-only, regenerated every round, never hand-edited into a stale hybrid.
-- **`vX_X_X_GAP_REVIEW_{A,B,C,D}.md`** — one file per pass, written by the reviewer. Kept standing forever, never renamed, never deleted. This is the audit trail.
+- **`vX_X_X_REVIEW_{A,B,C,D}.md`** — one findings file per pass, written by the reviewer. Kept standing forever, never renamed, never deleted. This is the audit trail.
 - **`_RATIONALE.md`** and **`_KICKOFF_PROMPT.md`** — written at the very end. No version number in the filename.
 - **`assets/docs/GOALS.md`** — what the project is FOR.
 - **The living architecture document** — the system as it actually is. Read first by angle C; brought current after execution.
@@ -49,7 +65,7 @@ Goals usually start from the first document that pitched the project or the buil
 
 Without them a reviewer has no way to tell absence from intent, so it reads missing functionality as a deliberate design choice and reports clean. That is not hypothetical: a checkout flow with no coupon field; a text box with no spell-check. **Those are gaps, not decisions** — and only a reviewer holding the goals can tell the difference.
 
-The same failure has a UX-shaped twin: a planner or reviewer meets a surface whose wire shapes were never pinned and declares it "unscoped" — when Sean's prose describes its whole behavior somewhere in the corpus. **Before any surface is called unscoped, data-free, or pending, harvest the corpus for his written descriptions of it** (the architecture doc's Functionality & Experience Specification first, then the archive rounds). The only valid gap-flag shape is "described behavior X lacks endpoint/envelope Y."
+The same failure has a UX-shaped twin: a planner or reviewer meets a surface whose data shapes were never pinned and declares it "unscoped" — when Sean's prose describes its whole behavior somewhere in the corpus. **Before any surface is called unscoped, data-free, or pending, harvest the corpus for his written descriptions of it** (the architecture doc's Functionality & Experience Specification first, then the archive rounds). The only valid gap-flag shape is "described behavior X lacks endpoint/envelope Y."
 
 They pay a second dividend: with the goals at hand the orchestrator can usually answer a fork question itself instead of stopping the loop to interrupt Sean.
 
@@ -61,13 +77,13 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 
 **Precondition:** a concept document, high-level requirements, or an update plan exists. Anything versioned at this stage is below v1.
 
-**Actor:** the thread that starts the work. **That thread becomes the named Build Guide Orchestrator** and stays the orchestrator for the life of the guide.
+**Actor:** the thread that starts the work. **That thread becomes the named Build Plan Orchestrator** and stays the orchestrator for the life of the plan.
 
-1. **Fold the concept document into `GOALS.md` first — and its descriptive UX/UI writing into the architecture doc's Functionality & Experience Specification, faithfully.** Take it through the intake ledger first (`AGENTS.md` § V, "Ledger his notes before you plan from them"): saved byte-exact, ledgered, and cold-checked before anything is routed. The twin capture (`AGENTS.md` § V): GOALS keeps the why; the spec section keeps the described behavior and feel per surface, in Sean's words. A new initiative inside an existing project arrives with its own concept document or requirements exactly like a new project does — that is a new north star to accumulate, not just IMPLEMENT content (`GOALS.md` never resets; see § V). Then write the IMPLEMENT beginning at **v1.0.0** from those same requirements, with the now-current goals at the forefront.
+1. **Fold the concept document into `GOALS.md` first — and its descriptive UX/UI writing into the architecture doc's Functionality & Experience Specification, faithfully.** Take it through the intake ledger first (`AGENTS.md` § V, "Ledger his notes before you plan from them"): saved byte-exact, ledgered, and cold-checked before anything is routed. The twin capture (`AGENTS.md` § V): GOALS keeps the why; the spec section keeps the described behavior and feel per surface, in Sean's words. A new initiative inside an existing project arrives with its own concept document or requirements exactly like a new project does — that is a new north star to accumulate, not just build-plan content (`GOALS.md` never resets; see § V). Then write the build plan beginning at **v1.0.0** from those same requirements, with the now-current goals at the forefront.
 2. Run deepening sessions: research, apply findings, surface decisions, push the plan as far as it will go. **Each session that meets its goals bumps PATCH.** Skipping the bump destroys the ability to say which version a finding was written against, and a finding validated against the wrong version is worse than no finding.
 3. **For a build with a front end, also:**
-   - decide first whether the build needs Phase 1b. It's skipped only when the build adds no new front end, or the UI change is a small tweak. Record the skip, with its reason, in the IMPLEMENT. The rest of this step is for builds that run 1b;
-   - if `assets/docs/design/` holds a previous initiative's work, move it before any other write to `design/` in the new initiative, an early pass included. Move all of it except `archive/` (the set, `EARLY_PASS.md`, funnel specs and folders, and the anchor) to `assets/docs/design/archive/vX_Y_Z/`, named for that initiative's last `ADDENDUM_DESIGN` version. Copy the anchor back out if the new initiative keeps the look. If it changes surfaces that already shipped, seed `frontend/` with the app's current files for those surfaces, at a named commit given in the brief, so fixes made after the last build aren't lost;
+   - decide first whether the build needs Phase 1b. It's skipped only when the build adds no new front end, or the UI change is a small tweak. Record the skip, with its reason, in the build plan's front-end section. The rest of this step is for builds that run 1b;
+   - if `assets/docs/design/` holds a previous initiative's work, move it before any other write to `design/` in the new initiative, an early pass included. Move all of it except `archive/` (the set, `EARLY_PASS.md`, funnel specs and folders, and the anchor) to `assets/docs/design/archive/vX_Y_Z/`, named for that initiative's last build-plan version. Copy the anchor back out if the new initiative keeps the look. If it changes surfaces that already shipped, seed `frontend/` with the app's current files for those surfaces, at a named commit given in the brief, so fixes made after the last build aren't lost;
    - declare the data contract, `assets/docs/design/data-flow.md`: every surface's entities, fields, and actions (`~/.agents/design/FRONTEND_DESIGN.md` § The one invariant);
    - run the functionality-design pass (under Phase 2) on any novel logic, so the front end is built against settled logic;
    - run the early pass on any flow that is genuinely undescribed (§ The Frontend Design seam). It's optional, not the default, and can run at any point in Phase 1, before or during deepening. Its actor is a fresh design session the orchestrator writes a kickoff for, like the Frontend Design session;
@@ -83,25 +99,24 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 
 1. **Brief:** the complete UI build list, the harvested per-surface behavior, `data-flow.md`, the funnel picks, and the anchor (`tokens.css` plus `controls.html`).
 2. **Build and polish:** the funnel pieces become one real front end, written as files in the repo and published as artifacts. Sean comments until he approves it. This is where polish happens, while it's cheap. Any edit Sean made directly on an artifact is read back, diffed against the repo files, and committed before he approves. His approval names that commit.
-3. **The fold:** the line-by-line trap hunt over every front-end file, then every entry in `BACKEND_NEEDS.md` folded into the IMPLEMENT or rejected in writing, then `ADDENDUM_DESIGN` written with the files pinned. Two breadth subagents follow, as after any significant fold, and the fold bumps PATCH.
+3. **The fold:** the line-by-line trap hunt over every front-end file, then every entry in `BACKEND_NEEDS.md` folded into the build plan or rejected in writing, then the build plan's front-end section written with the files pinned. Two breadth subagents follow, as after any significant fold, and the fold bumps PATCH.
 
-**Exit condition:** all five hold. Sean approved the front end by a named commit. Every back-end need has a written disposition. `ADDENDUM_DESIGN` is written and pinned, the architecture doc's design-system section is current, and the session's Experience Notes are harvested into the Functionality & Experience Specification. The breadth findings are folded. PATCH is bumped. Then Phase 2 opens on the whole plan, front end included.
+**Exit condition:** all five hold. Sean approved the front end by a named commit. Every back-end need has a written disposition. The front-end section is written and pinned, the architecture doc's design-system section is current, and the session's Experience Notes are harvested into the Functionality & Experience Specification. The breadth findings are folded. PATCH is bumped. Then Phase 2 opens on the whole plan, front end included.
 
 ## Phase 2 — Pre-gate: cheap reviews first
 
 **Precondition:** Phase 1b exited, or Phase 1 exited for a build that skips 1b. **Actor:** the orchestrator, plus breadth subagents.
 
-1. **Split out the addendums** so the IMPLEMENT stays digestible. A build that ran Phase 1b already has `ADDENDUM_DESIGN` from its fold; split the rest. A guide that has swollen past readable gets skimmed, and skimming is where gaps hide.
-2. **Compact the orchestrator forward.** The fresh instance runs a **self-gap-review**, validates its own findings against live text, folds the real ones, and repeats until a pass returns nothing that survives validation.
-3. **Always two breadth subagents after any significant fold.** Validate, fold, repeat until exhausted.
-4. **Each completed loop bumps PATCH.**
-5. **Completion prep:** every build-guide document at the SAME version → bump **MINOR** so the formal reviews open in a fresh `assets/docs/archive/vX_X/` → generate `REVIEW_PROMPTS.md`.
+1. **Compact the orchestrator forward.** The fresh instance runs a **self-review**, validates its own findings against live text, folds the real ones, and repeats until a pass returns nothing that survives validation.
+2. **Always two breadth subagents after any significant fold.** Validate, fold, repeat until exhausted.
+3. **Each completed loop bumps PATCH.**
+4. **Completion prep:** bump **MINOR** so the formal reviews open in a fresh `assets/docs/archive/vX_X/` → generate `REVIEW_PROMPTS.md` at the same version.
 
-**Exit condition:** self-review and breadth both exhausted, versions aligned, MINOR bumped, prompts generated.
+**Exit condition:** self-review and breadth both exhausted, MINOR bumped, prompts generated.
 
-**The functionality-design pass — when the logic itself is not settled yet.** Gap review *validates* a plan; it does not *design* one. When a slice carries genuinely novel functional logic — a flexible payment schedule, a collaborative editing model, anything where "how it should work" is still open — trying to evolve that logic through gap-review folds is using a proofreading tool to write the chapter. Each reviewer sees a different corner, the folds pull in different directions, and the design never coheres.
+**The functionality-design pass — when the logic itself is not settled yet.** Review *validates* a plan; it does not *design* one. When a slice carries genuinely novel functional logic — a flexible payment schedule, a collaborative editing model, anything where "how it should work" is still open — trying to evolve that logic through review folds is using a proofreading tool to write the chapter. Each reviewer sees a different corner, the folds pull in different directions, and the design never coheres.
 
-**When it runs.** For a build with a UI, run it at the end of Phase 1, before Phase 1b, wherever deepening has shown logic that is not designed yet, so the front end is built against settled logic. For any build, when the self-review or the breadth pass here surfaces "this logic is not designed yet" — and they usually will — **run it right here**, before the formal gate opens; if it changes a surface Sean already approved, that surface goes back through a small Phase 1b pass (see § The Frontend Design seam, "Folds that touch the approved front end"). A peer instance whose only job is to design how the feature works, emitting one focused design document, which then folds into the IMPLEMENT and the architecture doc. Re-run the breadth subagents on the result, and only then proceed.
+**When it runs.** For a build with a UI, run it at the end of Phase 1, before Phase 1b, wherever deepening has shown logic that is not designed yet, so the front end is built against settled logic. For any build, when the self-review or the breadth pass here surfaces "this logic is not designed yet" — and they usually will — **run it right here**, before the formal gate opens. If it changes a surface Sean already approved, that change is a plan edit in the same fold (§ The Frontend Design seam, "Folds that touch the approved front end"). A peer instance whose only job is to design how the feature works, emitting one focused design document, which then folds into the build plan and the architecture doc. Re-run the breadth subagents on the result, and only then proceed.
 
 It fires only for slices with real novel logic; infrastructure and mechanical slices do not need it. It is distinct from the gate (design versus validate) and distinct from Frontend Design (functional logic versus the front end — different axis). It can run alongside the early pass, since walking a flow often shows what logic is undesigned. One constraint it imposes upstream: the schema a novel feature will need must be made **accommodating at its foundation slice**, even before this pass runs, so the eventual design lands without a migration.
 
@@ -113,11 +128,11 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 **Precondition:** Phase 2 exited. **Actor:** Sean runs angle A himself, in claude.ai. The orchestrator validates and folds what comes back.
 
-**Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets the build guide, the addendums (for a Phase 1b build, `ADDENDUM_DESIGN` plus the whole Frontend Design set, each file uploaded as it stood at its pin, from `git show <commit>:<path>`), and the architecture doc — **and NO repository access.**
+**Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets the build plan (for a Phase 1b build, plus the whole Frontend Design set, each file uploaded as it stood at its pin, from `git show <commit>:<path>`) and the architecture doc — **and NO repository access.**
 
 **The absence of the repo is the entire point.** A reviewer that cannot open a file cannot quietly fill a gap from the code, so wherever it gets stuck is exactly where the builder would have had to guess. A spawned agent can be *told* not to look; only a tool with no repo *cannot* look — and "told not to" fails silently and invisibly. **A stays external, always.** Moving A in-house to save a manual step converts the sharpest instrument in the process into a duplicate of B.
 
-**Every reviewer, every angle, writes `vX_X_X_GAP_REVIEW_<angle>.md` ending in exactly one verdict:**
+**Every reviewer, every angle, writes `vX_X_X_REVIEW_<angle>.md` ending in exactly one verdict:**
 
 - **READY TO BUILD**
 - **NEEDS ANOTHER PASS**
@@ -129,19 +144,19 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 **Expect convergence to be non-monotonic.** A clean-looking pass can still surface something, and **a fix can create the next finding** — a fold that closes one gap has been the direct cause of the next round's bug, including a data-loss bug introduced by the previous round's own repair. That is why the exit condition is *a fresh pass that finds nothing load-bearing*, never *it feels close*. It is also why the two breadth subagents run after **every** fold and not only while first drafting: the document that just changed is exactly the document to re-scan, and it is near-free insurance against a regression the fold itself created. The breadth pass stays advisory — it is a backstop, never a substitute for the gate.
 
-**The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then two breadth subagents, then a straight **end-to-end read** to confirm the guide still flows as one document.
+**The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then two breadth subagents, then a straight **end-to-end read** to confirm the plan still flows as one document.
 
-**On READY:** bump **MINOR** and copy the build guide into a new `vX_X/` directory — a clean workspace for B, C, and D. Copy it as a fresh document, not a patched one: anything that still reads as edited over gets rewritten clean, and the rewrite gets checked for accuracy (`AGENTS.md` § X).
+**On READY:** bump **MINOR** and copy the build plan into a new `vX_X/` directory — a clean workspace for B, C, and D. Copy it as a fresh document, not a patched one: anything that still reads as edited over gets rewritten clean, and the rewrite gets checked for accuracy (`AGENTS.md` § X).
 
 ## Phase 3b — B / C / D, in parallel
 
-**Precondition:** A returned READY and the new workspace exists. **Actor:** three peer agents, each launched from its verbatim block. All three get the full repository plus every build-guide document.
+**Precondition:** A returned READY and the new workspace exists. **Actor:** three peer agents, each launched from its verbatim block. All three get the full repository plus the build plan and, for a Phase 1b build, the whole Frontend Design set.
 
-- **B — fidelity.** Every quoted before/after block **byte-matches** the real code; every new block applies cleanly and references only things that exist. The same bar applies to the design addendum's decided blocks. A before-block that drifted by one character turns a mechanical apply into a debugging session the builder was never scoped for.
+- **B — fidelity.** Every quoted before/after block **byte-matches** the real code; every new block applies cleanly and references only things that exist. The same bar applies to the decided blocks in the front-end section. A before-block that drifted by one character turns a mechanical apply into a debugging session the builder was never scoped for.
 - **C — integration.** Reads the **living architecture document first**, then checks scoping, idempotency, auth, resource caps, conventions, conflicts, and stale pointers. **C audits the pipes** — whether a call can happen at all: routing, rewrites, auth gating, ordering, platform limits.
 - **D — contract seam.** **D audits the payload** — what the call carries: shapes, fields, ownership, mock fidelity.
   - **Always**, D walks every surface against every endpoint **in both directions**: each surface's data need traced to a providing endpoint, each endpoint's response traced to a consuming surface. Orphans either way are findings. **Exempt machine-called endpoints — webhooks, crons, OAuth callbacks — up front in the prompt**, or round one burns itself out on false orphans and the real ones drown in the pile.
-  - **Once real UI spec exists**, D also reviews design correctness: renders right, accessible, responsive, matches the design addendum. After Phase 1b that spec is the approved front-end files baked into the plan, so D checks that the plan wires them to the data exactly as `data-flow.md` and `BACKEND_NEEDS.md` say.
+  - **Once real UI spec exists**, D also reviews design correctness: renders right, accessible, responsive, matches the front-end files at their pins. After Phase 1b that spec is the approved front-end files, part of the plan, so D checks that the plan connects them to the data exactly as `data-flow.md` and `BACKEND_NEEDS.md` say.
   - **Watch D's yield** (Sean, 2026-12-02). With the front end designed and folded before the gate, D may find less than it used to. It stays, because it is harmless. Record its findings count, and how many were load-bearing, in the orchestrator's memory for each round, so a later protocol change can be decided from evidence.
 
 **Cross-lane findings get reported anyway**, tagged with the lane that probably owns them; the orchestrator assigns lanes at fold time. A reviewer that suppresses an out-of-lane finding because it is not "its job" is the specialization failure the three-part lens exists to prevent.
@@ -154,15 +169,15 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 **Precondition:** every angle READY, final breadth fold done. **Actor:** the orchestrator.
 
-The cut is a clean rewrite into a fresh document, never a round of deletions over the reviewed text, and its accuracy is checked against the reviewed guide before the handoff.
+The cut is a clean rewrite into a fresh document, never a round of deletions over the reviewed text, and its accuracy is checked against the reviewed plan before the handoff.
 
-Strip everything that is the wrong context for the *execution* orchestrator: changelog, provenance, slipped-scope rationale, resolved edges, owner-decision tags, gap-review framing, excess prose. **Keep the byte-exact anchors** — those are the load.
+Strip everything that is the wrong context for the *execution* orchestrator: changelog, provenance, slipped-scope rationale, resolved edges, owner-decision tags, review framing, excess prose. **Keep the byte-exact anchors** — those are the load.
 
-Move substantial rationale to a sibling **`_RATIONALE.md`**, with a note in the IMPLEMENT telling the reader not to open it unless they must. Broad context helps an LLM but must not be *forced*: near ~100k tokens the guide has to still feel manageable to the agent executing it — the same reason testing and design already live in addendums.
+Move substantial rationale to a sibling **`_RATIONALE.md`**, with a note in the build plan telling the reader not to open it unless they must. Broad context helps an LLM but must not be *forced*: near ~100k tokens the plan has to still feel manageable to the agent executing it.
 
 **This cut drives a MAJOR bump.** The document stops being a plan and becomes an execution artifact. It ships with a **recommended orchestration pattern**, so the execution agent starts elevated instead of designing its own parallelism cold at the moment it should be building.
 
-**Exit condition:** MAJOR bumped, `_RATIONALE.md` and `_KICKOFF_PROMPT.md` written, guide handed to execution.
+**Exit condition:** MAJOR bumped, `_RATIONALE.md` and `_KICKOFF_PROMPT.md` written, plan handed to execution.
 
 ---
 
@@ -175,7 +190,7 @@ One fully self-contained copy-paste block per angle, each carrying inline:
 **1. The three-part lens — all three parts, in every angle's block.**
 
 - **(a) The goals / north star, as the value lens.** Can a user actually do this, with the least friction? A capability that reads "covered" but is not truly drivable is a real gap.
-- **(b) The broader mandate.** The north star is the primary *functionality* lens, **NOT a filter on what counts as a gap.** Search the whole build, every element. Explicitly **do not neglect the design addendum** even if you are "not the design reviewer" — the value is many eyes on the whole, not tidy specialization. Hunt anything not truly exclusively-executable, any unvalidated assumption, and any design-correctness failure: a spec that applies cleanly but renders wrong is a defect.
+- **(b) The broader mandate.** The north star is the primary *functionality* lens, **NOT a filter on what counts as a gap.** Search the whole build, every element. Explicitly **do not neglect the front end** (its section and its files) even if you are "not the design reviewer" — the value is many eyes on the whole, not tidy specialization. Hunt anything not truly exclusively-executable, any unvalidated assumption, and any design-correctness failure: a spec that applies cleanly but renders wrong is a defect.
 - **(c) Read in full, co-design, flag-don't-assert.** Read every provided document end to end; **do not ration tokens** — grep-reading has produced real mis-diagnoses. **Co-design rather than audit:** a gap is a gap whether it is a flaw in what was written or something the build should address and simply omitted. When a finding depends on runtime or code you cannot see, **FLAG it as needing verification; never assert "broken."** Whole rounds have been lost to confident broken-calls the code then disproved. The orchestrator validates every finding before folding.
 
 **2. The landmines ledger — "Settled, do not re-raise."** Verified findings from prior rounds. Current-only and bounded: a superseding fold **REPLACES** its entry and never appends a contradiction, because a ledger holding both sides of a settled question is worse than no ledger. **Inline the full ledger inside EVERY angle's block — the duplication is deliberate.** A block gets copied out on its own, and a shared ledger at the top of the file has been missed at launch more than once; a review run without its landmines burns an entire round rediscovering settled truth. **Every fold updates every copy identically.**
@@ -210,8 +225,8 @@ A capability that reads "covered" but is not truly drivable is a real gap.
 
 MANDATE
 The north star is the primary functionality lens, NOT a filter on what counts as a gap.
-Search the whole build, every element. Do NOT neglect the design addendum even if you
-are not the design reviewer. Hunt: anything not exclusively-executable, any unvalidated
+Search the whole build, every element. Do NOT neglect the front-end section and files
+even if you are not the design reviewer. Hunt: anything not exclusively-executable, any unvalidated
 assumption, any design-correctness failure (applies cleanly, renders wrong).
 
 HOW TO READ
@@ -222,7 +237,7 @@ If a finding depends on runtime or code you cannot see, FLAG it for verification
 Never assert "broken."
 
 HOW TO WORK
-Before you start, list every document, slice, addendum, and design file in your packet.
+Before you start, list every document, slice, section, and front-end file in your packet.
 Think as you read. After the first full read, draft your findings, then review your
 own work before you write the file:
 - Check each finding against the text it rests on. Quote the line, or name the
@@ -244,7 +259,7 @@ YOUR CHARGE
 <the angle-specific charge>
 
 OUTPUT
-Write your findings to: assets/docs/archive/vX_X/vX_X_X_GAP_REVIEW_<X>.md
+Write your findings to: assets/docs/archive/vX_X/vX_X_X_REVIEW_<X>.md
 Rank the gaps by how likely each is to derail the build: location, what is wrong or
 missing, the concrete fix, the evidence (the quoted line or the section), and a
 confidence mark (CONFIRMED in the text, or FLAG for verification).
@@ -279,13 +294,13 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 
 Nearly every build with a front end goes through **Frontend Design** (Phase 1b). It runs inside Claude Code, with the artifact and `/design` tools that now live in every Claude chat: the session builds and polishes the real front end, Sean comments on artifacts, and the result is baked into the plan before the gate. The full method is `~/.agents/design/FRONTEND_DESIGN.md`. What belongs here is where the seam lands in the build sequence.
 
-**The order:** planning basics → design funnels (when the direction is open) → Frontend Design → the fold into the IMPLEMENT → the gates → one execution orchestrator, following the guide's orchestration pattern, then testing, then Sean's last review on the dev deployment (`design/FRONTEND_DESIGN.md` step 7), where his notes are fixed in code. There is no new design phase after the build.
+**The order:** planning basics → design funnels (when the direction is open) → Frontend Design → the fold into the build plan → the gates → one execution orchestrator, following the build plan's orchestration pattern, then testing, then Sean's last review on the dev deployment (`design/FRONTEND_DESIGN.md` step 7), where his notes are fixed in code. There is no new design phase after the build.
 
 **There are TWO seams. Frontend Design is the main one, before the gate. An early pass can come first.**
 
 ### The early seam — a walk during planning
 
-**A prototype is a gap-finding instrument, and it finds a class of gap that no review can.** Writing an end-to-end UX/UI description and building a prototype are **the same mechanism**: both force the *sequence* of a user's experience, and implied back-end decisions live in the sequence. **A gap review reads a plan. A prototype walks it.** A plan can pass every angle and still be missing an entire workflow, because no reviewer was ever made to move through it as the user.
+**A prototype is a gap-finding instrument, and it finds a class of gap that no review can.** Writing an end-to-end UX/UI description and building a prototype are **the same mechanism**: both force the *sequence* of a user's experience, and implied back-end decisions live in the sequence. **A review reads a plan. A prototype walks it.** A plan can pass every angle and still be missing an entire workflow, because no reviewer was ever made to move through it as the user.
 
 **Run the early pass when**: a surface's behavior is described but its flow has never been walked · the owner cannot produce the prose (it is expensive and not summonable on demand) · or an agent is about to make flow-shaped decisions that only look like detail decisions. Full mechanics, including the `PROVISIONAL` data-shape carve-out and its four conditions, are in `FRONTEND_DESIGN.md` § The early pass.
 
@@ -297,20 +312,20 @@ Nearly every build with a front end goes through **Frontend Design** (Phase 1b).
 
 ### The main seam — Frontend Design, then the fold, then the gate
 
-**The gate certifies a plan that already contains the front end.** Frontend Design produces real front-end files that Sean has approved. The fold makes them the build's byte-exact source: the IMPLEMENT and `ADDENDUM_DESIGN` reference them by pin rather than inlining them, with every back-end need disposed of. The build ports them from the pin. After a re-pin mid-build, the executor re-applies the changed files from the new pin, as the fold that re-pinned them says. Only then does Phase 2 open. Reviewers read the front end, the data contract, and the wiring together, which is the first moment all three can be checked against each other.
+**The gate certifies a plan that already contains the front end.** Frontend Design produces real front-end files that Sean has approved. The fold makes them the build's byte-exact source: the build plan's front-end section references them by pin rather than inlining them, with every back-end need disposed of. The build ports them from the pin. After a re-pin mid-build, the executor re-applies the changed files from the new pin, as the fold that re-pinned them says. Only then does Phase 2 open. Reviewers then read three things together for the first time, so each can be checked against the others: the front end, the data contract, and how the front end connects to the data.
 
-**Inside the build, the front end usually integrates last,** in dependency order, because it sits on the data layer. Some testing happens earlier through APIs and JS, and that is fine. Because the front end was polished hands-on before the gate, the final test pass is mostly about verifying the back-end wiring.
+**Inside the build, the front end usually integrates last,** in dependency order, because it sits on the data layer. Some testing happens earlier through APIs and JS, and that is fine. Because the front end was polished hands-on before the gate, the final test pass mostly verifies how the front end connects to the data.
 
 **Back-end needs.** Building the UI surfaces back-end needs nobody planned — the act of making the interface pushes a requirement into existence. The canonical case is a temperature *readout* next to the change-temperature dial in a climate-control UI: obvious the moment it is drawn, invisible in every prior pass. The Frontend Design session knows what is in the build from the carefully assembled brief, so it details these precisely and may propose solutions.
 
 **Disposition, at the fold, by size:**
 
-- **Small → fold it.** A field, a state, an endpoint parameter: written into the IMPLEMENT like any other fold.
+- **Small → fold it.** A field, a state, an endpoint parameter: written into the build plan like any other fold.
 - **Large → back up.** Deepen the affected slices, research if needed, and run the self-review and breadth passes on them before Phase 2 opens. The mistake would be patching a large back-end need in as a paragraph because the phase was nearly done.
 
-**Folds that touch the approved front end.** Before the build, a gate finding, a functionality-design pass, or a large back-end need may change an approved front-end file or `data-flow.md`. That change goes back to the Frontend Design session as a small pass on the named files, Sean re-approves the changed surfaces, and `ADDENDUM_DESIGN` is re-pinned to the new commit. The orchestrator never edits approved front-end files inline. Updating `data-flow.md` to record what the approved front end already needs, as small back-end needs do at the fold, is part of the fold and needs no re-approval; only a change that would alter an approved front-end file does. "No new design phase" means after the build, not before it. The last review on the dev deployment is a check of the built site, and its fixes are code changes.
+**Folds that touch the approved front end.** Before the build, a gate finding, a functionality-design pass, or a large back-end need may change an approved front-end file or `data-flow.md`. The front-end files are part of the plan, so that change is found and fixed during review, as a plan edit. The fold that makes it edits the file, re-pins it in the build plan's front-end section, and runs the breadth passes like any other fold. There's no separate pass back through Frontend Design, and nothing waits on Sean mid-run (`AGENTS.md` § V). A change he'd judge by eye is listed in the front-end section for his everything pass on the dev deployment. "No new design phase" means after the build, not before it. The last review on the dev deployment is a check of the built site, and its fixes are code changes.
 
-**A gap found during the build is a plan bug,** not a reason to redesign. The executor finishes its current unit safely, stops, and commits the gap with a descriptive message (`AGENTS.md` § III and § VI). The orchestrator folds it, bumps PATCH, and re-runs the owning angle scoped narrow before execution resumes. If the fix needs an approved front-end file to change, that one change goes through a narrow Phase 1b pass on the named files, with Sean's re-approval and a re-pin, as part of the same fold. A bug found in testing is fixed in code. By then the build has ported the front end, so the app's files are the live copy; record the fix in the build's `BUG_REPORT`, and no re-pin is needed.
+**A gap found during the build is a plan bug,** not a reason to redesign. The executor finishes its current unit safely, stops, and commits the gap with a descriptive message (`AGENTS.md` § III and § VI). The orchestrator folds it, bumps PATCH, and re-runs the owning angle scoped narrow before execution resumes. If the fix changes an approved front-end file, the same fold edits and re-pins it, and lists a change Sean would judge by eye for his everything pass. A bug found in testing is fixed in code. By then the build has ported the front end, so the app's files are the live copy; record the fix in the build's `BUG_REPORT`, and no re-pin is needed.
 
 **A later polish round, after the build ships, is a new initiative:** its own Phase 1b, fold, and gates, at the size the change needs.
 
@@ -322,7 +337,7 @@ Nearly every build with a front end goes through **Frontend Design** (Phase 1b).
 
 **Bring the living architecture doc current as a distinct task, run by a FRESH agent** — never as the tired tail end of the executing session. A nearly-full context summarizes from memory instead of reading, silently drops detail, and the stale lines it leaves behind poison every future cold review that trusts the doc.
 
-The fresh agent reads the architecture doc **end to end, linearly, like a human**; walks the executed IMPLEMENT and the git history as the change source; and folds changes in with the **actual code as tiebreaker**, citing `file:line`.
+The fresh agent reads the architecture doc **end to end, linearly, like a human**; walks the executed build plan and the git history as the change source; and folds changes in with the **actual code as tiebreaker**, citing `file:line`.
 
 Two landmines, both recurring: the doc's **Status/Version header often drifts a release behind the code** — treat it as suspect first, not ground truth. And **stale `file:line` anchors survive code growth** — re-open the file before trusting any cited line.
 
@@ -332,14 +347,20 @@ Two landmines, both recurring: the doc's **Status/Version header often drifts a 
 
 Every compact argument and kickoff below also carries the project's decision mode, from its `GOALS.md` (`AGENTS.md` § V).
 
-**Compact argument, gap-review fold.** *"The X-Type gap reviews are complete and ready to be validated and folded in, driving vN. This needs a thorough understanding of the final state of the docs and of what comes next."*
+**Compact argument, review fold.** *"The X-Type reviews are complete and ready to be validated and folded in, driving vN. This needs a thorough understanding of the final state of the docs and of what comes next."*
 
-**Kick-off, gap-review fold.** *"Here are the findings from gap review number N, X-Type. Check whether they are valid to fold in, driving the build-guide docs to vN, working toward exclusively executable. Don't forget the two breadth subagent reviews after the document updates land."*
+**Kick-off, review fold.** *"Here are the findings from review number N, X-Type. Check whether they are valid to fold in, driving the build plan to vN, working toward exclusively executable. Don't forget the two breadth subagent reviews after the document updates land."*
 
-**Compact argument, peer-run round.** *"The vN packet and its REVIEW_PROMPTS are ready; next is running the B/C/D-Type gap reviews in-session as peer agents. The session needs the current docs, the five peer-agent guardrails, and what follows the round."*
+**Compact argument, peer-run round.** *"The vN packet and its REVIEW_PROMPTS are ready; next is running the B/C/D-Type reviews in-session as peer agents. The session needs the current docs, the five peer-agent guardrails, and what follows the round."*
 
-**Kick-off, peer-run round.** *"Run the B/C/D-Type gap reviews in-session as peer agents from `<path to REVIEW_PROMPTS>` — each block VERBATIM as the entire prompt, in parallel, a new instance per pass, each writing its own GAP_REVIEW file. Quote each verdict line verbatim when reporting. Then validate every finding against live text (flag-don't-assert), fold the real ones, run the two breadth reviews, update memory, and hand back the compact argument plus the next kick-off prompt."*
+**Kick-off, peer-run round.** *"Run the B/C/D-Type reviews in-session as peer agents from `<path to REVIEW_PROMPTS>` — each block VERBATIM as the entire prompt, in parallel, a new instance per pass, each writing its own REVIEW findings file. Quote each verdict line verbatim when reporting. Then validate every finding against live text (flag-don't-assert), fold the real ones, run the two breadth reviews, update memory, and hand back the compact argument plus the next kick-off prompt."*
 
 **Kick-off, re-scoping an angle that already passed.** *"Angle X returned READY last round and a fold landed in its lane — re-run it scoped and narrowed: name the folded changes, ask it to confirm ONLY those, and state that the narrowing is deliberate and not a violation of the don't-shrink mandate. Do not re-open the full review."*
 
 **Condense pass.** *"The build docs have had many surgical edits over time, leaving stray references and mentions of previous version changes. Condense: remove outdated notes, excess context, and version changelog history. Then two breadth subagents, fold their findings, then a straight end-to-end read to confirm nothing is missing and it all flows."*
+
+---
+
+## Changelog
+
+- **v6.0.0** (2026-12-09) — Renamed from `GAP_REVIEW.md`, and findings files from `GAP_REVIEW_<X>` to `REVIEW_<X>`. One build plan replaces the IMPLEMENT and its addenda. Full history: `protocol/CHANGELOG.md`.
