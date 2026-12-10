@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.1.0 — 2026-12-10 — Naming design artifacts, and one bar for review artifacts
+
+**Why**: Sean, reviewing the portfolio's funnel artifacts that a hiring manager will click through in order: creative names didn't tell him which render was which ("My memory is all about numbers and patterns"), two review artifacts linked render names where the others used buttons, two runs had no review artifact, and "showing it means we can't have the user getting through the rest and by the end being like 'hm well that got lazy or something'."
+
+- `design/DESIGN_FUNNEL.md` v2.9.0, § Naming and the review artifact: funnels are `<batch>.<run>-<count> <Element>` and renders add `.<n>`; `Polish:`, `Mockup:`, and `Notes:` name the other artifacts; one bar for every review artifact, follow-ups included; misses are kept.
+- `design/FRONTEND_DESIGN.md` v4.1.0: polish-round review pages take the same naming and bar.
+
 ## v6.0.2 — 2026-12-09 — Phase 1b builds only the surfaces that need Sean's visual review; everything else is written in the build plan (`REVIEW.md`, `FRONTEND_DESIGN.md`).
 
 ## v6.0.1 — 2026-12-09 — Cold-check fixes to v6.0.0
