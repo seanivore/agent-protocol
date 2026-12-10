@@ -10,14 +10,7 @@
 
 ## Where It Sits in a Build
 
-**Everything before the gates is the plan, and the front-end files are part of it.** They're kept as files, not as text in the build plan, only because Sean reviews them by eye. Nothing is built into the product, or deployed as the product, until the review gates pass. The intended flow, in four steps (`protocol/REVIEW.md` § The flow):
-
-  + planning happens, and the needs are drafted;
-  + the front-end parts that need Sean's visual review are built first, because that detail-specific work can surface back-end needs the plan missed;
-  + the finished front-end files and the plan go through review together, "planning and trying to break all code written";
-  + all the code is written in planning, so the finished plan is exclusively executable, and the build orchestrator just executes it.
-
-The steps in full:
+**Everything before the gates is the plan, front-end files included** (`protocol/REVIEW.md` § The flow). The steps:
 
   1. **Planning basics** (REVIEW Phase 1): goals, the Functionality & Experience Specification, the build plan's slices, and the data shapes each surface needs.
   2. **Design funnels,** when the direction is open (`DESIGN_FUNNEL.md`). Sean ranks the renders and composes picks from parts.
@@ -118,6 +111,7 @@ These are documented for artifact pages. Assume a Design canvas behaves the same
     - the data contract, the back end, the reviews, and the build
     - everything upstream of Frontend Design: design funnels, design research, the composite and spec authoring, and the contract seam
     - the fold: the line-by-line trap hunt and the disposition of every back-end need
+    - review-time plan edits to the approved front-end files, re-pinned in the fold
   + **The Frontend Design session builds and polishes the front end**
     - the orchestrator writes its brief and a kickoff. It runs as a fresh Claude Code session Sean opens from that kickoff, and that session owns the comment loop with Sean for the whole phase. It may fan the building out to peer agents or a Workflow (one surface each, then an assembly step). It is never the orchestrator's own context.
     - run it as its own session, separate from back-end planning, so its context stays on UI needs and design
@@ -327,14 +321,14 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + The orchestrator runs the line-by-line trap hunt over every front-end file. Each back-end need it finds becomes a `BACKEND_NEEDS.md` line.
   + Every back-end need is disposed of in writing: folded into the build plan (a schema, endpoint, or behavior change, routed like any other fold), or rejected with a reason. No entry closes silently, and a resolved comment thread is not a disposition.
   + A large back-end need means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
-  + The orchestrator writes the build plan's front-end section (REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, plans how the front end connects to the data, and records the two pins (`frontend/` at Sean's approval commit, the rest of the set at the commit that last changed them, made before the section is written), with the import tags deciding what ports. The build orders the front-end files by dependency, usually last, since they sit on the data layer.
+  + The orchestrator writes the build plan's front-end section (REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, plans how the front end connects to the data, and records the two pins (`frontend/` at Sean's approval commit or the fold that last re-pinned it, the rest of the set at the commit that last changed them), with the import tags deciding what ports. The build orders the front-end files by dependency, usually last, since they sit on the data layer.
   + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, with any not-yet-built part marked `[spec-only]` as the architecture template does, and the Experience Notes from `INTEGRATION.md` are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
   + Two breadth subagents run after the fold, and it bumps PATCH.
   + Then REVIEW Phase 2 opens on the whole plan, front end included.
 
 ### During review, the build, and after
 
-  + **During review,** a change to an approved front-end file is found and fixed as a plan edit, because the files are part of the plan. The fold that makes it edits the file and re-pins it (REVIEW § The Frontend Design seam). Nothing goes back to this session, and nothing waits on Sean mid-run (`AGENTS.md` § V). A change he'd judge by eye is listed in the build plan's front-end section for his everything pass on the dev deployment (step 7).
+  + **During review,** a change to an approved front-end file is found and fixed as a plan edit, because the files are part of the plan. The fold that makes it edits the file and re-pins it (REVIEW § The Frontend Design seam). Nothing goes back to this session, and nothing waits on Sean mid-run (`AGENTS.md` § V). A change he'd judge by eye is listed for his everything pass (step 7).
   + **During the build,** a gap is a plan bug, handled by REVIEW's rule: the executor stops and commits it, and the orchestrator folds it. If the fix changes an approved front-end file, that fold edits and re-pins it the same way.
   + **In testing,** a bug is fixed in code. The build has ported the front end by then, so the app's files are the live copy; the fix goes in the build's `BUG_REPORT`, and no re-pin is needed.
   + **The last review, on the dev deployment** (step 7), an everything pass covering design and function. Sean reviews the built site at its dev URL. His notes are fixed in code, in the build's files, and logged in `BUG_REPORT`. Nothing goes back to the artifact, and no re-pin is needed. A note big enough to change the plan goes back through the fold.
