@@ -61,7 +61,7 @@ cd [project-name]
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | [Architecture](assets/docs/PROJECT_NAME.md)                    | Complete technical reference (or project equivalent like `assets/docs/THOT_APP.md`) |
 | [Goals](assets/docs/GOALS.md)                                  | What this project is for — the review yardstick                                     |
-| [Active roadmap](assets/docs/archive/vX_Y/vX_Y_Z_IMPLEMENT.md) | Current milestone plan (highest-numbered version directory)                         |
+| [Active roadmap](assets/docs/archive/vX_Y/vX_Y_Z_BUILD_PLAN.md) | Current milestone plan (highest-numbered version directory)                        |
 | [Agent protocols](.agents/AGENTS.md)                           | Redirect to the global protocol — cross-project workflow and naming conventions      |
 
 ---
