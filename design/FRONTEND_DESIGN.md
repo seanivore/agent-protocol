@@ -1,6 +1,6 @@
 # Frontend Design
 
-**Version**: v4.0.0 · **Last Updated**: 2026-12-09 (v4.0.0: the front-end files are part of the plan; one build plan, no addenda; no separate pre-gate pass. See Changelog.)
+**Version**: v4.1.0 · **Last Updated**: 2026-12-10 (v4.1.0: review pages take the funnel's naming and bar. See Changelog.)
 **Purpose**: how the front end of a build gets designed, polished, and folded into the plan before review. Frontend Design assembles the pieces the design funnels surfaced into the real front end, polishes it with Sean through artifacts, and records every back-end need the design exposes. It is distinct from the funnel: the funnel *surfaces and ranks* directions; Frontend Design *builds* the chosen ones into one front end.
 **Companions**: `~/.agents/design/DESIGN_FUNNEL.md` (surfacing and choosing the direction first), `~/.agents/design/INTERACTIVE_DESIGN_LANGUAGE.md` (the vocabulary handed to the phase; its technique library plus the project's signature-moves spec cover animated-marketing-site FX), `~/.agents/design/MOBILE_DESIGN.md` (phone sizing), `~/.agents/protocol/REVIEW.md` § The flow, § Phase 1b, and § The Frontend Design seam (where this lands in the build sequence).
 
@@ -36,6 +36,7 @@ Facts from the official sources, checked 2026-11-30. Re-check them when somethin
     - needs Claude Code v2.1.265 or later and an account where the Design template is available
   + Claude can also start from the Claude Design template when asked in plain words, or publish an ordinary HTML artifact page with the artifact tools (the `claude-artifacts` MCP server: `publish_files`, `publish_version`, `edit_version`; read its `guide` before the first publish of a session)
   + A new artifact is private to its owner until shared from the page's Share control
+  + **Naming and the bar:** a polish round's review page is titled `Polish: <Element>` (usually `Polish: Front End`), a static sample is `Mockup: <Element>`, and every review page meets the review-artifact bar in `DESIGN_FUNNEL.md` § Naming and the review artifact, since a project may show them publicly.
   + Find artifacts again with `/artifacts` in Claude Code, `Ctrl+]` for the session's most recent one, or the gallery at `claude.ai/code/artifacts`
   + To update an artifact from a different session, give Claude its URL or attach it from `/artifacts`. Without that, a new session makes a new artifact.
 
@@ -387,6 +388,7 @@ Describe the vocabulary and the mechanism, not just the visible content — I'm 
 
 ## Changelog
 
+- **v4.1.0** (2026-12-10): a polish round's review page is `Polish: <Element>`, a sample is `Mockup: <Element>`, and both meet the review-artifact bar in `DESIGN_FUNNEL.md`.
 - **v4.0.0** (2026-12-09) — The front-end files are part of the plan, and nothing is built into the product until the review gates pass (§ Where It Sits in a Build). The fold writes a front-end section in the one build plan; `ADDENDUM_DESIGN` is gone. A change to an approved front-end file during review is a plan edit, with by-eye changes listed for the everything pass, instead of a separate pass back through this session. Sean: "Code and build is only done after the code is written and reviewed in the plan."
 - **v3.1.0** (2026-12-08) — The last design review runs on the dev deployment, not an artifact (step 7, and § During and after the build). Sean: the hard break existed because Claude Design and Claude Code were two different tools. Artifact rounds stay the way to review the front end before the gate; the final pass checks the real site at its dev URL, with fixes made in code.
 - **v3.0.0** (2026-12-02) — Renamed from `CLAUDE_DESIGN_COLLAB.md`; the Claude Design collaboration becomes the **Frontend Design** phase (Sean: the separate Claude Design steps are no longer needed now that Claude Design lives in every Claude and Claude Code chat). New order: planning basics, design funnels, Frontend Design, the fold into the IMPLEMENT, the gates, one execution orchestrator and testing. Frontend Design runs before the gate (GAP_REVIEW Phase 1b), builds and polishes the real front end with Sean through artifacts, and its files and `REVERSE_GAPS.md` are baked into the plan the gates certify. Removed: Phase B (the mid-build gap punch-list) and Phase C (returning to design after implementation), because polish happens before the build; build gaps follow the plan-bug rule, and test bugs are fixed in code. Phase A-0 becomes "the early pass". Kept: the one invariant, the `PROVISIONAL` carve-out, ask for the walk, the under-specification doctrine, the "safe to copy" trap (now run at the fold), the tool facts and limits, and the round-trip prompt. The artifact tools are now the `claude-artifacts` MCP server.
