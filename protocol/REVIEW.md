@@ -127,7 +127,7 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 ## Phase 3a — The A loop
 
-**Precondition:** Phase 2 exited. **Actor:** a locked review run the orchestrator launches. The orchestrator validates and folds what comes back.
+**Precondition:** Phase 2 exited. **Actor:** a locked review run the orchestrator launches. What comes back is validated and folded (§ Orchestrator hygiene).
 
 **Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets **one file: the whole build** — **and NO repository access.**
 
@@ -155,7 +155,7 @@ claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools
 - **NEEDS ANOTHER PASS**
 - **NEEDS ANOTHER PASS (NARROW)** — "almost there, bounded area left." NARROW is load-bearing rather than a softer failure: it triggers the condense pass and lets the next pass be scoped tight instead of re-sweeping to re-find what everyone already knows.
 
-**The loop, in order:** findings to the orchestrator → validate each against the live text → fold the real ones → two breadth subagents → fold theirs → regenerate `REVIEW_PROMPTS.md` → bump PATCH → run A again.
+**The loop, in order:** findings to the orchestrator → it makes the call on each load-bearing one → a fresh fold agent validates every finding against the live text and folds the real ones → two breadth subagents → fold theirs the same way → regenerate `REVIEW_PROMPTS.md` → bump PATCH → run A again.
 
 **Loop exit condition: A returns READY TO BUILD.** Do not advance on anything else. Advancing on a NEEDS ANOTHER PASS with "we'll catch it in B" does not work — B reads with the repo open and will fill the gap from the code exactly the way the builder would.
 
@@ -302,6 +302,10 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 
 - **Immediately after each fold + breadth pass + prompt regeneration, compact** — with a forward-looking note written *as if the reviews just prepped are already done*, so a later resume returns a correctly-compacted orchestrator rather than one re-prepping work it already dispatched.
 - **Let the orchestrator write its own compact note.** It knows what it is carrying; a note written for it drops the thing it was about to need.
+- **Delegate the fold, keep the calls** (Sean, 2026-12-13). A new peer agent per round validates the findings, folds the real ones, and writes a fold record: each finding, fixed and where, or rejected and why. The orchestrator decides the load-bearing calls before it starts and reads the rejections after. Two things follow:
+  - the loop can fit in one session, since only short reports reach the orchestrator. A session per round is no longer the rule. Compact when the context needs it;
+  - the plan's owner no longer rules alone on criticism of its own plan, and the breadth pair checks the fold agent's work.
+- **Mind the usage window.** A limit stops running agents. A peer agent resumes from its transcript when messaged; the locked angle A run doesn't, so start each A round early in a window. A killed A run is recorded as crashed and run again.
 - **Keep memories throughout.** The loop is far too long for one context, and a context that fills mid-round starts summarizing the plan from memory instead of reading it.
 - **Each round ends with a compact argument,** so the next one starts clean. Err toward one round per compact whenever the round also carried folds. If the session ends mid-loop, it hands Sean the kickoff that resumes it.
 
