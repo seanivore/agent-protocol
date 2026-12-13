@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.2.0 — 2026-12-13 — Angle A gets the whole build in one file
+
+**Why**: angle A always got one document, at most three with addenda, because the plan held all the code. When the front end moved into files of its own (v5.11.0), a line here told A to upload each file separately, and the portfolio's packet reached 42 files, more than a chat accepts. Sean: "Every project we've run through the gap/gate reviews had, for gate A, typically 1 file".
+
+- `protocol/REVIEW.md` § Phase 3a, § The reviewer prompts: A gets one generated file, the plan plus every file the build uses, word for word.
+- New tool `tools/one_file_plan.py` builds it from a list beside the plan and checks every part against git.
+
 ## v6.1.0 — 2026-12-10 — Naming design artifacts, and one bar for review artifacts
 
 **Why**: Sean, reviewing the portfolio's funnel artifacts that a hiring manager will click through in order: creative names didn't tell him which render was which ("My memory is all about numbers and patterns"), two review artifacts linked render names where the others used buttons, two runs had no review artifact, and "showing it means we can't have the user getting through the rest and by the end being like 'hm well that got lazy or something'."
