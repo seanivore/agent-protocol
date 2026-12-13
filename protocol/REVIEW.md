@@ -37,7 +37,7 @@ The protocol changes between runs, sometimes a lot. Treat this file as current, 
 - **Peer agents** — fresh instances the orchestrator spawns for the formal reviews. Same model, same effort setting, 1M context, and none of the orchestrator's conversation state. They are full agents running a review, not helpers running an errand — and treating them as helpers, by trimming their prompt or summarizing their output, is exactly how the independence leaks out.
 - **Breadth subagents** — always **two**, re-scanning the whole plan after any significant fold. Two rather than one, because a single scanner's blind spot becomes the plan's blind spot.
 - **The Frontend Design session** (builds with a UI) — a fresh Claude Code session Sean opens from a brief and kickoff the orchestrator wrote. It owns the comment loop with Sean for all of Phase 1b, and it may fan the building out to peer agents or a Workflow. It is never the orchestrator's own context, so back-end planning and design stay apart.
-- **Sean** — the human. He kicks off every formal round, he runs angle A himself, he approves the front end, and he judges the built site at his everything pass on the dev deployment.
+- **Sean** — the human. He starts the gates, he approves the front end, and he judges the built site at his everything pass on the dev deployment.
 
 ## The documents
 
@@ -109,8 +109,9 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 
 1. **Compact the orchestrator forward.** The fresh instance runs a **self-review**, validates its own findings against live text, folds the real ones, and repeats until a pass returns nothing that survives validation.
 2. **Always two breadth subagents after any significant fold.** Validate, fold, repeat until they return only polish. Never narrow their bar to reach the gates sooner: a gap fixed here is cheaper than one the gates find, and it leaves the gates room to find what only they can.
-3. **Each completed loop bumps PATCH.**
-4. **Completion prep:** bump **MINOR** so the formal reviews open in a fresh `assets/docs/archive/vX_X/` → generate `REVIEW_PROMPTS.md` at the same version.
+3. **The build's code is written and run here.** Every script the build needs is written as a file beside the plan (`archive/vX_X/code/`, laid out as it will sit in the repo, pinned like the front end), then run in a throwaway clone with the plan's own printed commands. A breadth agent reads it as code and tries to break it, and another builds the result and walks it as a visitor. On the portfolio build, three breadth rounds had ended on polish over scripts described only in words. Writing and running them then found six load-bearing defects, and about a dozen places where the words were wrong.
+4. **Each completed loop bumps PATCH.**
+5. **Completion prep:** bump **MINOR** so the formal reviews open in a fresh `assets/docs/archive/vX_X/` → generate `REVIEW_PROMPTS.md` at the same version.
 
 **Exit condition:** self-review and breadth both exhausted, MINOR bumped, prompts generated.
 
@@ -126,13 +127,27 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 ## Phase 3a — The A loop
 
-**Precondition:** Phase 2 exited. **Actor:** Sean runs angle A himself, in claude.ai. The orchestrator validates and folds what comes back.
+**Precondition:** Phase 2 exited. **Actor:** a locked review run the orchestrator launches. The orchestrator validates and folds what comes back.
 
 **Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets **one file: the whole build** — **and NO repository access.**
 
-**The one file** is the build plan, followed by every file the build reads, ports, or runs, word for word, each at its pin: the front-end files, the data contract, the surface map, the schemas and tables, and the architecture doc's Functionality & Experience Specification and design system. `~/.agents/tools/one_file_plan.py` builds it from a short list kept beside the plan (`A_FILES.txt`), checks every part against git, and prints what is left out and why. The separate files stay separate in the repo, because Sean reviews them by eye and the build ports them; the one file is a generated copy, never edited and never committed. Leave out what the build doesn't use: a brief the plan overrides, a needs list the plan already disposed of, preview-only files, and architecture sections describing what the build replaces. Sean uploads it to a plain chat, not a Project: a Project searches large knowledge instead of reading it.
+**The one file** is the build plan, followed by every file the build reads, ports, or runs, word for word, each at its pin: the front-end files, the data contract, the surface map, the schemas and tables, and the architecture doc's Functionality & Experience Specification and design system. `~/.agents/tools/one_file_plan.py` builds it from a short list kept beside the plan (`A_FILES.txt`), checks every part against git, and prints what is left out and why. The separate files stay separate in the repo, because Sean reviews them by eye and the build ports them; the one file is a generated copy, never edited and never committed. Leave out what the build doesn't use: a brief the plan overrides, a needs list the plan already disposed of, preview-only files, and architecture sections describing what the build replaces.
 
-**The absence of the repo is the entire point.** A reviewer that cannot open a file cannot quietly fill a gap from the code, so wherever it gets stuck is exactly where the builder would have had to guess. A spawned agent can be *told* not to look; only a tool with no repo *cannot* look — and "told not to" fails silently and invisibly. **A stays external, always.** Moving A in-house to save a manual step converts the sharpest instrument in the process into a duplicate of B.
+**The absence of the repo is the entire point.** A reviewer that cannot open a file cannot quietly fill a gap from the code, so wherever it gets stuck is exactly where the builder would have had to guess. Being *told* not to look isn't enough: it fails silently and invisibly. So A runs where it *cannot* look.
+
+**How A runs.** From a folder that holds only the one file, with the block passed word for word from a file kept outside it:
+
+```bash
+claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools "Read,Glob,Grep,Write,Agent" --model opus --effort max --append-system-prompt "Split this file's parts among helper agents, and have each helper check another helper's findings against the text before anything goes in the findings file." "$(cat <block file>)"
+```
+
+  - `--restricted` confines its file tools to that folder, and its helpers' too. Nothing else on the machine is readable, and no code can run (verified 2026-12-09).
+  - `acceptEdits` lets it save its findings file. Without it, the write is refused.
+  - A new run each round, so no reviewer defends its last read.
+
+**How to tell that A is working.** Pre-gate reviews are thorough now, so a first round that returns only polish can be a good sign. It can also mean the reviewer missed things, and from the outside the two look the same. So a thin first round gets a control: run the same setup on an earlier version of the one file whose load-bearing defects are known and can be found by reading it. If it finds most of them, the result stands. If it misses them, the setup is the problem, and Sean runs A by hand in claude.ai (one upload to a plain chat, never a Project, since a Project searches large knowledge instead of reading it). Record both results here, with the date.
+
+**Why it moved in-house** (Sean, 2026-12-13): A ran by hand in claude.ai because agent runs had once found far less. That was one build, before the pre-gate reviews were this deep and before a run could be locked out of the repo. "It feels right to evolve with the tools and their ability rather than not".
 
 **Every reviewer, every angle, writes `vX_X_X_REVIEW_<angle>.md` ending in exactly one verdict:**
 
@@ -140,7 +155,7 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 - **NEEDS ANOTHER PASS**
 - **NEEDS ANOTHER PASS (NARROW)** — "almost there, bounded area left." NARROW is load-bearing rather than a softer failure: it triggers the condense pass and lets the next pass be scoped tight instead of re-sweeping to re-find what everyone already knows.
 
-**The loop, in order:** findings to the orchestrator → validate each against the live text → fold the real ones → two breadth subagents → fold theirs → regenerate `REVIEW_PROMPTS.md` → bump PATCH → Sean runs A again.
+**The loop, in order:** findings to the orchestrator → validate each against the live text → fold the real ones → two breadth subagents → fold theirs → regenerate `REVIEW_PROMPTS.md` → bump PATCH → run A again.
 
 **Loop exit condition: A returns READY TO BUILD.** Do not advance on anything else. Advancing on a NEEDS ANOTHER PASS with "we'll catch it in B" does not work — B reads with the repo open and will fill the gap from the code exactly the way the builder would.
 
@@ -201,7 +216,7 @@ One fully self-contained copy-paste block per angle, each carrying inline:
 
 **4. The explicit instruction to WRITE the findings file, and exactly where.**
 
-**5. What that angle is handed.** A reviewer never opens a file it was not given, and angle A physically cannot. For A, **that is one uploaded file, the whole build** (§ Phase 3a), never pasted and never a folder of pieces. The block says what its parts are, and the file's own list names each part and what is left out, so the reviewer can say when something is missing rather than quietly reviewing a partial build.
+**5. What that angle is handed.** A reviewer never opens a file it was not given, and angle A physically cannot. For A, **that is one file, the whole build** (§ Phase 3a), never pasted and never a folder of pieces. The block says what its parts are, and the file's own list names each part and what is left out, so the reviewer can say when something is missing rather than quietly reviewing a partial build.
 
 **6. No manufactured persona.** Lead with the task and the lens, not "you are a senior engineer." The model gets its role from context; the costume only displaces real instruction.
 
@@ -281,14 +296,14 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 2. **A new instance per pass.** A reused instance defends its earlier read instead of finding the gap.
 3. **Independent findings transport.** The reviewer writes its own file. **Sean reads the FILE**, never the orchestrator's summary of it; verdict lines are quoted verbatim in chat. A summarized finding is a finding filtered by the party being reviewed.
 4. **Every launched pass is numbered and kept standing — none discarded.** A crashed pass is recorded as crashed. This kills verdict-shopping, and the standing trail is an audit log Sean can count.
-5. **Sean kicks off each round.** The loop does not self-advance past a gate.
+5. **Sean starts the gates once.** One kickoff covers the loop: A until READY, then B, C, and D, each round logged with its verdict line quoted. The loop never skips a gate, never calls a round READY that its reviewer didn't, and stops for Sean if a round shows the plan's goals need to change.
 
 ## Orchestrator hygiene
 
 - **Immediately after each fold + breadth pass + prompt regeneration, compact** — with a forward-looking note written *as if the reviews just prepped are already done*, so a later resume returns a correctly-compacted orchestrator rather than one re-prepping work it already dispatched.
 - **Let the orchestrator write its own compact note.** It knows what it is carrying; a note written for it drops the thing it was about to need.
 - **Keep memories throughout.** The loop is far too long for one context, and a context that fills mid-round starts summarizing the plan from memory instead of reading it.
-- **Each round ends by handing Sean a compact argument plus a kick-off prompt** for the next round. Err toward one round per compact whenever the round also carried folds.
+- **Each round ends with a compact argument,** so the next one starts clean. Err toward one round per compact whenever the round also carried folds. If the session ends mid-loop, it hands Sean the kickoff that resumes it.
 
 ---
 
