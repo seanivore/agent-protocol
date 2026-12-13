@@ -1,6 +1,6 @@
 # Tooling Ledger
 
-**Version**: v1.2.3 · **Last Updated**: 2026-12-07
+**Version**: v1.2.4 · **Last Updated**: 2026-12-13
 **Purpose**: the tools that have proven out on this machine, one per job, with the gotcha each one taught us. Reach here first. Look for something new only when no entry covers the job, or the listed tool fell short.
 
 ---
@@ -17,6 +17,9 @@ Keep the work agentic. If a tool would let you do a job yourself instead of hand
     - a one-off dependency goes in a project-local install or `uv run --with`;
     - a tool that recurs across sessions or projects gets a permanent home: a global install, or `~/.agents/tools/` for Node tools (its `package.json` pins them, and `node_modules/` is git-ignored);
     - never install a recurring tool in a session scratchpad. A restart wipes it, and the next session reinstalls it.
+  + **Clean up only what you made:**
+    - never `brew uninstall` a tool you tried without `HOMEBREW_NO_AUTOREMOVE=1`. Homebrew otherwise also removes every package it thinks nothing needs. On 2026-12-13, dropping one test tool took 11 others with it, OpenSSL and Python included. They were reinstalled, and checked;
+    - work in your own subfolder of a shared scratchpad, and delete only that folder. A `rm *.mjs` at its top level the same day erased other agents' scripts.
   + **Never** install anything that needs Sean's credentials without telling him, and never put a key in a command line or a file in a repo.
 
 ## By Job
