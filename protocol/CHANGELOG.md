@@ -13,6 +13,7 @@ Version numbers here track the protocol itself, not any project.
 - `protocol/REVIEW.md` § Phase 3a: A is a locked `claude -p --restricted` run with helpers that check each other. A thin first round gets a control run on an earlier version with known defects; claude.ai by hand is the fallback.
 - § Phase 2: every script is written as code beside the plan and run in a clone before the gates.
 - § Peer agents: one kickoff from Sean covers the whole gate loop.
+- § Orchestrator hygiene: a fresh peer agent validates and folds each round; the orchestrator keeps the load-bearing calls. The whole loop can fit in one session.
 
 ## v6.2.0 — 2026-12-13 — Angle A gets the whole build in one file
 
