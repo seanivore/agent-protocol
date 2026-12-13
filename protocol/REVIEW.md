@@ -128,7 +128,9 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 **Precondition:** Phase 2 exited. **Actor:** Sean runs angle A himself, in claude.ai. The orchestrator validates and folds what comes back.
 
-**Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets the build plan (for a Phase 1b build, plus the whole Frontend Design set, each file uploaded as it stood at its pin, from `git show <commit>:<path>`) and the architecture doc — **and NO repository access.**
+**Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets **one file: the whole build** — **and NO repository access.**
+
+**The one file** is the build plan, followed by every file the build reads, ports, or runs, word for word, each at its pin: the front-end files, the data contract, the surface map, the schemas and tables, and the architecture doc's Functionality & Experience Specification and design system. `~/.agents/tools/one_file_plan.py` builds it from a short list kept beside the plan (`A_FILES.txt`), checks every part against git, and prints what is left out and why. The separate files stay separate in the repo, because Sean reviews them by eye and the build ports them; the one file is a generated copy, never edited and never committed. Leave out what the build doesn't use: a brief the plan overrides, a needs list the plan already disposed of, preview-only files, and architecture sections describing what the build replaces. Sean uploads it to a plain chat, not a Project: a Project searches large knowledge instead of reading it.
 
 **The absence of the repo is the entire point.** A reviewer that cannot open a file cannot quietly fill a gap from the code, so wherever it gets stuck is exactly where the builder would have had to guess. A spawned agent can be *told* not to look; only a tool with no repo *cannot* look — and "told not to" fails silently and invisibly. **A stays external, always.** Moving A in-house to save a manual step converts the sharpest instrument in the process into a duplicate of B.
 
@@ -199,7 +201,7 @@ One fully self-contained copy-paste block per angle, each carrying inline:
 
 **4. The explicit instruction to WRITE the findings file, and exactly where.**
 
-**5. What that angle is handed.** A reviewer never opens a file it was not given, and angle A physically cannot. For A, **upload the document FILES rather than pasting bodies** — they run tens of thousands of tokens — and **name the exact files in the block**, so the reviewer knows its packet and can say when something is missing rather than quietly reviewing a partial build.
+**5. What that angle is handed.** A reviewer never opens a file it was not given, and angle A physically cannot. For A, **that is one uploaded file, the whole build** (§ Phase 3a), never pasted and never a folder of pieces. The block says what its parts are, and the file's own list names each part and what is left out, so the reviewer can say when something is missing rather than quietly reviewing a partial build.
 
 **6. No manufactured persona.** Lead with the task and the lens, not "you are a senior engineer." The model gets its role from context; the costume only displaces real instruction.
 
@@ -215,7 +217,7 @@ One fully self-contained copy-paste block per angle, each carrying inline:
 ### ANGLE <X> — <CHARGE NAME>   [build vX_X_X]
 
 WHAT YOU ARE HANDED
-- <exact filenames of every doc in this packet; for A, note these are uploaded files>
+- <exact filenames of every doc in this packet; for A, the one file and what its parts are>
 - <repo access: full repo | NONE — and, for A, why none>
 
 NORTH STAR / GOALS
