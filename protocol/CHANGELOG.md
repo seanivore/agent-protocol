@@ -6,6 +6,14 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.3.0 — 2026-12-13 — Angle A runs in-house, locked; the build's code is written and run before the gates
+
+**Why**: angle A stayed manual on the evidence of one build, from before a run could be locked out of the repo. Sean: "This protocol should be designed and improved around what the natural behavior of the tools is." Separately, the portfolio plan described its scripts in words, and three breadth rounds read past defects that running the code found at once.
+
+- `protocol/REVIEW.md` § Phase 3a: A is a locked `claude -p --restricted` run with helpers that check each other. A thin first round gets a control run on an earlier version with known defects; claude.ai by hand is the fallback.
+- § Phase 2: every script is written as code beside the plan and run in a clone before the gates.
+- § Peer agents: one kickoff from Sean covers the whole gate loop.
+
 ## v6.2.0 — 2026-12-13 — Angle A gets the whole build in one file
 
 **Why**: angle A always got one document, at most three with addenda, because the plan held all the code. When the front end moved into files of its own (v5.11.0), a line here told A to upload each file separately, and the portfolio's packet reached 42 files, more than a chat accepts. Sean: "Every project we've run through the gap/gate reviews had, for gate A, typically 1 file".
