@@ -2,7 +2,7 @@
 
 The review gates: the procedure for taking a build plan from *written* to *exclusively executable*, and handing it to execution.
 
-**Scope: feature builds only** (`AGENTS.md` § VI, "Route it first"): software that will be built from a build plan. It does not apply to work that isn't a build (writing, research, content, job-search sessions) or to exploratory conversations before a build is decided, even in a project that also has builds. Once a build is decided, its first planning session is Phase 1. Don't run a gate, a breadth pass, or a version bump on those.
+**Scope: feature builds only** (`AGENTS.md` § VI, "Route it first"): software that will be built from a build plan. It does not apply to work that isn't a build (writing, research, content, job-search sessions) or to exploratory conversations before a build is decided, even in a project that also has builds. Once a build is decided, its first planning session is Phase 1. Don't run a gate, a pre-gate review, or a version bump on those.
 
 Run it top to bottom. Every phase names its **precondition**, its **actor**, and its **exit condition** — if you are ever unsure what happens next, find the phase you are in and read its exit condition. Where a step looks like ceremony, the failure it prevents is named, because a procedure whose cost you understand survives contact with a tired context window and one you do not understand gets optimized away.
 
