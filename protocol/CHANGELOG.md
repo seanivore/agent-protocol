@@ -6,6 +6,15 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.5.0 — 2026-12-14 — One review report per project, at one path
+
+**Why**: round times were never saved, so judging whether the reviews were getting shorter meant rebuilding them from transcripts. Sean: projects often look at "the files of a previous project regarding gate review flow", and a formal report would make "the info [...] faster to identify".
+
+- New template `templates/REVIEW_REPORT.md`, kept at `assets/docs/archive/REVIEW_REPORT.md` in every project: a summary per build, then each round's time and findings.
+- New tool `tools/round_times.py` reads each agent's minutes, tool calls, and script count from a session's transcripts.
+- `protocol/REVIEW.md` § The documents, § Phase 4, § Peer agents: who keeps the report and when. A review that returns nothing at all is suspect, and gets a fresh run.
+- `protocol/DIRECTORY_PROTOCOL.md`: its place.
+
 ## v6.4.0 — 2026-12-14 — Reviewers share a kit, and each round builds on the last
 
 **Why**: Sean, watching the portfolio's reviewers work: "I'm watching them use the same names each round, presumably all writing the same short scripts." A count found 223 one-off scripts from 11 agents. Sharing them also tells a reviewer what was checked before, so it can think of "a more novel approach that isn't in the list of scripts".
