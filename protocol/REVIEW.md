@@ -35,7 +35,7 @@ The protocol changes between runs, sometimes a lot. Treat this file as current, 
 
 - **Build Plan Orchestrator** — the long-lived *named* thread that owns the build plan across many sessions. It holds the plan, validates every finding, folds what survives, regenerates prompts, and bumps versions. It writes its own compact arguments and its own kick-off prompts, and keeps memory throughout. It is also the one actor that cannot certify its own work, which is why everything below exists.
 - **Peer agents** — fresh instances the orchestrator spawns for the formal reviews. Same model, same effort setting, 1M context, and none of the orchestrator's conversation state. They are full agents running a review, not helpers running an errand — and treating them as helpers, by trimming their prompt or summarizing their output, is exactly how the independence leaks out.
-- **Breadth reviewers** — always **two**, reading the whole plan and walking the whole build, **before the gates**. Two rather than one, because a single scanner's blind spot becomes the plan's blind spot.
+- **The pre-gate reviewers** — always **two**, reading the whole plan and working the whole build, **before the gates**. **The builder** runs the plan and tries to break it. **The visitor** uses the result as the person it's for, or, with no UI, reads it against the goals and the pipes. Two rather than one, because a single scanner's blind spot becomes the plan's blind spot. They have names, not letters: A to D belong to the gates. (Older projects call them the breadth pair, A and B.)
 - **The fold check** — one agent with helpers, after every fold **once the gates have opened**. It asks one thing: did this fold do what it says, and break nothing? (§ Phase 3a, The fold check.)
 - **Helpers** — any agent above can start its own (Claude Code allows three levels, and about 20 at once). Agents rarely think to, so the brief says it: split the reading by area, run the parts at the same time, and have each helper check another's findings. The lead still reads the plan whole, since a finding often sits between two parts. Heavy browser runs are the exception: they share one machine, so they go one at a time.
 - **The Frontend Design session** (builds with a UI) — a fresh Claude Code session Sean opens from a brief and kickoff the orchestrator wrote. It owns the comment loop with Sean for all of Phase 1b, and it may fan the building out to peer agents or a Workflow. It is never the orchestrator's own context, so back-end planning and design stay apart.
@@ -50,6 +50,7 @@ The protocol changes between runs, sometimes a lot. Treat this file as current, 
   - The set stays in `assets/docs/design/` and is never copied into the build plan's `archive/vX_X/`.
   - At each MINOR or MAJOR copy, `git diff` of each part against its pin must come back empty. A difference means a change landed outside a fold. Treat it as a finding: review it, fold it, and re-pin.
 - **`vX_X_X_REVIEW_PROMPTS.md`** — copy-paste-ready blocks, one per angle. Current-only, regenerated every round, never hand-edited into a stale hybrid.
+- **`vX_X_X_PREGATE_{BUILDER,VISITOR}.md`**, and `vX_X_X_FOLD.md`, with each finding's disposition — the pre-gate record, kept standing. A fold check writes `vX_X_X_FOLD_CHECK.md`.
 - **`vX_X_X_REVIEW_{A,B,C,D}.md`** — one findings file per pass, written by the reviewer. Kept standing forever, never renamed, never deleted. This is the audit trail.
 - **`_RATIONALE.md`** and **`_KICKOFF_PROMPT.md`** — written at the very end. No version number in the filename.
 - **`assets/docs/archive/REVIEW_REPORT.md`** — how the reviews went, at this same path in every project, so another project finds it fast. The orchestrator adds a row as each round ends (`~/.agents/tools/round_times.py` reads the times from the transcripts) and writes its At a Glance when the gates close. Start from `~/.agents/templates/REVIEW_REPORT.md`.
@@ -64,7 +65,7 @@ Every one of these documents follows the writing standard in `~/.agents/AGENTS.m
 
 Goals usually start from the first document that pitched the project or the build — high-level requirements, or just descriptive UI/UX writing about what the thing should feel like to use. More north stars surface as the plan deepens. **GOALS.md accumulates; it is never written once and closed.**
 
-**The entire plan is built around the goals, end to end, and the goals are the lens EVERY review reads through** — the orchestrator's own self-review, both breadth passes, and every formal angle alike.
+**The entire plan is built around the goals, end to end, and the goals are the lens EVERY review reads through** — the orchestrator's own self-review, both pre-gate reviewers, and every formal angle alike.
 
 Without them a reviewer has no way to tell absence from intent, so it reads missing functionality as a deliberate design choice and reports clean. That is not hypothetical: a checkout flow with no coupon field; a text box with no spell-check. **Those are gaps, not decisions** — and only a reviewer holding the goals can tell the difference.
 
@@ -102,17 +103,17 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 
 1. **Brief:** the complete UI build list, the harvested per-surface behavior, `data-flow.md`, the funnel picks, and the anchor (`tokens.css` plus `controls.html`).
 2. **Build and polish:** the funnel pieces become one real front end, written as files in the repo and published as artifacts. Sean comments until he approves it. This is where polish happens, while it's cheap. Any edit Sean made directly on an artifact is read back, diffed against the repo files, and committed before he approves. His approval names that commit.
-3. **The fold:** the line-by-line trap hunt over every front-end file, then every entry in `BACKEND_NEEDS.md` folded into the build plan or rejected in writing, then the build plan's front-end section written with the files pinned. Two breadth subagents follow, as after any significant fold, and the fold bumps PATCH.
+3. **The fold:** the line-by-line trap hunt over every front-end file, then every entry in `BACKEND_NEEDS.md` folded into the build plan or rejected in writing, then the build plan's front-end section written with the files pinned. A pre-gate review follows, as after any significant fold, and the fold bumps PATCH.
 
-**Exit condition:** all five hold. Sean approved the front end by a named commit. Every back-end need has a written disposition. The front-end section is written and pinned, the architecture doc's design-system section is current, and the session's Experience Notes are harvested into the Functionality & Experience Specification. The breadth findings are folded. PATCH is bumped. Then Phase 2 opens on the whole plan, front end included.
+**Exit condition:** all five hold. Sean approved the front end by a named commit. Every back-end need has a written disposition. The front-end section is written and pinned, the architecture doc's design-system section is current, and the session's Experience Notes are harvested into the Functionality & Experience Specification. The pre-gate review's findings are folded. PATCH is bumped. Then Phase 2 opens on the whole plan, front end included.
 
 ## Phase 2 — Pre-gate: cheap reviews first
 
-**Precondition:** Phase 1b exited, or Phase 1 exited for a build that skips 1b. **Actor:** the orchestrator, plus breadth subagents.
+**Precondition:** Phase 1b exited, or Phase 1 exited for a build that skips 1b. **Actor:** the orchestrator, plus the two pre-gate reviewers.
 
 1. **Compact the orchestrator forward.** The fresh instance runs a **self-review**, validates its own findings against live text, folds the real ones, and repeats until a pass returns nothing that survives validation.
-2. **Always a breadth pair after any significant fold.** Validate, fold, repeat until they return only polish. When a round's findings are few and narrow, scope the next pair to what the fold changed, and say in its brief that the narrowing is deliberate. Never narrow their bar to reach the gates sooner: a gap fixed here is cheaper than one the gates find, and it leaves the gates room to find what only they can.
-3. **The build's code is written and run here.** Every script the build needs is written as a file beside the plan (`archive/vX_X/code/`, laid out as it will sit in the repo, pinned like the front end), then run in a throwaway clone with the plan's own printed commands. A breadth agent reads it as code and tries to break it, and another builds the result and walks it as a visitor. On the portfolio build, three breadth rounds had ended on polish over scripts described only in words. Writing and running them then found six load-bearing defects, and about a dozen places where the words were wrong. The next round, told to work every control by touch and keyboard, on every screen at every size, and to load each page cold, found nine more in front-end files that every earlier round had passed. So brief the visitor's walk that way from the first round, not the last.
+2. **Always a pre-gate review after any significant fold.** Validate, fold, repeat until they return only polish. When a round's findings are few and narrow, scope the next pair to what the fold changed, and say in its brief that the narrowing is deliberate. Never narrow their bar to reach the gates sooner: a gap fixed here is cheaper than one the gates find, and it leaves the gates room to find what only they can.
+3. **The build's code is written and run here.** Every script the build needs is written as a file beside the plan (`archive/vX_X/code/`, laid out as it will sit in the repo, pinned like the front end), then run in a throwaway clone with the plan's own printed commands. The builder reads it as code and tries to break it, and the visitor walks the finished result. On the portfolio build, three review rounds had ended on polish over scripts described only in words. Writing and running them then found six load-bearing defects, and about a dozen places where the words were wrong. The next round, told to work every control by touch and keyboard, on every screen at every size, and to load each page cold, found nine more in front-end files that every earlier round had passed. So brief the visitor's walk that way from the first round, not the last.
 4. **Each round builds on the last.** Two things are kept beside the plan for the reviewers, outside the build's own files:
    - **The finished build,** left by the fold, so no reviewer builds from scratch without a reason. Keep it where a restart can't reach it (on a Mac, `~/Library/Caches/<project>-review/`), never in the scratchpad: a restart wipes that folder, and did, twice, on the portfolio build.
    - **The review kit** (`archive/vX_X/review_kit/`): helpers, pictures for judging by eye, a safe rehearsal of the printed commands, and a README that lists every question already asked and what answers it. Reviewers read it first, then spend their time on new questions. A reviewer never reruns a shared check that's already printed, and never works only from the kit: a new question gets a new script, and each report lists the scripts its author wrote and why.
@@ -120,11 +121,11 @@ One line of history worth keeping — angle A began precisely to flesh out neede
 5. **Each completed loop bumps PATCH.**
 6. **Completion prep:** bump **MINOR** so the formal reviews open in a fresh `assets/docs/archive/vX_X/` → generate `REVIEW_PROMPTS.md` at the same version.
 
-**Exit condition:** self-review and breadth both exhausted, MINOR bumped, prompts generated.
+**Exit condition:** self-review and pre-gate review both exhausted, MINOR bumped, prompts generated.
 
 **The functionality-design pass — when the logic itself is not settled yet.** Review *validates* a plan; it does not *design* one. When a slice carries genuinely novel functional logic — a flexible payment schedule, a collaborative editing model, anything where "how it should work" is still open — trying to evolve that logic through review folds is using a proofreading tool to write the chapter. Each reviewer sees a different corner, the folds pull in different directions, and the design never coheres.
 
-**When it runs.** For a build with a UI, run it at the end of Phase 1, before Phase 1b, wherever deepening has shown logic that is not designed yet, so the front end is built against settled logic. For any build, when the self-review or the breadth pass here surfaces "this logic is not designed yet" — and they usually will — **run it right here**, before the formal gate opens. If it changes a surface Sean already approved, that change is a plan edit in the same fold (§ The Frontend Design seam, "Folds that touch the approved front end"). A peer instance whose only job is to design how the feature works, emitting one focused design document, which then folds into the build plan and the architecture doc. Re-run the breadth subagents on the result, and only then proceed.
+**When it runs.** For a build with a UI, run it at the end of Phase 1, before Phase 1b, wherever deepening has shown logic that is not designed yet, so the front end is built against settled logic. For any build, when the self-review or the pre-gate review here surfaces "this logic is not designed yet" — and they usually will — **run it right here**, before the formal gate opens. If it changes a surface Sean already approved, that change is a plan edit in the same fold (§ The Frontend Design seam, "Folds that touch the approved front end"). A peer instance whose only job is to design how the feature works, emitting one focused design document, which then folds into the build plan and the architecture doc. Run a pre-gate review on the result, and only then proceed.
 
 It fires only for slices with real novel logic; infrastructure and mechanical slices do not need it. It is distinct from the gate (design versus validate) and distinct from Frontend Design (functional logic versus the front end — different axis). It can run alongside the early pass, since walking a flow often shows what logic is undesigned. One constraint it imposes upstream: the schema a novel feature will need must be made **accommodating at its foundation slice**, even before this pass runs, so the eventual design lands without a migration.
 
@@ -165,19 +166,19 @@ claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools
 
 **The loop, in order:** findings to the orchestrator → it makes the call on each load-bearing one → a fresh fold agent validates every finding against the live text and folds the real ones → a fold check → fix what it finds → regenerate `REVIEW_PROMPTS.md` → bump PATCH → run A again.
 
-**The fold check.** Before the gates, breadth is the deep review, so it's slow on purpose. Inside them, the gate is the deep review: it reads everything fresh each round. What's needed between rounds is narrower, so it has its own name, to keep it from growing back (Sean, 2026-12-14: "we want to make sure that folding in findings doesn't break anything but don't want to get bogged down").
+**The fold check.** Before the gates, the pre-gate review is the deep one, so it's slow on purpose. Inside them, the gate is the deep review: it reads everything fresh each round. What's needed between rounds is narrower, so it has its own name, to keep it from growing back (Sean, 2026-12-14: "we want to make sure that folding in findings doesn't break anything but don't want to get bogged down").
   - **It reads** the fold record, the diff since the last reviewed version, each changed file whole, and whatever else names or uses what changed.
   - **It asks:** does each fix cover every case of its rule, not only the one the finding named? Did it break what it touches? Does the plan still say one thing, with its numbers, pointers, and pins right? Can each new check fail?
   - **It doesn't** reread the whole plan, rewalk the whole build, rerun checks the fold already printed, or look for new gaps. It reports one if it trips on it.
   - **Size:** one agent, with a helper for each changed area, at the same time. Aim for 15 to 20 minutes. A fold that only changes words needs a read of the diff by the orchestrator, and no agent.
   - **If it finds something load-bearing,** that gets fixed and only that fix is checked again. Then the gate runs.
-  - **When a fold is large** (a slice redesigned, a new surface), call it what it is, and run a breadth pair.
+  - **When a fold is large** (a slice redesigned, a new surface), call it what it is, and run a full pre-gate review.
 
 **Loop exit condition: A returns READY TO BUILD.** Do not advance on anything else. Advancing on a NEEDS ANOTHER PASS with "we'll catch it in B" does not work — B reads with the repo open and will fill the gap from the code exactly the way the builder would.
 
 **Expect convergence to be non-monotonic.** A clean-looking pass can still surface something, and **a fix can create the next finding** — a fold that closes one gap has been the direct cause of the next round's bug, including a data-loss bug introduced by the previous round's own repair. That is why the exit condition is *a fresh pass that finds nothing load-bearing*, never *it feels close*. It is also why **every** fold is checked, not only the ones made while first drafting: what just changed is exactly what to look at, and it's cheap insurance against a regression the fold itself created. The check stays advisory. It's a backstop, never a substitute for the gate.
 
-**The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then two breadth subagents, then a straight **end-to-end read** to confirm the plan still flows as one document.
+**The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then a full review by a builder and a visitor, then a straight **end-to-end read** to confirm the plan still flows as one document.
 
 **On READY:** bump **MINOR** and copy the build plan into a new `vX_X/` directory — a clean workspace for B, C, and D. Copy it as a fresh document, not a patched one: anything that still reads as edited over gets rewritten clean, and the rewrite gets checked for accuracy (`AGENTS.md` § X).
 
@@ -196,11 +197,11 @@ claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools
 
 **Angles close one at a time, not in lockstep.** An angle that returned READY re-runs **only** when a fold lands in ITS lane, and then it is scoped narrow: told it already passed, given the named change, asked to confirm only that, and told **explicitly that the narrowing is deliberate and is not a violation of the don't-shrink-scope mandate.** Omit that last sentence and a well-instructed reviewer obeys the standing mandate, re-reads everything, and manufactures a fresh pile of work on a document that was already clean.
 
-**Loop exit condition:** all three return READY, with a fold check after each fold. Then one last breadth pair, since three angles' folds have met in one document, and fold it.
+**Loop exit condition:** all three return READY, with a fold check after each fold. Then one last full review by a builder and a visitor, since three angles' folds have met in one document, and fold it.
 
 ## Phase 4 — Final cuts
 
-**Precondition:** every angle READY, final breadth fold done. **Actor:** the orchestrator.
+**Precondition:** every angle READY, the last full review folded. **Actor:** the orchestrator.
 
 The cut is a clean rewrite into a fresh document, never a round of deletions over the reviewed text, and its accuracy is checked against the reviewed plan before the handoff.
 
@@ -323,7 +324,7 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 - **Let the orchestrator write its own compact note.** It knows what it is carrying; a note written for it drops the thing it was about to need.
 - **Delegate the fold, keep the calls** (Sean, 2026-12-13). A new peer agent per round validates the findings, folds the real ones, and writes a fold record: each finding, fixed and where, or rejected and why. The orchestrator decides the load-bearing calls before it starts and reads the rejections after. Two things follow:
   - the loop can fit in one session, since only short reports reach the orchestrator. A session per round is no longer the rule. Compact when the context needs it;
-  - the plan's owner no longer rules alone on criticism of its own plan, and the fold check (a breadth pair, before the gates) checks the fold agent's work.
+  - the plan's owner no longer rules alone on criticism of its own plan, and the fold check (a pre-gate review, before the gates) checks the fold agent's work.
 - **Mind the usage window.** A limit stops running agents. A peer agent resumes from its transcript when messaged; the locked angle A run doesn't, so start each A round early in a window. A killed A run is recorded as crashed and run again.
 - **Keep memories throughout.** The loop is far too long for one context, and a context that fills mid-round starts summarizing the plan from memory instead of reading it.
 - **Each round ends with a compact argument,** so the next one starts clean. Err toward one round per compact whenever the round also carried folds. If the session ends mid-loop, it hands Sean the kickoff that resumes it.
@@ -361,7 +362,7 @@ Nearly every build with a front end goes through **Frontend Design** (Phase 1b).
 **Disposition, at the fold, by size:**
 
 - **Small → fold it.** A field, a state, an endpoint parameter: written into the build plan like any other fold.
-- **Large → back up.** Deepen the affected slices, research if needed, and run the self-review and breadth passes on them before Phase 2 opens. The mistake would be patching a large back-end need in as a paragraph because the phase was nearly done.
+- **Large → back up.** Deepen the affected slices, research if needed, and run the self-review and a pre-gate review on them before Phase 2 opens. The mistake would be patching a large back-end need in as a paragraph because the phase was nearly done.
 
 **Folds that touch the approved front end.** Before the build, a gate finding, a functionality-design pass, or a large back-end need may change an approved front-end file or `data-flow.md`. The front-end files are part of the plan, so that change is found and fixed during review, as a plan edit. The fold that makes it edits the file, re-pins it in the build plan's front-end section, and is checked like any other fold. There's no separate pass back through Frontend Design, and nothing waits on Sean mid-run (`AGENTS.md` § V). **The everything-pass list:** each such change he'd judge by eye gets one line in the front-end section, and he sees them at his everything pass on the dev deployment.
 
@@ -397,7 +398,7 @@ Every compact argument and kickoff below also carries the project's decision mod
 
 **Kick-off, re-scoping an angle that already passed.** *"Angle X returned READY last round and a fold landed in its lane — re-run it scoped and narrowed: name the folded changes, ask it to confirm ONLY those, and state that the narrowing is deliberate and not a violation of the don't-shrink mandate. Do not re-open the full review."*
 
-**Condense pass.** *"The build docs have had many surgical edits over time, leaving stray references and mentions of previous version changes. Condense: remove outdated notes, excess context, and version changelog history. Then two breadth subagents, fold their findings, then a straight end-to-end read to confirm nothing is missing and it all flows."*
+**Condense pass.** *"The build docs have had many surgical edits over time, leaving stray references and mentions of previous version changes. Condense: remove outdated notes, excess context, and version changelog history. Then a full review by a builder and a visitor, fold their findings, then a straight end-to-end read to confirm nothing is missing and it all flows."*
 
 ---
 
