@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.7.0 — 2026-12-14 — Angle A goes back to claude.ai, and helpers get a budget
+
+**Why**: the in-house run cost about $58 at API prices in 24 minutes, with no result, because its helpers were copies of the lead. Sean: "we wanted them to delegate the work, but why did that happen to mean "not optimize" the work".
+
+- `protocol/REVIEW.md` § Phase 3a: Sean runs angle A by hand in claude.ai, one upload to a new plain chat.
+- § The cast: a helper is never a fork. It gets a small named part, on a cheaper model. The orchestrator works out the cost first, and usage credits need Sean's yes.
+
 ## v6.6.0 — 2026-12-14 — The fold check, and helpers asked for by name
 
 **Why**: Sean, timing the loop: the checks after a fold had the depth of a full breadth round, at up to an hour each, inside a gate loop that rereads everything anyway. He also asked whether the agents could start their own helpers. They can, and 16 of this project's 375 had. Nobody had told the reviewers to.

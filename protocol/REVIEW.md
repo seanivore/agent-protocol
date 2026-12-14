@@ -38,6 +38,8 @@ The protocol changes between runs, sometimes a lot. Treat this file as current, 
 - **The pre-gate reviewers** — always **two**, reading the whole plan and working the whole build, **before the gates**. **The builder** runs the plan and tries to break it. **The visitor** uses the result as the person it's for, or, with no UI, reads it against the goals and the pipes. Two rather than one, because a single scanner's blind spot becomes the plan's blind spot. They have names, not letters: A to D belong to the gates. (Older projects call them the breadth pair, A and B.)
 - **The fold check** — one agent with helpers, after every fold **once the gates have opened**. It asks one thing: did this fold do what it says, and break nothing? (§ Phase 3a, The fold check.)
 - **Helpers** — any agent above can start its own (Claude Code allows three levels, and about 20 at once). Agents rarely think to, so the brief says it: split the reading by area, run the parts at the same time, and have each helper check another's findings. The lead still reads the plan whole, since a finding often sits between two parts. Heavy browser runs are the exception: they share one machine, so they go one at a time.
+  - **Helpers save money only when each gets a small part.** Never a fork: it carries the lead's whole context, and always runs on the lead's model and effort. Start an ordinary agent, name the lines or files it reads, and give reading and checking to a cheaper model. Judgment stays with the lead.
+  - **Work out the cost before launching:** agents, times the tokens each will read, plus what they'll write. Tell Sean first when it could use a large share of the usage window. Never spend his usage credits without his yes.
 - **The Frontend Design session** (builds with a UI) — a fresh Claude Code session Sean opens from a brief and kickoff the orchestrator wrote. It owns the comment loop with Sean for all of Phase 1b, and it may fan the building out to peer agents or a Workflow. It is never the orchestrator's own context, so back-end planning and design stay apart.
 - **Sean** — the human. He starts the gates, he approves the front end, and he judges the built site at his everything pass on the dev deployment.
 
@@ -135,7 +137,7 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 ## Phase 3a — The A loop
 
-**Precondition:** Phase 2 exited. **Actor:** a locked review run the orchestrator launches. What comes back is validated and folded (§ Orchestrator hygiene).
+**Precondition:** Phase 2 exited. **Actor:** Sean, with the file and block the orchestrator prepared. What comes back is validated and folded (§ Orchestrator hygiene).
 
 **Angle A is COLD / SELF-CONTAINMENT / COMPLETENESS.** It gets **one file: the whole build** — **and NO repository access.**
 
@@ -143,21 +145,11 @@ It fires only for slices with real novel logic; infrastructure and mechanical sl
 
 **The absence of the repo is the entire point.** A reviewer that cannot open a file cannot quietly fill a gap from the code, so wherever it gets stuck is exactly where the builder would have had to guess. Being *told* not to look isn't enough: it fails silently and invisibly. So A runs where it *cannot* look.
 
-**How A runs.** From a folder that holds only the one file, with the block passed word for word from a file kept outside it:
+**How A runs.** Sean runs it by hand in claude.ai: one upload and the pasted block, in a new plain chat each round, on Opus at its highest thinking, with web search and connectors off. Never a Project, since a Project searches large knowledge instead of reading it. The orchestrator puts the one file and the block in a folder of their own, and Sean downloads the findings file. claude.ai and Claude Code share one usage limit, so a round starts at the top of a window.
 
-```bash
-CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools "Read,Glob,Grep,Write,Agent" --model opus --effort max --append-system-prompt "Split this file's parts among helper agents, and have each helper check another helper's findings against the text before anything goes in the findings file." "$(cat <block file>)"
-```
+**Why not a locked run in Claude Code.** It was tried on the portfolio build (`claude -p --restricted`, told to split the file among helpers), and three runs gave no result. The third cost about $58 at API prices in 24 minutes. The file was about 350,000 tokens, but the ten helpers were forks: each began with the lead's whole context, then read another 30 to 45% of the file, all on Opus at maximum effort, with a checker to follow for each. A locked run is still possible, as one reader with no helpers (leave `Agent` out of `--tools`). It hasn't been tried.
 
-  - `--restricted` confines its file tools to that folder, and its helpers' too. Nothing else on the machine is readable, and no code can run (verified 2026-12-09).
-  - `acceptEdits` lets it save its findings file. Without it, the write is refused.
-  - A new run each round, so no reviewer defends its last read.
-  - `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` makes it wait for its helpers. Without it, Claude Code stops them 10 minutes after the lead's last turn and exits with code 0, so a run that was cut off looks finished (2026-12-14). A findings file with a verdict line is the only proof that a run ended.
-  - The run can't be resumed, so its helpers save notes in its folder as they work (`notes_<part>.md`). After a crash, the next run reads them as leads and checks each again. They're deleted once the findings are filed.
-
-**How to tell that A is working.** Pre-gate reviews are thorough now, so a first round that returns only polish can be a good sign. It can also mean the reviewer missed things, and from the outside the two look the same. So a thin first round gets a control: run the same setup on an earlier version of the one file whose load-bearing defects are known and can be found by reading it. If it finds most of them, the result stands. If it misses them, the setup is the problem, and Sean runs A by hand in claude.ai (one upload to a plain chat, never a Project, since a Project searches large knowledge instead of reading it). Record both results here, with the date.
-
-**Why it moved in-house** (Sean, 2026-12-13): A ran by hand in claude.ai because agent runs had once found far less. That was one build, before the pre-gate reviews were this deep and before a run could be locked out of the repo. "It feels right to evolve with the tools and their ability rather than not".
+**How to tell that A is working.** Pre-gate reviews are thorough now, so a first round that returns only polish can be a good sign. It can also mean the reviewer missed things, and from the outside the two look the same. So a thin first round gets a control: run the same setup on an earlier version of the one file whose load-bearing defects are known and can be found by reading it. If it finds most of them, the result stands. If it misses them, the round can't be trusted, so it runs again in a new chat. Record both results here, with the date.
 
 **Every reviewer, every angle, writes `vX_X_X_REVIEW_<angle>.md` ending in exactly one verdict:**
 
@@ -317,7 +309,7 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 2. **A new instance per pass.** A reused instance defends its earlier read instead of finding the gap.
 3. **Independent findings transport.** The reviewer writes its own file. **Sean reads the FILE**, never the orchestrator's summary of it; verdict lines are quoted verbatim in chat. A summarized finding is a finding filtered by the party being reviewed.
 4. **Every launched pass is numbered and kept standing — none discarded.** A crashed pass is recorded as crashed. A pass that returns nothing at all, not even polish, is suspect: record it, and run a fresh one. This kills verdict-shopping, and the standing trail is an audit log Sean can count.
-5. **Sean starts the gates once.** One kickoff covers the loop: A until READY, then B, C, and D, each round logged with its verdict line quoted. The loop never skips a gate, never calls a round READY that its reviewer didn't, and stops for Sean if a round shows the plan's goals need to change.
+5. **Sean starts the gates once.** One kickoff covers the loop: A until READY, with Sean running each A round, then B, C, and D, each round logged with its verdict line quoted. The loop never skips a gate, never calls a round READY that its reviewer didn't, and stops for Sean if a round shows the plan's goals need to change.
 
 ## Orchestrator hygiene
 
@@ -326,7 +318,7 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 - **Delegate the fold, keep the calls** (Sean, 2026-12-13). A new peer agent per round validates the findings, folds the real ones, and writes a fold record: each finding, fixed and where, or rejected and why. The orchestrator decides the load-bearing calls before it starts and reads the rejections after. Two things follow:
   - the loop can fit in one session, since only short reports reach the orchestrator. A session per round is no longer the rule. Compact when the context needs it;
   - the plan's owner no longer rules alone on criticism of its own plan, and the fold check (a pre-gate review, before the gates) checks the fold agent's work.
-- **Mind the usage window.** A limit stops running agents. A peer agent resumes from its transcript when messaged; the locked angle A run doesn't, so start each A round early in a window. A killed A run is recorded as crashed and run again.
+- **Mind the usage window.** A limit stops running agents, and a peer agent resumes from its transcript when messaged. With usage credits turned on, nothing stops: the work goes on and spends them.
 - **Keep memories throughout.** The loop is far too long for one context, and a context that fills mid-round starts summarizing the plan from memory instead of reading it.
 - **Each round ends with a compact argument,** so the next one starts clean. Err toward one round per compact whenever the round also carried folds. If the session ends mid-loop, it hands Sean the kickoff that resumes it.
 
