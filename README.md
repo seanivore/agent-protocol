@@ -20,6 +20,30 @@ The core of it, briefly:
 
 ---
 
+## Who Reviews a Plan
+
+No code is built into the product until these reviewers are done with the plan. Each one is a fresh agent with its own point of view, and each reads for something the others can't see.
+
+| Reviewer | When | Reads as | Asks |
+| --- | --- | --- | --- |
+| **The builder** | Before the gates | An engineer who runs every command in a throwaway copy | Does it run, and can I break it? |
+| **The visitor** | Before the gates | The person it's for, with a minute to spare | Does this work for me, on my phone, on a bad connection? |
+| **Gate A, cold** | First gate | A builder with one file and no repository | Where would I have to guess? |
+| **Gate B, fidelity** | After A passes | A proofreader with the real code open | Does every quoted line match, and apply cleanly? |
+| **Gate C, integration** | After A passes | The systems it has to live in | Can each call happen at all? |
+| **Gate D, contract** | After A passes | The data on both sides of each call | Does what's sent match what's expected? |
+| **The fold check** | After each round of fixes | Someone who sees only what changed | Did the fix work, and did it break anything? |
+
+**How they run:**
+  - **Builder and visitor** work at the same time, for up to an hour, until they find only polish.
+  - **Gate A** repeats until a fresh reader finds nothing that would stop the build. Then B, C, and D run at the same time.
+  - **The fold check** is short, 15 to 20 minutes, because the next gate reads everything fresh anyway.
+  - **Nobody reviews their own work.** A fresh agent validates every finding before it fixes anything, and the orchestrator makes the calls.
+
+The full method is in [`protocol/REVIEW.md`](protocol/REVIEW.md).
+
+---
+
 ## What It Covers
 
 **Every session starts the same way.** Each session reads the protocol, then routes its work:
@@ -34,10 +58,7 @@ The core of it, briefly:
   + **The review gates** (the star; [`protocol/REVIEW.md`](protocol/REVIEW.md)), for feature builds:
     - Everything before the gates is the plan, in one build plan document, with the approved front-end files part of it. Nothing is built into the product until the gates pass.
     - A plan being "exclusively executable" is a claim. The gates test it with cold instances trying to break it before any code exists.
-    - **A, cold:** the documents only, no repository. Wherever it gets stuck is where a builder would have guessed.
-    - **B, fidelity:** every quoted code block byte-matches the real code.
-    - **C, integration:** whether a call can happen at all.
-    - **D, contract seam:** what the call carries.
+    - Four gates, A to D, each with its own point of view ([Who Reviews a Plan](#who-reviews-a-plan)).
     - Each pass is a new instance. The loop ends when a fresh pass of each angle finds nothing load-bearing, never when it feels close.
   + **The intake ledger** ([`AGENTS.md`](AGENTS.md) § V), for the human's feedback:
     - Long notes are saved byte-exact.
