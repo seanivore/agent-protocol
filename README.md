@@ -124,7 +124,7 @@ The last few versions, newest first. The full history is in [`protocol/CHANGELOG
 | [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md) | every version, with its reason |
 | [`design/`](design/) | funnels, Frontend Design, the design language, phone sizing |
 | [`references/`](references/) | tooling, CDN, Stripe, research, copywriting, writing layout |
-| [`templates/`](templates/) | a project's architecture doc, README, goals, and build plan |
+| [`templates/`](templates/) | a project's architecture doc, README, goals, build plan, and review report |
 | [`tools/`](tools/) | shared installs, such as the screenshot script |
 
 ---
