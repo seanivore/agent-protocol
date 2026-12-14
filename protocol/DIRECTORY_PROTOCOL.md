@@ -74,7 +74,9 @@ At the repo root, a project on the session loop keeps `NEXT_SESSION.md` and `KIC
 - `v1_0_2_BUG_REPORT.md` — bugs, gaps, and details from a build, to be addressed
 - `FUTURE_<concept>.md` — an idea for a later build; gets a version number once the build catches up to it
 
-**Running the gate**
+**Running the reviews**
+- `v1_0_0_PREGATE_{BUILDER,VISITOR}.md`, `v1_0_0_FOLD.md` — the pre-gate review's two findings files, and each fold's record, kept standing
+- `v1_0_0_FOLD_CHECK.md` — the short check after a fold inside the gates
 - `v1_0_0_REVIEW_PROMPTS.md` — current-only, regenerated each round
 - `v1_0_0_REVIEW_{A,B,C,D}.md` — one findings file per pass, kept standing
 - `_RATIONALE.md`, `_KICKOFF_PROMPT.md` — written at the end, no version in the name
