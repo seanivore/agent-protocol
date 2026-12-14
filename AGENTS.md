@@ -37,7 +37,7 @@
 - `~/.agents/references/EMOTION_DRIVEN_COPYWRITING.md`
 - `~/.agents/references/SHARED_REPO_SITE.md`
 
-**Templates:** `~/.agents/templates/` — `PROJECT_NAME.md`, `README.md`, `GOALS.md`, `BUILD_PLAN.md`, `COMPACT_ARG_example.md`
+**Templates:** `~/.agents/templates/` — `PROJECT_NAME.md`, `README.md`, `GOALS.md`, `BUILD_PLAN.md`, `REVIEW_REPORT.md`, `COMPACT_ARG_example.md`
 
 **Skills:** `~/.agents/skills/` — globally installed, shared across every project.
 
