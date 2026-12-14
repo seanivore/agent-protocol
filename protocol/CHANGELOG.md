@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.6.0 — 2026-12-14 — The fold check, and helpers asked for by name
+
+**Why**: Sean, timing the loop: the checks after a fold had the depth of a full breadth round, at up to an hour each, inside a gate loop that rereads everything anyway. He also asked whether the agents could start their own helpers. They can, and 16 of this project's 375 had. Nobody had told the reviewers to.
+
+- `protocol/REVIEW.md` § Phase 3a: once the gates open, one agent with helpers checks what the fold changed, in 15 to 20 minutes. A breadth pair is for before the gates, for a large fold, and once at the end.
+- § The cast, § The per-block skeleton: reviewers split the reading among helpers and read the plan whole themselves.
+
 ## v6.5.0 — 2026-12-14 — One review report per project, at one path
 
 **Why**: round times were never saved, so judging whether the reviews were getting shorter meant rebuilding them from transcripts. Sean: projects often look at "the files of a previous project regarding gate review flow", and a formal report would make "the info [...] faster to identify".
