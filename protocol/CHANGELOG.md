@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.4.0 — 2026-12-14 — Reviewers share a kit, and each round builds on the last
+
+**Why**: Sean, watching the portfolio's reviewers work: "I'm watching them use the same names each round, presumably all writing the same short scripts." A count found 223 one-off scripts from 11 agents. Sharing them also tells a reviewer what was checked before, so it can think of "a more novel approach that isn't in the list of scripts".
+
+- `protocol/REVIEW.md` § Phase 2: the finished build and a review kit carry over between rounds. Reviewers start from them, ask new questions, and list the scripts they wrote; the fold moves the reusable ones in.
+
 ## v6.3.0 — 2026-12-13 — Angle A runs in-house, locked; the build's code is written and run before the gates
 
 **Why**: angle A stayed manual on the evidence of one build, from before a run could be locked out of the repo. Sean: "This protocol should be designed and improved around what the natural behavior of the tools is." Separately, the portfolio plan described its scripts in words, and three breadth rounds read past defects that running the code found at once.
