@@ -149,6 +149,7 @@ claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools
   - `--restricted` confines its file tools to that folder, and its helpers' too. Nothing else on the machine is readable, and no code can run (verified 2026-12-09).
   - `acceptEdits` lets it save its findings file. Without it, the write is refused.
   - A new run each round, so no reviewer defends its last read.
+  - The run can't be resumed, so its helpers save notes in its folder as they work (`notes_<part>.md`). After a crash, the next run reads them as leads and checks each again. They're deleted once the findings are filed.
 
 **How to tell that A is working.** Pre-gate reviews are thorough now, so a first round that returns only polish can be a good sign. It can also mean the reviewer missed things, and from the outside the two look the same. So a thin first round gets a control: run the same setup on an earlier version of the one file whose load-bearing defects are known and can be found by reading it. If it finds most of them, the result stands. If it misses them, the setup is the problem, and Sean runs A by hand in claude.ai (one upload to a plain chat, never a Project, since a Project searches large knowledge instead of reading it). Record both results here, with the date.
 
