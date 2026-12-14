@@ -324,7 +324,7 @@ So never wait on prose that may never come. If a surface needs the walk, route i
   + A large back-end need means backing up: deepen the affected slices and research if needed before Phase 2. Never patch it in as a paragraph because the phase is nearly done.
   + The orchestrator writes the build plan's front-end section (REVIEW § The documents): it points to `INTEGRATION.md` for the surface-to-file map, plans how the front end connects to the data, and records the two pins (`frontend/` at Sean's approval commit or the fold that last re-pinned it, the rest of the set at the commit that last changed them), with the import tags deciding what ports. The build orders the front-end files by dependency, usually last, since they sit on the data layer.
   + The architecture doc's design-system section (tokens, artifact links, the commit they were published from) is brought current, with any not-yet-built part marked `[spec-only]` as the architecture template does, and the Experience Notes from `INTEGRATION.md` are harvested into its Functionality & Experience Specification, never thinned (`AGENTS.md` § V, the twin capture).
-  + Two breadth subagents run after the fold, and it bumps PATCH.
+  + A pre-gate review runs after the fold, and it bumps PATCH.
   + Then REVIEW Phase 2 opens on the whole plan, front end included.
 
 ### During review, the build, and after
