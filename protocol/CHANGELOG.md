@@ -10,7 +10,8 @@ Version numbers here track the protocol itself, not any project.
 
 **Why**: Sean, timing the loop: the checks after a fold had the depth of a full breadth round, at up to an hour each, inside a gate loop that rereads everything anyway. He also asked whether the agents could start their own helpers. They can, and 16 of this project's 375 had. Nobody had told the reviewers to.
 
-- `protocol/REVIEW.md` § Phase 3a: once the gates open, one agent with helpers checks what the fold changed, in 15 to 20 minutes. A breadth pair is for before the gates, for a large fold, and once at the end.
+- `protocol/REVIEW.md` § Phase 3a: once the gates open, one agent with helpers checks what the fold changed, in 15 to 20 minutes. The full review is for before the gates, for a large fold, and once at the end.
+- **New names.** The breadth pair is now the **pre-gate review**, by **the builder** and **the visitor**. The letters A to D belong to the gates alone, since "breadth A" and "angle A" read alike. Findings files are `PREGATE_BUILDER` and `PREGATE_VISITOR`; past files keep their names.
 - § The cast, § The per-block skeleton: reviewers split the reading among helpers and read the plan whole themselves.
 
 ## v6.5.0 — 2026-12-14 — One review report per project, at one path
