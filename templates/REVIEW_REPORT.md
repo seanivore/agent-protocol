@@ -2,7 +2,7 @@
 
 **What this is:** how this project's build plans were reviewed: how long each round took, what it found, and what we'd do differently. One section per build, newest first. It's the first file to open when another project wants to know how the gates went here.
 
-**Who keeps it:** the orchestrator. Add a row as each round ends, and write "At a Glance" when the build's gates close. Times come from `~/.agents/tools/round_times.py`. The findings themselves stay in the `BREADTH` and `REVIEW` files.
+**Who keeps it:** the orchestrator. Add a row as each round ends, and write "At a Glance" when the build's gates close. Times come from `~/.agents/tools/round_times.py`. The findings themselves stay in the `PREGATE` and `REVIEW` files.
 
 ---
 
@@ -20,15 +20,15 @@
 
 ### Pre-Gate Rounds
 
-"Round" is the slower reviewer plus the fold, since the two reviewers run at once. Findings are as reported, before the fold validated them.
+Each round is a builder, who runs the plan and tries to break it, and a visitor, who uses the result. "Round" is the slower of the two plus the fold, since they run at once. Findings are as reported, before the fold validated them.
 
-| Version | Started | A | B | Fold | Round | Load-bearing | Polish | Scripts the reviewers wrote |
+| Version | Started | Builder | Visitor | Fold | Round | Load-bearing | Polish | Scripts the reviewers wrote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ### The Gates
 
-| Gate | Version | Started | Review | Fold | Load-bearing | Polish | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gate | Version | Started | Review | Fold | Fold check | Load-bearing | Polish | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ### What Changed Between Rounds
 
