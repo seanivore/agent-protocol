@@ -50,6 +50,7 @@ The protocol changes between runs, sometimes a lot. Treat this file as current, 
 - **`vX_X_X_REVIEW_PROMPTS.md`** — copy-paste-ready blocks, one per angle. Current-only, regenerated every round, never hand-edited into a stale hybrid.
 - **`vX_X_X_REVIEW_{A,B,C,D}.md`** — one findings file per pass, written by the reviewer. Kept standing forever, never renamed, never deleted. This is the audit trail.
 - **`_RATIONALE.md`** and **`_KICKOFF_PROMPT.md`** — written at the very end. No version number in the filename.
+- **`assets/docs/archive/REVIEW_REPORT.md`** — how the reviews went, at this same path in every project, so another project finds it fast. The orchestrator adds a row as each round ends (`~/.agents/tools/round_times.py` reads the times from the transcripts) and writes its At a Glance when the gates close. Start from `~/.agents/templates/REVIEW_REPORT.md`.
 - **`assets/docs/GOALS.md`** — what the project is FOR.
 - **The living architecture document** — the system as it actually is. Read first by angle C; brought current after execution.
 
@@ -198,7 +199,7 @@ Move substantial rationale to a sibling **`_RATIONALE.md`**, with a note in the 
 
 **This cut drives a MAJOR bump.** The document stops being a plan and becomes an execution artifact. It ships with a **recommended orchestration pattern**, so the execution agent starts elevated instead of designing its own parallelism cold at the moment it should be building.
 
-**Exit condition:** MAJOR bumped, `_RATIONALE.md` and `_KICKOFF_PROMPT.md` written, plan handed to execution.
+**Exit condition:** MAJOR bumped, `_RATIONALE.md` and `_KICKOFF_PROMPT.md` written, `REVIEW_REPORT.md`'s At a Glance written, plan handed to execution.
 
 ---
 
@@ -299,7 +300,7 @@ READY TO BUILD | NEEDS ANOTHER PASS | NEEDS ANOTHER PASS (NARROW)
 1. **The verbatim block IS the entire prompt** — byte-for-byte, nothing prepended, appended, or trimmed. An orchestrator "tightening" a reviewer's prompt at spawn time is the conflict-of-interest leak: the author of the plan quietly shaping what its critic is allowed to see.
 2. **A new instance per pass.** A reused instance defends its earlier read instead of finding the gap.
 3. **Independent findings transport.** The reviewer writes its own file. **Sean reads the FILE**, never the orchestrator's summary of it; verdict lines are quoted verbatim in chat. A summarized finding is a finding filtered by the party being reviewed.
-4. **Every launched pass is numbered and kept standing — none discarded.** A crashed pass is recorded as crashed. This kills verdict-shopping, and the standing trail is an audit log Sean can count.
+4. **Every launched pass is numbered and kept standing — none discarded.** A crashed pass is recorded as crashed. A pass that returns nothing at all, not even polish, is suspect: record it, and run a fresh one. This kills verdict-shopping, and the standing trail is an audit log Sean can count.
 5. **Sean starts the gates once.** One kickoff covers the loop: A until READY, then B, C, and D, each round logged with its verdict line quoted. The loop never skips a gate, never calls a round READY that its reviewer didn't, and stops for Sean if a round shows the plan's goals need to change.
 
 ## Orchestrator hygiene
