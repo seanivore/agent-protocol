@@ -178,7 +178,7 @@ claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools
 
 **Expect convergence to be non-monotonic.** A clean-looking pass can still surface something, and **a fix can create the next finding** — a fold that closes one gap has been the direct cause of the next round's bug, including a data-loss bug introduced by the previous round's own repair. That is why the exit condition is *a fresh pass that finds nothing load-bearing*, never *it feels close*. It is also why **every** fold is checked, not only the ones made while first drafting: what just changed is exactly what to look at, and it's cheap insurance against a regression the fold itself created. The check stays advisory. It's a backstop, never a substitute for the gate.
 
-**The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then a full review by a builder and a visitor, then a straight **end-to-end read** to confirm the plan still flows as one document.
+**The condense pass** runs when the next A looks like it may be the last. Rounds of surgical edits leave stray references to removed sections, notes that were true two versions ago, dated mentions, and accumulated version history. **Strip the archaeology** — it is the wrong context for an executable plan, and it is precisely the material a builder misreads as current instruction. Then a fold check against the version before it, for anything lost, then a straight **end-to-end read** to confirm the plan still flows as one document.
 
 **On READY:** bump **MINOR** and copy the build plan into a new `vX_X/` directory — a clean workspace for B, C, and D. Copy it as a fresh document, not a patched one: anything that still reads as edited over gets rewritten clean, and the rewrite gets checked for accuracy (`AGENTS.md` § X).
 
@@ -197,11 +197,11 @@ claude -p --restricted --strict-mcp-config --permission-mode acceptEdits --tools
 
 **Angles close one at a time, not in lockstep.** An angle that returned READY re-runs **only** when a fold lands in ITS lane, and then it is scoped narrow: told it already passed, given the named change, asked to confirm only that, and told **explicitly that the narrowing is deliberate and is not a violation of the don't-shrink-scope mandate.** Omit that last sentence and a well-instructed reviewer obeys the standing mandate, re-reads everything, and manufactures a fresh pile of work on a document that was already clean.
 
-**Loop exit condition:** all three return READY, with a fold check after each fold. Then one last full review by a builder and a visitor, since three angles' folds have met in one document, and fold it.
+**Loop exit condition:** all three return READY, with a fold check after each fold. No full review follows: the gates have just read the whole plan, and every fold has been checked (Sean, 2026-12-14). When B, C, and D's folds land in the same round, one fold check covers them together, since their changes meet in one document.
 
 ## Phase 4 — Final cuts
 
-**Precondition:** every angle READY, the last full review folded. **Actor:** the orchestrator.
+**Precondition:** every angle READY, the last fold checked. **Actor:** the orchestrator.
 
 The cut is a clean rewrite into a fresh document, never a round of deletions over the reviewed text, and its accuracy is checked against the reviewed plan before the handoff.
 
@@ -398,7 +398,7 @@ Every compact argument and kickoff below also carries the project's decision mod
 
 **Kick-off, re-scoping an angle that already passed.** *"Angle X returned READY last round and a fold landed in its lane — re-run it scoped and narrowed: name the folded changes, ask it to confirm ONLY those, and state that the narrowing is deliberate and not a violation of the don't-shrink mandate. Do not re-open the full review."*
 
-**Condense pass.** *"The build docs have had many surgical edits over time, leaving stray references and mentions of previous version changes. Condense: remove outdated notes, excess context, and version changelog history. Then a full review by a builder and a visitor, fold their findings, then a straight end-to-end read to confirm nothing is missing and it all flows."*
+**Condense pass.** *"The build docs have had many surgical edits over time, leaving stray references and mentions of previous version changes. Condense: remove outdated notes, excess context, and version changelog history. Then a fold check against the version before it, for anything lost, fix what it finds, then a straight end-to-end read to confirm nothing is missing and it all flows."*
 
 ---
 
