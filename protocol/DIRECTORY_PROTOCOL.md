@@ -11,6 +11,7 @@ What to call a file, what number to give it, where it goes, and which files get 
 ```
 assets/docs/
 ├── archive/                          find the current doc by looking for the highest version
+│   ├── REVIEW_REPORT.md              how every build's reviews went: times, findings, lessons; one per project, unversioned
 │   ├── images/                       screenshots for feedback and planning
 │   ├── resources/                    service docs gathered during planning
 │   │   ├── {SERVICE}_FULL_LLM.txt
@@ -77,6 +78,7 @@ At the repo root, a project on the session loop keeps `NEXT_SESSION.md` and `KIC
 - `v1_0_0_REVIEW_PROMPTS.md` — current-only, regenerated each round
 - `v1_0_0_REVIEW_{A,B,C,D}.md` — one findings file per pass, kept standing
 - `_RATIONALE.md`, `_KICKOFF_PROMPT.md` — written at the end, no version in the name
+- `archive/REVIEW_REPORT.md` — one per project, at this same path in every project: each round's time and findings, with a summary on top (`templates/REVIEW_REPORT.md`)
 
 **Older projects** keep the names their past versions were written under: `vX_X_X_IMPLEMENT.md`, `vX_X_X_ADDENDUM_*.md`, and `vX_X_X_GAP_REVIEW_<X>.md`. The names above apply from each project's next version. At that version, merge any live addenda into the build plan's Front end and Testing sections at its MINOR copy; past files stay as they are.
 
