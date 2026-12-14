@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v6.5.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v6.6.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -64,6 +64,7 @@ The core of it, briefly:
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v6.6.0** (2026-12-14): inside the gates, a short fold check replaces the full breadth pair after each fix, and reviewers split their reading among helpers (`protocol/REVIEW.md` § Phase 3a).
   + **v6.5.0** (2026-12-14): every project keeps one `assets/docs/archive/REVIEW_REPORT.md`, with each review round's time and findings, and `tools/round_times.py` reads the times from the transcripts (`templates/REVIEW_REPORT.md`).
   + **v6.4.0** (2026-12-14): reviewers share a kit. The finished build, the scripts, and the list of questions already asked carry over, so each review round builds on the last (`protocol/REVIEW.md` § Phase 2).
   + **v6.3.0** (2026-12-13): angle A runs in-house, in a folder it can't see out of, with a control run when its first round comes back thin. The build's scripts are written as code and run before the gates (`protocol/REVIEW.md`).
