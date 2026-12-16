@@ -6,6 +6,13 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.9.0 — 2026-12-16 — Dashboard entries and spaces; zoom, tablets, and embeds
+
+**Why**: Sean worked through the rebuilt dashboards ("much more natural and way faster") and handed over a vocabulary for them, plus post-launch notes on the portfolio: a pinch should only magnify, a tablet needs its own setting, and an embed should show its project exactly as designed.
+
+- `protocol/DASHBOARDS.md` v2.2.0: Entries and Spaces; Got it, More details, and Done on every item; note fields that collapse, grow, and remember; several inbox notes with subject, urgent, and draft; folds closed on load; one type style; board indicators; a strategies space; the diary.
+- `design/MOBILE_DESIGN.md` v1.1.0: Zoom, Tablets, and Embedded Pages.
+
 ## v6.8.0 — 2026-12-15 — The dashboards become a two-way channel
 
 **Why**: after launch, Sean asked for the dashboards to be "something we can communicate through": he changes things on the page, and the next session reads them, with no copying over. And: "copy concepts across dashboards so they 're familiar and only need to be optimized once."
