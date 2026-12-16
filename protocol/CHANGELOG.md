@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.11.0 — 2026-12-16 — Dashboards built to his model, as he wrote it
+
+**Why**: Sean found, on his first look, entries with several things to finish and no way to complete them, and one button for several tasks; a cold check found more parts of his dashboard model dropped by a paraphrase.
+
+- `protocol/DASHBOARDS.md` v2.3.0: one shared space per entry, with highlights linking to the origin; progress, where checking every part completes the entry; one pointer per task; This week's keep toggle; who each entry is for; the data checked against his words before publishing.
+
 ## v6.10.0 — 2026-12-16 — The finished work is checked against his words
 
 **Why**: a session skipped its ledger checks ("his points are already itemized"), built from a paraphrased spec, and ticked its own ledger; Sean found misses on his first look. His words: "If we're policing the creation of directions, we should be policing the application of the directions as well."

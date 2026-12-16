@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v6.10.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v6.11.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -85,6 +85,7 @@ The full method is in [`protocol/REVIEW.md`](protocol/REVIEW.md).
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v6.11.0** (2026-12-16): dashboards follow Sean's model as he wrote it: an entry lives in one space and is pinned elsewhere as a link, entries with several parts complete when every part is checked, each task gets its own pointer, and every entry says who it's for (`protocol/DASHBOARDS.md` v2.3.0).
   + **v6.10.0** (2026-12-16): the finished work is checked against Sean's saved words by a cold agent before the close, and only that check ticks the ledger; no plan skips a check to save time (`AGENTS.md` § V).
   + **v6.9.0** (2026-12-16): dashboards get Sean's entry-and-space vocabulary, items both sides finish, and note fields worth writing in; design adds a pinch that only magnifies, a tablet setting in every style guide, and embedded pages at a real device's size.
   + **v6.8.0** (2026-12-15): the dashboards become a two-way channel: one component set across every dashboard, one For-you list that clears as it's answered, wide rows, and page notes archived word for word before they're applied (`protocol/DASHBOARDS.md` v2.1.0).
