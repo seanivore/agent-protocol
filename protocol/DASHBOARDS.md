@@ -1,6 +1,6 @@
 # Dashboards
 
-**Version**: v2.2.0 · **Last Updated**: 2026-12-16
+**Version**: v2.3.0 · **Last Updated**: 2026-12-16
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
@@ -46,11 +46,13 @@ Load control governs everything else. Show only what needs his attention, in pri
 
 ### Entries and Spaces
 
-Sean's vocabulary for what's on a page (12-16, his `DASHBOARD_FEEDBACK.md`). Build new components from it.
+Sean's vocabulary for what's on a page (12-16, his dashboard-feedback doc). Build new components from his words in that doc, not from a summary of it, and check the data against it before every publish.
 
   + **Entries** are what a page lists.
     - An **item** is an entry on a list: it carries a default to accept, takes a short reply, or points to a task.
-    - A **task** is an entry on a board: it needs work away from the page, like a job to apply to.
+    - A **task** is an entry on a board: it needs work away from the page, like a job to apply to. A board shows its tasks across a chart space, with search and filters to manage them.
+    - **Every entry says who it's for:** a small "You" or "Agent" mark (from its required `owner`), so he can tell at a glance which ones need him. Entries for the agent stay visible; he marks them only if he wants to nudge one along.
+    - **Every entry he might act on carries a default,** in For you and in the work list alike.
   + **Completions,** the ways an entry is finished and handed to the agent; a space may combine them:
     - a check box that clears it;
     - a saved status that keeps a board accurate and flags it for the next session;
@@ -58,23 +60,23 @@ Sean's vocabulary for what's on a page (12-16, his `DASHBOARD_FEEDBACK.md`). Bui
     - Got it, which accepts the default or the note;
     - More details, which asks the agent for more;
     - Done, which any item can take;
-    - progress, an entry with several parts, each ticked.
-  + **Pointer buttons** on an entry open what it needs: the task it points to, a file to download, a page to open.
+    - **progress:** an entry with several parts to complete. Each part has its own check box, and checking every part completes the entry, which then leaves its spaces like Done. The ticks save in the store, on the entry's record.
+  + **Pointer buttons: one for each task to complete or related item to find,** opening or downloading what it needs. An entry that covers several tasks never gets one button for all of them: it gets parts, each with its own pointer.
   + **Spaces** hold entries: a **list** holds items, a **board** holds tasks.
-    - A **shared** space is where an entry lives. An entry can move between shared spaces by its tags, and finishing it removes it from all of them.
-    - A **highlight** space pins entries from elsewhere without owning them: For you shows priority items, This week shows dated ones. Clicking a pinned entry goes to where it lives.
-  + **Tags move entries.** A `group` folds later work under a closed toggle. `priority` (from an optional date on) pins an item into For you; `urgent` puts it on top, marked. A `date` pins it to This week.
+    - A **shared** space is where an entry lives, its origin. **An entry is in one shared space at a time.** It can move between them by its tags, and finishing it removes it from all of them. A space with no conditions is isolated: its entries stay where they were made. Never add the same work twice in two spaces: keep one origin and pin it where else it needs to show.
+    - A **highlight** space pins entries from elsewhere without owning them: For you shows priority and urgent entries, This week shows dated ones. A pinned entry is a link, never a second copy: clicking it opens its origin, conditions applied. For you is also the origin of decisions that live only there.
+  + **Tags move entries.** A `group` folds later work under a closed toggle (sprints, waves, "after X"). `priority` (from an optional date on) pins an entry into For you; `urgent` (also with an optional date) puts it on top of For you, marked. On an entry already in For you, the same tags set its order. A `date` pins it to This week.
+  + **This week's toggle.** Finishing a dated entry clears it from This week, unless he turns on that entry's keep toggle; then it stays, struck through. The toggle saves in the store.
+  + **Ongoing agent work** (a mail check each session) and items he has acknowledged sit in a condensed "Agent queued" list under the work, still open to a note.
 
 ### Section Specs
 
-| Section | What belongs | Cap | Cleared when |
-| --- | --- | --- | --- |
-| For you | every call waiting on him, with defaults | top 9 shown, "Show all" for the rest | he answers (the row moves to Waiting on the agent), or silence takes the default |
-| A working component | the project's own board: jobs, fixes | open ones first, finished ones folded | the work's own states |
-| Inbox | free note fields for new leads, fixes, notes | one field, more with "+ Note" | archived word for word and emptied by the next session; drafts wait |
-| The work, in order | items both sides move, with Got it, More details, and Done | the current work; later waves under a closed group | done; acknowledged ones fold into "Agent queued" until the agent finishes them |
-| This week | dated items; each links to its full row | 7 days | the date passes |
-| Next session | Starts on, the urgent checklist, roadmap, kickoff | 2 lines; 9; 5 lines | rewritten every close |
+  + **For you.** What belongs: every decision waiting on him, with defaults, and links to urgent or priority entries from other spaces, urgent first. Cap: the top nine shown, "Show all" for the rest. Cleared when he answers (the row moves to Waiting on the agent), the pinned entry is finished at its origin, or silence takes the default.
+  + **A working component.** What belongs: the project's own board (jobs, fixes). Open ones first, finished ones folded. Cleared by the work's own states.
+  + **Inbox.** What belongs: free note fields for new leads, fixes, notes. One field, more with "+ Note". Archived word for word and emptied by the next session; drafts wait.
+  + **The work, in order.** What belongs: entries both sides move, each with who it's for, a default, and Got it, More details, and Done. The current work shows; later waves sit under a closed group. Cleared when done; acknowledged ones fold into "Agent queued" until the agent finishes them.
+  + **This week.** What belongs: dated entries, each a link to its origin row. Seven days, plus past due and later. Cleared when the entry is finished (unless kept) or its date passes.
+  + **Next session.** Starts on (2 lines), the urgent checklist (9), the roadmap (5 lines), and the kickoff. Rewritten every close.
 
 Sections he hasn't spoken to yet are filled in as he gives feedback on them.
 
@@ -86,7 +88,7 @@ Sections he hasn't spoken to yet are filled in as he gives feedback on them.
   + **A visual of size and flow** where the work has one, such as a funnel drawn to scale, with counts that move live as he changes things.
   + **Headlines first, details folded.** Every item shows its headline; its detail opens in place. **Every fold starts closed on load, except the For you list** (12-16: an open box of answered rows read as a wall of new work).
   + **Marked as new since he last looked [proposed].** An item added or changed since his last visit carries a small "new" mark, so he reads only the change.
-  + **Checkboxes only for progress** through a specific list, such as a build's steps. A check mark whose meaning isn't plain ("I feel weird about the check marks on these idk what it means", 12-16) gives way to the marks below.
+  + **Checkboxes only for progress:** the parts of one entry, or the steps of a specific list. A check mark whose meaning isn't plain ("I feel weird about the check marks on these idk what it means", 12-16) gives way to the marks below.
   + **Got it, More details, and Done on each item,** in For you and in The work alike. One press saves what he typed and the mark together. In For you, the row leaves his list for a small "Waiting on the agent (n)" box; in The work, an item he acknowledged folds into a condensed "Agent queued" list, still open to a note. Each shows his text and can be undone. The next session answers or applies each, then clears it.
   + **Note fields he writes in** (12-16), on every row and in the inbox:
     - three lines when empty, growing with the text; with text, a field loads collapsed to its first line, and a click opens it with the cursor at the end;
@@ -123,7 +125,8 @@ He should know which project a dashboard is for before reading a word, get aroun
   + **A data file renders real docs.** Each item cites the doc it comes from: the handoff, a queue, the plan, a tracker. The JSON is a view of those docs, never a new record. The required fields:
     - `id`, `title`, `detail`;
     - `group` and `kind`;
-    - `owner`;
+    - `owner` (who it's for; shown on the row);
+    - `parts`, when the entry has several things to finish, each with its own pointer;
     - `source` (repo, path, and optional line);
     - optional `due` and `links`.
   + **Notes and workshop text live in the artifact's `db` storage.** Declare `{db:{}, user:{}}` on the artifact.
@@ -137,6 +140,7 @@ He should know which project a dashboard is for before reading a word, get aroun
 
   + **At every start,** the session reads the dashboards' `db` notes and confirmations. **His words are archived word for word before anything is applied,** and a document is deleted only after what it asked for is done and checked; never before. A script does the mechanical part (archive, then apply status changes to the record and rebuild the page's data); the rest is routed like any of his notes. Unanswered items take their defaults, within the limits above, and each call is recorded. It routes each note to its tier (`protocol/MEMORY_ROUTING.md`) and ledgers a long batch (`AGENTS.md` § V). Confirmed items are cleared at the next update.
   + **Drafts wait; urgent notes come first.** A note marked draft is archived but not acted on; an urgent one is read before the rest.
+  + **Check the data against his model before publishing,** as strictly as the build: every entry has an owner and, where he might act, a default; one origin per entry; parts and one pointer per task wherever an entry covers several; the urgent items carry `urgent`. A paraphrase of his model drops parts of it, so check against his words.
   + **At every close,** the session appends the day's finished work to the diary (a closed fold on the All-Project dashboard, kept for later: resume dates, pricing work), recomputes what one page shows of another (counts carry an "as of" date, since one artifact can't read another's store), rewrites the Next session section, updates its project's data file in the hub, and republishes that Per-Project dashboard with `publish_files`. It also updates and republishes the All-Project dashboard. Push the hub with the other repos. Then the short last reply.
   + **Mid-session,** a dashboard needn't be republished. Republish it when something is better said on the page than in chat.
   + **Check before publishing:**
@@ -159,6 +163,7 @@ When he states a preference about the pages, it goes into this doc as a rule.
 
 ## Changelog
 
+  - **v2.3.0** (2026-12-16): his model applied as he wrote it: one shared space per entry, with highlights linking to the origin; progress, where checking every part completes the entry; one pointer per task; This week's keep toggle; who each entry is for; defaults on every entry he might act on; the data checked against his words before publishing; Section Specs as a list.
   - **v2.2.0** (2026-12-16): Entries and Spaces, Sean's vocabulary; Got it, More details, and Done on every item, with "Agent queued"; note fields that collapse, grow, keep their size, continue lists, and come several to an inbox with subject, urgent, and draft; folds closed on load but For you; one type style, color alone; board indicators and sorts; a strategies space with Focus; the diary; "as of" counts.
 
 - **v2.1.0** (2026-12-15): From Sean's notes on the dashboards after launch.
