@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.8.0 — 2026-12-15 — The dashboards become a two-way channel
+
+**Why**: after launch, Sean asked for the dashboards to be "something we can communicate through": he changes things on the page, and the next session reads them, with no copying over. And: "copy concepts across dashboards so they 're familiar and only need to be optimized once."
+
+- `protocol/DASHBOARDS.md` v2.1.0: one component set across every dashboard; one For-you list whose answered rows leave his view; Next session last, as an urgent checklist linking to its rows; wide rows instead of narrow folds with fields; less on screen; his page notes archived word for word before they're applied; files through the `downloads` capability.
+
 ## v6.7.0 — 2026-12-14 — Angle A goes back to claude.ai, and helpers get a budget
 
 **Why**: the in-house run cost about $58 at API prices in 24 minutes, with no result, because its helpers took parts too big to hold, were compacted, and read again. Sean: "we wanted them to delegate the work, but why did that happen to mean "not optimize" the work".
