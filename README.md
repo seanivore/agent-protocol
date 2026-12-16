@@ -85,6 +85,7 @@ The full method is in [`protocol/REVIEW.md`](protocol/REVIEW.md).
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v6.8.0** (2026-12-15): the dashboards become a two-way channel: one component set across every dashboard, one For-you list that clears as it's answered, wide rows, and page notes archived word for word before they're applied (`protocol/DASHBOARDS.md` v2.1.0).
   + **v6.7.0** (2026-12-14): angle A runs by hand in claude.ai again, and helpers get a small part on a cheaper model, with the cost worked out first (`protocol/REVIEW.md`).
   + **v6.6.0** (2026-12-14): inside the gates, a short fold check replaces the full review after each fix, and reviewers split their reading among helpers. The breadth pair is now the pre-gate review, by a builder and a visitor (`protocol/REVIEW.md`).
   + **v6.5.0** (2026-12-14): every project keeps one `assets/docs/archive/REVIEW_REPORT.md`, with each review round's time and findings, and `tools/round_times.py` reads the times from the transcripts (`templates/REVIEW_REPORT.md`).
