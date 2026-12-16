@@ -150,6 +150,7 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 Where it applies:
 
   - Planning and working sessions on every route, "Not a build" included.
+  - **Accuracy is checked end to end.** Wherever his words become something else (a ledger, a plan, a brief, a spec, the finished work, the data on a page), that step gets a cold check against his saved words. A check needed in one place is needed in all of them (Sean, 12-16), so a step with no check named here still gets one.
   - **Assume your own reading is wrong somewhere.** Every cold check so far has found errors, often 10 to 20 a round, in work its author was sure of. Feeling certain is not evidence; the check is. Builders get his saved words beside any brief, never a summary alone.
   - **No plan skips a step here to save time,** and no area of the work is exempt for being internal or lower priority (a dashboard gets the same checks as the site). Only Sean can waive a step.
   - A short reply or a single comment is read and acted on directly, with no ledger.
