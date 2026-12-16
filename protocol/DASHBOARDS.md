@@ -1,11 +1,13 @@
 # Dashboards
 
-**Version**: v2.0.0 · **Last Updated**: 2026-12-09
+**Version**: v2.1.0 · **Last Updated**: 2026-12-15
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
 
 Sean says "dashboard", not "dash", and agents follow him in titles, docs, and replies.
+
+**A two-way channel (Sean, 12-15).** He works through the pages, not only reads them: what he types or marks saves where the next session reads it, so he never copies anything over. Polishing them is what makes room for more interaction.
 
 Rules marked **[proposed]** are agent additions he hasn't confirmed yet. They stand until he changes them, and lose the mark once he confirms them.
 
@@ -14,11 +16,11 @@ Rules marked **[proposed]** are agent additions he hasn't confirmed yet. They st
 A session can end simply: the dashboards carry what used to be the closing roadmap and the list of items for Sean, and he answers on the page.
 
   + **Every close updates both dashboards:** the project's Per-Project dashboard and the All-Project dashboard, in every session loop and every wrap-up.
-  + **A Next session tab comes first in the jump bar,** and jumps to the Next session section. The section itself sits first on the page **[proposed]**. It holds four things:
-    - **Starts on [proposed]:** one or two lines naming what the next session does first.
-    - **For you:** the items the next session expects from him, each with the agent's default in brackets. Fewer than ten.
-    - **Roadmap:** a small one, five lines at most **[proposed cap]**, one line per step, nearest first. It's direction; the plan lives in the handoff.
-    - **The kickoff,** shown with a Copy kickoff button **[proposed]**, exactly as `KICKOFF.md` holds it.
+  + **The jump bar reaches Next session,** which sits last on the page, below the work and This week (Sean, 12-15). It holds four things, and nothing repeated from elsewhere:
+    - **Starts on:** one or two lines naming what the next session does first.
+    - **Needed before the next kickoff:** only the urgent items, each a checkbox plus a link to its row in For you. They are For-you items, not a second list (Sean, 12-15).
+    - **Roadmap:** five lines at most, nearest first, plain text. It's direction; the plan lives in the handoff.
+    - **The kickoff,** out of the way behind a "Kickoff text" toggle, with a Copy button, exactly as `KICKOFF.md` holds it.
   + **Choosing a default needs no action from him.** At the next start, an unanswered For you item takes its default, and the session records the call. Three limits:
     - **Only when his answers can be read.** If the page's storage can't be read (or the page says notes were saved in his browser only), apply no defaults. Read what can be read, and put the rest at the top of the next close's For you.
     - **Public voice is never settled by silence.** Text that goes out in his voice waits for his word.
@@ -36,45 +38,42 @@ A session can end simply: the dashboards carry what used to be the closing roadm
 Load control governs everything else. Show only what needs his attention, in priority order.
 
   + **Choose what to show.**
-    - Decisions he must make: fewer than ten, each with the agent's default in brackets.
-    - Items he should know, shown as visibly secondary FYI.
-    - Anything that needs no attention isn't shown at all.
+    - Decisions he must make: one For-you list per page, each with the agent's default. It shows the top nine, with "Show all".
+    - Anything that needs nothing from him isn't shown at all: no FYI, no Decisions made, no design-language sheet, no agent-facing lists (found leads, back-end notes). Those live in the docs (Sean, 12-15).
   + **Clear what's done.** A resolved bug, an answered question, or a confirmed note is removed at the next update, not left checked off. The page shows the present state, not a history.
-  + **Big picture early.** The project's thesis and where it's heading come before the lists. A blurb under a section can state that section's guiding idea, and it can improve over time.
-  + **For design work, a design-language space.** The written direction is shaped there in small chunks over time, with visual options and links out to design artifacts. Sean looks at the dashboard more often than he sits down for a review, so design thinking can move between sessions.
+  + **What he acts on comes first.** For you, then the project's working component (a jobs board, a fix list), then a field to add more, then the work in order, This week, and Next session. A blurb under a section can state its guiding idea in a line.
   + **Every section has set content and a set length.** Agents drift in ways that are understandable but unwanted, such as a list that grows because each item seems reasonable. So each section type has a spec, below, and its caps are hard.
 
 ### Section Specs
 
 | Section | What belongs | Cap | Cleared when |
 | --- | --- | --- | --- |
-| Next session | Starts on, For you, roadmap, kickoff | 2 lines; under 10; 5 lines | rewritten every close |
-| Big picture | thesis, phase, where it's heading, start-here | a thesis of 1–2 sentences | rewritten when it changes |
-| For you (outside Next session) | decisions not tied to the next session | under 10 across the page | he answers, or silence takes the default |
-| Unresolved | items he marked "needs more detail" | none; appears only when used | answered |
-| This week | dated items for the next seven days | 7 days | the date passes |
-| Next build | the build's steps, with progress | the current build only | the build ships |
-| Gaps / bugs | open problems, by severity | open ones only | resolved |
-| Design language | settled and shaping direction | short lines | superseded |
-| Decisions made | recent calls, dated | the latest 10 **[proposed]** | older ones live in the decision record |
-| FYI | what he should know, secondary | 6 **[proposed]** | read and confirmed, or stale |
+| For you | every call waiting on him, with defaults | top 9 shown, "Show all" for the rest | he answers (the row moves to Waiting on the agent), or silence takes the default |
+| A working component | the project's own board: jobs, fixes | open ones first, finished ones folded | the work's own states |
+| Inbox | a free field for new leads, fixes, notes | one field | archived word for word and emptied by the next session |
+| The work, in order | steps or fixes, with ticks | the current work only | done |
+| This week | dated items; each links to its full row | 7 days | the date passes |
+| Next session | Starts on, the urgent checklist, roadmap, kickoff | 2 lines; 9; 5 lines | rewritten every close |
 
 Sections he hasn't spoken to yet are filled in as he gives feedback on them.
 
 ## How It's Built
 
   + **A jump bar across the top,** so he can get around the page: one tab per section, Next session first. Each tab shows its section's count, and the bar stays in view as he scrolls **[proposed]**.
-  + **Each section type has its own unmistakable visual form.** He finds a section by its look without reading. So "Next session" looks nothing like "For you", which looks nothing like "Next build", "Bugs", "Decisions made", "FYI", or "Big picture". Each type gets a different shape, color field, and layout, not the same list under a new heading. A section type keeps its form on every project's dashboard, so learning one page teaches them all.
-  + **A visual of size and flow**, not only lists: a lane or flow of stages with counts, a stacked bar by group, or progress over time.
-  + **Headlines first, details folded.** Every item shows its headline. Its detail is an accordion, so what he already knows never re-enters his head.
+  + **One component set, shared by every dashboard (Sean, 12-15: "copy concepts across dashboards so they 're familiar and only need to be optimized once").** The same For-you list, row, inbox, calendar, and Next session on every page, built and tuned once in the shared template. Color and font tell the dashboards apart. Components still look different from each other, so he finds one by its look.
+  + **Wide rows, never narrow folds with a field inside.** Every item is a full-width row: its headline, and when opened, its detail, a two-line note field with a resize corner, and its buttons at full width. A narrow card or chip that expands is poor to write in. Small things that point somewhere (a calendar entry, a checklist line) are links that jump to the full row and open it.
+  + **A visual of size and flow** where the work has one, such as a funnel drawn to scale, with counts that move live as he changes things.
+  + **Headlines first, details folded.** Every item shows its headline; its detail opens in place.
   + **Marked as new since he last looked [proposed].** An item added or changed since his last visit carries a small "new" mark, so he reads only the change.
   + **Checkboxes where they earn their place.** Use them to show progress through a specific list, such as a build's steps or the overall launch list, and as the confirm mark below. Bugs and similar items don't need one: agents remove them when they're resolved.
-  + **A confirm control on answers and notes.** He marks an item "understood", or "needs more detail".
-    - "Understood" is the agent's cue to clear it at the next update.
-    - "Needs more detail" moves it to an Unresolved section, which the next session answers.
-  + **A notes field on items that invite comment,** such as bugs, build items, and decisions. He gathers notes on the page instead of elsewhere.
-  + **Copy buttons.** One on each note copies the item's id, title, and note. A "Copy all notes" button gathers every note as grouped Markdown, for one paste into a feedback doc. Artifact comments are for one-off notes; a batch of related notes reaches the agent better as one doc.
-  + **Workshop fields.** A shared, editable text block for something worked on together over time, such as a design north star or an entry's story.
+  + **Got it and More details on each For-you row.** One press saves what he typed and the mark together, and the row leaves his list for a small "Waiting on the agent (n)" box, where each one shows his text and can be undone. The next session answers or applies each, then clears it.
+  + **A notes field on every row,** and an inbox field for what has no row yet (new leads, new fixes). He gathers notes on the page instead of elsewhere.
+  + **Changes he can make on the page,** such as a status with a date, save at once and show as "pending" until the next session writes them into the record.
+  + **No copy buttons for notes.** What he types saves to the store; copying over is the failure this replaces. A "Copy my notes" button appears only in the banner shown when the store can't be reached.
+  + **Search ignores case and accents.**
+  + **Every link off the page opens in a new tab.**
+  + **Files he needs** (a resume, a letter) ride inside the private artifact and save through the `downloads` capability, which shows a confirmation; the page's frame can't start a download itself. Never a public link.
+  + **Workshop fields** (a component kept in the template, used only when a project needs one). A shared, editable text block for something worked on together over time, such as a design north star or an entry's story.
     - It has two layers. The long form is a roomy drawer where he writes freely; it folds once it has text. The distilled text is the concise version, shown on top.
     - The agent condenses the long form into the distilled text, and he edits it in place. Thinking often arrives long and ends concise, and the field carries it the whole way.
     - It shows who edited it last and when, and the previous version is one click away.
@@ -104,11 +103,12 @@ He should know which project a dashboard is for before reading a word, get aroun
     - Storage keeps notes across browser and computer restarts, and across devices.
     - Agents read it with `db_get` and `db_query`, and write drafts with `db_write` and `db_str_replace`.
     - Use one document per item. The page never seeds data on load: the agent writes seeds after publishing.
-    - When `db` is unavailable, the page falls back to the browser's storage and says so on the page. Agents can't read that fallback (§ The Handoff Runs Through It, the limits on defaults).
+    - When `db` is unavailable, the page falls back to the browser's storage and says so in a banner across the top, not a footnote. Agents can't read that fallback (§ The Handoff Runs Through It, the limits on defaults). Never publish a dashboard without its `db` declared.
+    - One collection, `notes`, one document per row; a row that takes a status carries it in the same document. Adding a capability re-declares the existing rules with it, never without them.
 
 ## Keeping It Current
 
-  + **At every start,** the session reads the dashboards' `db` notes and confirmations, and his answers to the Next session items. Unanswered items take their defaults, within the limits above, and each call is recorded. It routes each note to its tier (`protocol/MEMORY_ROUTING.md`) and ledgers a long batch (`AGENTS.md` § V). Confirmed items are cleared at the next update.
+  + **At every start,** the session reads the dashboards' `db` notes and confirmations. **His words are archived word for word before anything is applied,** and a document is deleted only after what it asked for is done and checked; never before. A script does the mechanical part (archive, then apply status changes to the record and rebuild the page's data); the rest is routed like any of his notes. Unanswered items take their defaults, within the limits above, and each call is recorded. It routes each note to its tier (`protocol/MEMORY_ROUTING.md`) and ledgers a long batch (`AGENTS.md` § V). Confirmed items are cleared at the next update.
   + **At every close,** the session rewrites the Next session section, updates its project's data file in the hub, and republishes that Per-Project dashboard with `publish_files`. It also updates and republishes the All-Project dashboard. Push the hub with the other repos. Then the short last reply.
   + **Mid-session,** a dashboard needn't be republished. Republish it when something is better said on the page than in chat.
   + **Check before publishing:**
@@ -120,7 +120,8 @@ He should know which project a dashboard is for before reading a word, get aroun
 
 The dashboards are built out one step at a time, so a structure is settled before the next is added. Directions Sean has named, for later steps:
   + what agents send him that isn't conversation (reports, lists, status) moves from chat onto the pages; conversation stays in chat;
-  + the dashboards feed the archive flow. The shape is still to be settled with him: his notes on a page saved exact to the private archive, what's cleared from a page landing in its record, or both.
+  + the dashboards feed the archive flow: his notes on a page are saved exact to the private archive before they're applied (settled 12-15); what's cleared from a page landing in its record is still to be settled with him;
+  + **Script-built pages (Sean, 12-15: "a future where things can be added to repo in structured, expected way and a script will be able to run to update waht needs to go where on dashboards").** Each project keeps its dashboard-bound facts in structured docs, and one script places them; the job tracker's build script is the first case.
 
 Ideas agents have raised, not yet built **[proposed]**:
   + dictation into the notes fields, since he often thinks out loud;
@@ -129,6 +130,18 @@ Ideas agents have raised, not yet built **[proposed]**:
 When he states a preference about the pages, it goes into this doc as a rule.
 
 ## Changelog
+
+- **v2.1.0** (2026-12-15): From Sean's notes on the dashboards after launch.
+  - **His rules:**
+    - a two-way channel: what he types saves where the next session reads it, so no copy buttons;
+    - one component set across every dashboard, tuned once; color and font tell them apart;
+    - one For-you list (For you and decisions merged); Got it and More details save his text and move the row out of his list;
+    - Next session last on the page, reached from the jump bar: Starts on, an urgent checklist linking to For-you rows, the roadmap, the kickoff tucked away;
+    - wide rows, no narrow folds with fields; calendar entries jump to the full row;
+    - every outside link in a new tab; search ignores case;
+    - less on screen: no FYI, no Decisions made, no design-language sheet, no agent-facing lists;
+    - the direction of script-built pages.
+  - **Agent additions:** the archive-before-apply rule for his page notes; a loud banner and no publish without `db`; files through the `downloads` capability; pending status changes counted live; the top-nine cap with "Show all".
 
 - **v2.0.0** (2026-12-09): Moved from `references/` to `protocol/`.
   - **From his second note on the dashboards:**
