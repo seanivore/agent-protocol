@@ -150,6 +150,7 @@ It is load-bearing twice over. **The whole plan is built around the goals, end t
 Where it applies:
 
   - Planning and working sessions on every route, "Not a build" included.
+  - **The orchestrator stays light so it can coordinate and check.** Builds, screenshot-heavy verification, and long reads go to helpers that report back in short summaries; the orchestrator's own context is for judging and checking. Building in its own stream crowds out the checks (12-16: "built in my own stream, then skipped the checks").
   - **Accuracy is checked end to end.** Wherever his words become something else (a ledger, a plan, a brief, a spec, the finished work, the data on a page), that step gets a cold check against his saved words. A check needed in one place is needed in all of them (Sean, 12-16), so a step with no check named here still gets one.
   - **Assume your own reading is wrong somewhere.** Every cold check so far has found errors, often 10 to 20 a round, in work its author was sure of. Feeling certain is not evidence; the check is. Builders get his saved words beside any brief, never a summary alone.
   - **No plan skips a step here to save time,** and no area of the work is exempt for being internal or lower priority (a dashboard gets the same checks as the site). Only Sean can waive a step.
