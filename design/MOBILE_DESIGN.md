@@ -1,6 +1,6 @@
 # Mobile Design
 
-**Version**: v1.0.0 · **Last Updated**: 2026-12-02
+**Version**: v1.1.0 · **Last Updated**: 2026-12-16
 **Purpose**: objective viewport facts for iPhone, iPad, and Mac, plus corrective sizing defaults for phone layouts. Agents oversize mobile type, spacing, and decoration as a habit. Read this before designing or briefing any UI, and copy its sizing section into every design funnel spec.
 **Sources**: Sean's Apple UI measurement notes (kept with their diagrams at `~/Development/_resources/apple-ui-design/`), measurements of the live august.style mobile build, and an iPhone screenshot of a major news site (2026-12-02). All measurements are approximate and have room to flex. Update this file as builds teach more.
 
@@ -52,6 +52,21 @@ Desktop renders from agents come out polished. Phone renders tend to come out ov
     - Then, as details below the subject come in, let the subject shrink slowly, so it stays in frame with them longer.
   + **Assets:** use high-density, vector-based assets. Fall back to @3x images only when there's no vector option; @3x accounts for device pixel ratio and stays sharp on retina screens.
 
+## Zoom, Tablets, and Embedded Pages
+
+Three gaps agents don't cover by habit. Apply them in every build.
+
+  + **A pinch only magnifies,** on a phone, a tablet, and a desktop trackpad alike. The gesture means "let me look closer", so nothing may re-lay out under it.
+    - CSS media queries already ignore a pinch. Scripts don't: iOS reports the zoomed view as the window's `innerWidth` and `innerHeight`, so a script that measures on `resize` reads a pinch as a narrower window and rebuilds the layout for it.
+    - Any code that measures the window skips its work while `visualViewport.scale` is above 1, and measures the layout viewport, not the visual one.
+    - Zoom from the browser's menu or keyboard is different: it changes the layout itself, and the page stays responsive to it.
+    - Check it: in Chromium, `Emulation.setPageScaleFactor` plus a `resize` event must change nothing on the page.
+  + **Every style guide has a tablet setting from the start,** beside phone and desktop: an iPad held upright (about 820 to 1024 px wide), an iPad on its side, and a narrow, tall desktop window. Responsive rules don't polish the sizes between phone and desktop by themselves; a layout tuned for both ends can still leave a tablet's controls "almost comically large".
+  + **An embedded page is shown at a real device's size.** A frame is a viewport to the page inside it, so the page lays itself out at the frame's own width and height.
+    - Give the frame exactly the size the page was designed for (for example 390 x 844, 820 x 1180, or 1440 x 900) and scale the whole frame down with a transform. Only its height is ever cut, when the space can't hold it.
+    - Never let the page lay out at the space's own size. It was never polished for that size, so headers, type, buttons, and images come out subtly wrong, and patching them one by one leaves a mix of fixed and unfixed parts.
+    - Show every embed at one view the same size, so a section of phone views and a section of desktop views each read as a set. Which view an embed shows is an editorial choice per embed, and need not match the visitor's device.
+
 ---
 
 ## iPhone
@@ -102,4 +117,5 @@ Both orientations offer two navigation patterns.
 
 ## Changelog
 
+  - **v1.1.0** (2026-12-16): Zoom, Tablets, and Embedded Pages: a pinch only magnifies; a tablet setting in every style guide; embedded pages at a real device's size.
   - **v1.0.0** (2026-12-02): first version. Sean's Apple UI notes, polished to the objective content, plus a corrective sizing section from the live august.style mobile build and a news-site iPhone screenshot.
