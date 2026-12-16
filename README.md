@@ -4,7 +4,7 @@ A working method for doing real work with agentic tools, such as Claude Code. It
 
 It rests on one inversion: **with today's tools, generating code is fast and cheap, so the plan is where the work is.** Roughly 90% planning and 10% building, measured, not a slogan. The rest of it is machinery for making that real, and for keeping a person in the loop without making them do the agents' work.
 
-**Current version:** v6.7.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
+**Current version:** v6.9.0, December 2026. See [What's New](#whats-new), and the full history in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
 ---
 
@@ -85,6 +85,7 @@ The full method is in [`protocol/REVIEW.md`](protocol/REVIEW.md).
 
 The last few versions, newest first. The full history is in [`protocol/CHANGELOG.md`](protocol/CHANGELOG.md).
 
+  + **v6.9.0** (2026-12-16): dashboards get Sean's entry-and-space vocabulary, items both sides finish, and note fields worth writing in; design adds a pinch that only magnifies, a tablet setting in every style guide, and embedded pages at a real device's size.
   + **v6.8.0** (2026-12-15): the dashboards become a two-way channel: one component set across every dashboard, one For-you list that clears as it's answered, wide rows, and page notes archived word for word before they're applied (`protocol/DASHBOARDS.md` v2.1.0).
   + **v6.7.0** (2026-12-14): angle A runs by hand in claude.ai again, and helpers get a small part on a cheaper model, with the cost worked out first (`protocol/REVIEW.md`).
   + **v6.6.0** (2026-12-14): inside the gates, a short fold check replaces the full review after each fix, and reviewers split their reading among helpers. The breadth pair is now the pre-gate review, by a builder and a visitor (`protocol/REVIEW.md`).
