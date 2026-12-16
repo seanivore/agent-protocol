@@ -6,6 +6,12 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.10.0 — 2026-12-16 — The finished work is checked against his words
+
+**Why**: a session skipped its ledger checks ("his points are already itemized"), built from a paraphrased spec, and ticked its own ledger; Sean found misses on his first look. His words: "If we're policing the creation of directions, we should be policing the application of the directions as well."
+
+- `AGENTS.md` § V, the ledger: step 5, a cold check of the result against his saved words (`CHECK_RESULT.md`), which alone ticks the ledger; no plan skips a step to save time, and no area is exempt for being internal.
+
 ## v6.9.0 — 2026-12-16 — Dashboard entries and spaces; zoom, tablets, and embeds
 
 **Why**: Sean worked through the rebuilt dashboards ("much more natural and way faster") and handed over a vocabulary for them, plus post-launch notes on the portfolio: a pinch should only magnify, a tablet needs its own setting, and an embed should show its project exactly as designed.
