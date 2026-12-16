@@ -1,6 +1,6 @@
 # Dashboards
 
-**Version**: v2.1.0 · **Last Updated**: 2026-12-15
+**Version**: v2.2.0 · **Last Updated**: 2026-12-16
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
@@ -44,14 +44,35 @@ Load control governs everything else. Show only what needs his attention, in pri
   + **What he acts on comes first.** For you, then the project's working component (a jobs board, a fix list), then a field to add more, then the work in order, This week, and Next session. A blurb under a section can state its guiding idea in a line.
   + **Every section has set content and a set length.** Agents drift in ways that are understandable but unwanted, such as a list that grows because each item seems reasonable. So each section type has a spec, below, and its caps are hard.
 
+### Entries and Spaces
+
+Sean's vocabulary for what's on a page (12-16, his `DASHBOARD_FEEDBACK.md`). Build new components from it.
+
+  + **Entries** are what a page lists.
+    - An **item** is an entry on a list: it carries a default to accept, takes a short reply, or points to a task.
+    - A **task** is an entry on a board: it needs work away from the page, like a job to apply to.
+  + **Completions,** the ways an entry is finished and handed to the agent; a space may combine them:
+    - a check box that clears it;
+    - a saved status that keeps a board accurate and flags it for the next session;
+    - a dropdown or a text field, for details that go with it;
+    - Got it, which accepts the default or the note;
+    - More details, which asks the agent for more;
+    - Done, which any item can take;
+    - progress, an entry with several parts, each ticked.
+  + **Pointer buttons** on an entry open what it needs: the task it points to, a file to download, a page to open.
+  + **Spaces** hold entries: a **list** holds items, a **board** holds tasks.
+    - A **shared** space is where an entry lives. An entry can move between shared spaces by its tags, and finishing it removes it from all of them.
+    - A **highlight** space pins entries from elsewhere without owning them: For you shows priority items, This week shows dated ones. Clicking a pinned entry goes to where it lives.
+  + **Tags move entries.** A `group` folds later work under a closed toggle. `priority` (from an optional date on) pins an item into For you; `urgent` puts it on top, marked. A `date` pins it to This week.
+
 ### Section Specs
 
 | Section | What belongs | Cap | Cleared when |
 | --- | --- | --- | --- |
 | For you | every call waiting on him, with defaults | top 9 shown, "Show all" for the rest | he answers (the row moves to Waiting on the agent), or silence takes the default |
 | A working component | the project's own board: jobs, fixes | open ones first, finished ones folded | the work's own states |
-| Inbox | a free field for new leads, fixes, notes | one field | archived word for word and emptied by the next session |
-| The work, in order | steps or fixes, with ticks | the current work only | done |
+| Inbox | free note fields for new leads, fixes, notes | one field, more with "+ Note" | archived word for word and emptied by the next session; drafts wait |
+| The work, in order | items both sides move, with Got it, More details, and Done | the current work; later waves under a closed group | done; acknowledged ones fold into "Agent queued" until the agent finishes them |
 | This week | dated items; each links to its full row | 7 days | the date passes |
 | Next session | Starts on, the urgent checklist, roadmap, kickoff | 2 lines; 9; 5 lines | rewritten every close |
 
@@ -60,14 +81,20 @@ Sections he hasn't spoken to yet are filled in as he gives feedback on them.
 ## How It's Built
 
   + **A jump bar across the top,** so he can get around the page: one tab per section, Next session first. Each tab shows its section's count, and the bar stays in view as he scrolls **[proposed]**.
-  + **One component set, shared by every dashboard (Sean, 12-15: "copy concepts across dashboards so they 're familiar and only need to be optimized once").** The same For-you list, row, inbox, calendar, and Next session on every page, built and tuned once in the shared template. Color and font tell the dashboards apart. Components still look different from each other, so he finds one by its look.
-  + **Wide rows, never narrow folds with a field inside.** Every item is a full-width row: its headline, and when opened, its detail, a two-line note field with a resize corner, and its buttons at full width. A narrow card or chip that expands is poor to write in. Small things that point somewhere (a calendar entry, a checklist line) are links that jump to the full row and open it.
+  + **One component set, shared by every dashboard (Sean, 12-15: "copy concepts across dashboards so they 're familiar and only need to be optimized once").** The same For-you list, row, inbox, calendar, and Next session on every page, built and tuned once in the shared template. One type style everywhere; color alone tells the dashboards apart (12-16: per-page faces made some pages feel poorly designed once the structure was shared). Components still look different from each other, so he finds one by its look.
+  + **Wide rows, never narrow folds with a field inside.** Every item is a full-width row: its headline, and when opened, its detail, its note field, and its buttons at full width. A narrow card or chip that expands is poor to write in. Small things that point somewhere (a calendar entry, a checklist line) are links that jump to the full row and open it.
   + **A visual of size and flow** where the work has one, such as a funnel drawn to scale, with counts that move live as he changes things.
-  + **Headlines first, details folded.** Every item shows its headline; its detail opens in place.
+  + **Headlines first, details folded.** Every item shows its headline; its detail opens in place. **Every fold starts closed on load, except the For you list** (12-16: an open box of answered rows read as a wall of new work).
   + **Marked as new since he last looked [proposed].** An item added or changed since his last visit carries a small "new" mark, so he reads only the change.
-  + **Checkboxes where they earn their place.** Use them to show progress through a specific list, such as a build's steps or the overall launch list, and as the confirm mark below. Bugs and similar items don't need one: agents remove them when they're resolved.
-  + **Got it and More details on each For-you row.** One press saves what he typed and the mark together, and the row leaves his list for a small "Waiting on the agent (n)" box, where each one shows his text and can be undone. The next session answers or applies each, then clears it.
-  + **A notes field on every row,** and an inbox field for what has no row yet (new leads, new fixes). He gathers notes on the page instead of elsewhere.
+  + **Checkboxes only for progress** through a specific list, such as a build's steps. A check mark whose meaning isn't plain ("I feel weird about the check marks on these idk what it means", 12-16) gives way to the marks below.
+  + **Got it, More details, and Done on each item,** in For you and in The work alike. One press saves what he typed and the mark together. In For you, the row leaves his list for a small "Waiting on the agent (n)" box; in The work, an item he acknowledged folds into a condensed "Agent queued" list, still open to a note. Each shows his text and can be undone. The next session answers or applies each, then clears it.
+  + **Note fields he writes in** (12-16), on every row and in the inbox:
+    - three lines when empty, growing with the text; with text, a field loads collapsed to its first line, and a click opens it with the cursor at the end;
+    - the height he drags it to, and where it's scrolled, are kept in the store, so they follow him across devices;
+    - a line that starts with `-` or `1.` continues the list on Return, and Return on a bare marker ends it;
+    - the inbox holds several notes ("+ Note"), each with small toggles: a one-line subject, `!` urgent (read first), and draft (held: the agent leaves it until he turns draft off).
+  + **Indicators a board can sort and filter by,** chosen with him: small marks for what matters most when choosing what to work on first (a value threshold, a best-fit mark), and sorts that match how he works through the board.
+  + **A space for the agent's strategies, where it has several** (12-16): each one with when it last ran, what it found, and a Focus toggle, so he can steer the next session by mood or need.
   + **Changes he can make on the page,** such as a status with a date, save at once and show as "pending" until the next session writes them into the record.
   + **No copy buttons for notes.** What he types saves to the store; copying over is the failure this replaces. A "Copy my notes" button appears only in the banner shown when the store can't be reached.
   + **Search ignores case and accents.**
@@ -87,7 +114,7 @@ He should know which project a dashboard is for before reading a word, get aroun
 
   + **The title is the project's name only:** "Portfolio", not "Per-Project Dash: Portfolio". The All-Project dashboard is titled "Projects". The title is what the browser tab shows.
   + **Icons.** In a browser tab, the artifact's icon is one generic word, with no color of its own. Each dashboard gets a different word, kept stable; the All-Project dashboard's is its own. He asked for icons in project colors: a dashboard installed as a desktop app from the Claude desktop app gets its own window and icon, which can carry the project's color. Whether to install them is his call.
-  + **A theme per project, fixed once chosen:** an accent color, and possibly a display typeface **[proposed]**, recorded in the project's data file and kept stable so he learns them. The page's top band, jump bar, and headings carry it. Section forms and their meaning stay the same across projects; only the theme changes.
+  + **A theme per project, fixed once chosen:** an accent color, recorded in the project's data file and kept stable so he learns it. The typeface is shared (12-16). The page's top band, jump bar, and headings carry it. Section forms and their meaning stay the same across projects; only the theme changes.
   + **The All-Project dashboard has a distinct look of its own,** different from every project's theme, and shows each project in that project's color, so the colors teach themselves.
 
 ## Where It Lives
@@ -109,7 +136,8 @@ He should know which project a dashboard is for before reading a word, get aroun
 ## Keeping It Current
 
   + **At every start,** the session reads the dashboards' `db` notes and confirmations. **His words are archived word for word before anything is applied,** and a document is deleted only after what it asked for is done and checked; never before. A script does the mechanical part (archive, then apply status changes to the record and rebuild the page's data); the rest is routed like any of his notes. Unanswered items take their defaults, within the limits above, and each call is recorded. It routes each note to its tier (`protocol/MEMORY_ROUTING.md`) and ledgers a long batch (`AGENTS.md` § V). Confirmed items are cleared at the next update.
-  + **At every close,** the session rewrites the Next session section, updates its project's data file in the hub, and republishes that Per-Project dashboard with `publish_files`. It also updates and republishes the All-Project dashboard. Push the hub with the other repos. Then the short last reply.
+  + **Drafts wait; urgent notes come first.** A note marked draft is archived but not acted on; an urgent one is read before the rest.
+  + **At every close,** the session appends the day's finished work to the diary (a closed fold on the All-Project dashboard, kept for later: resume dates, pricing work), recomputes what one page shows of another (counts carry an "as of" date, since one artifact can't read another's store), rewrites the Next session section, updates its project's data file in the hub, and republishes that Per-Project dashboard with `publish_files`. It also updates and republishes the All-Project dashboard. Push the hub with the other repos. Then the short last reply.
   + **Mid-session,** a dashboard needn't be republished. Republish it when something is better said on the page than in chat.
   + **Check before publishing:**
     - headless at 1440 and 390, with no console errors and no sideways overflow;
@@ -130,6 +158,8 @@ Ideas agents have raised, not yet built **[proposed]**:
 When he states a preference about the pages, it goes into this doc as a rule.
 
 ## Changelog
+
+  - **v2.2.0** (2026-12-16): Entries and Spaces, Sean's vocabulary; Got it, More details, and Done on every item, with "Agent queued"; note fields that collapse, grow, keep their size, continue lists, and come several to an inbox with subject, urgent, and draft; folds closed on load but For you; one type style, color alone; board indicators and sorts; a strategies space with Focus; the diary; "as of" counts.
 
 - **v2.1.0** (2026-12-15): From Sean's notes on the dashboards after launch.
   - **His rules:**
