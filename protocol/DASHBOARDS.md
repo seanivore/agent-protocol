@@ -1,6 +1,6 @@
 # Dashboards
 
-**Version**: v2.3.1 · **Last Updated**: 2026-12-16
+**Version**: v2.3.2 · **Last Updated**: 2026-12-16
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
@@ -18,7 +18,7 @@ A session can end simply: the dashboards carry what used to be the closing roadm
   + **Every close updates both dashboards:** the project's Per-Project dashboard and the All-Project dashboard, in every session loop and every wrap-up.
   + **The jump bar reaches Next session,** which sits last on the page, below the work and This week (Sean, 12-15). It holds four things, and nothing repeated from elsewhere:
     - **Starts on:** one or two lines naming what the next session does first.
-    - **Needed before the next kickoff:** only the urgent items, each a checkbox plus a link to its row in For you. They are For-you items, not a second list (Sean, 12-15).
+    - **Needed before the next kickoff:** only the urgent items, each a checkbox plus a link to its row. They are entries already on the page, not a second list (Sean, 12-15). Two exceptions: an item that needs his word (an approval, public voice, a design sign-off) is a link only, answered on its row, where Got it and Done wait until he has typed his answer; and an item with parts shows its progress, since it completes only through its parts.
     - **Roadmap:** five lines at most, nearest first, plain text. It's direction; the plan lives in the handoff.
     - **The kickoff,** out of the way behind a "Kickoff text" toggle, with a Copy button, exactly as `KICKOFF.md` holds it.
   + **Choosing a default needs no action from him.** At the next start, an unanswered For you item takes its default, and the session records the call. Three limits:
@@ -165,6 +165,7 @@ When he states a preference about the pages, it goes into this doc as a rule.
 
 ## Changelog
 
+  - **v2.3.2** (2026-12-16): the urgent checklist gives an item that needs his word a link, never a checkbox, and its Got it and Done wait for his typed answer.
   - **v2.3.1** (2026-12-16): who-it's-for marks named where they're built (the work list and Agent queued); a tick is never his approval; the strategies space refreshed at every close.
   - **v2.3.0** (2026-12-16): his model applied as he wrote it: one shared space per entry, with highlights linking to the origin; progress, where checking every part completes the entry; one pointer per task; This week's keep toggle; who each entry is for; defaults on every entry he might act on; the data checked against his words before publishing; Section Specs as a list.
   - **v2.2.0** (2026-12-16): Entries and Spaces, Sean's vocabulary; Got it, More details, and Done on every item, with "Agent queued"; note fields that collapse, grow, keep their size, continue lists, and come several to an inbox with subject, urgent, and draft; folds closed on load but For you; one type style, color alone; board indicators and sorts; a strategies space with Focus; the diary; "as of" counts.
