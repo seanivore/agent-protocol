@@ -1,6 +1,6 @@
 # Dashboards
 
-**Version**: v2.3.0 · **Last Updated**: 2026-12-16
+**Version**: v2.3.1 · **Last Updated**: 2026-12-16
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
@@ -25,6 +25,7 @@ A session can end simply: the dashboards carry what used to be the closing roadm
     - **Only when his answers can be read.** If the page's storage can't be read (or the page says notes were saved in his browser only), apply no defaults. Read what can be read, and put the rest at the top of the next close's For you.
     - **Public voice is never settled by silence.** Text that goes out in his voice waits for his word.
     - **Design review is never settled by silence.** It needs his eyes.
+    - **A tick is never his approval.** A production push, public voice, or a design sign-off is a decision in For you that needs his word (no default taken); the checks that lead up to it can be parts, but ticking them approves nothing.
   + **The kickoff points at the page.** He weighed having the agent edit the kickoff as items close; the agent's call **[proposed]** is a short, stable kickoff that points the next agent at the handoff and at the dashboards' Next session sections and storage. The agent reads his answers there, so the kickoff doesn't change when he answers, and he never pastes items into it.
   + **The last reply is short:**
     - the dashboard link or links;
@@ -51,7 +52,7 @@ Sean's vocabulary for what's on a page (12-16, his dashboard-feedback doc). Buil
   + **Entries** are what a page lists.
     - An **item** is an entry on a list: it carries a default to accept, takes a short reply, or points to a task.
     - A **task** is an entry on a board: it needs work away from the page, like a job to apply to. A board shows its tasks across a chart space, with search and filters to manage them.
-    - **Every entry says who it's for:** a small "You" or "Agent" mark (from its required `owner`), so he can tell at a glance which ones need him. Entries for the agent stay visible; he marks them only if he wants to nudge one along.
+    - **Every entry in the work list and in "Agent queued" says who it's for:** a small "You" or "Agent" mark (from the required `owner`), so he can tell at a glance which ones need him. For you holds only his entries, so its rows carry no mark. Entries for the agent stay visible; he marks them only if he wants to nudge one along.
     - **Every entry he might act on carries a default,** in For you and in the work list alike.
   + **Completions,** the ways an entry is finished and handed to the agent; a space may combine them:
     - a check box that clears it;
@@ -142,7 +143,7 @@ He should know which project a dashboard is for before reading a word, get aroun
   + **Then triage into batches, one area per session.** The dashboards bring far more of his input at once, across projects: "I'm just giving output as much as I can all over the place naturally, so the triage for grouping and organizing work seems lke a natural important step that used to happen more on my own in the notes I keep personally" (12-16). After archiving, sort his notes into batches by area (one project's build, the job hunt, the dashboards themselves), with quick replies and routing as a small batch of their own. The session runs one batch fully, with every check (`AGENTS.md` § V); the rest is held on the dashboards, each batch tagged for its own session, so he can see what's waiting. The close says which batch it finished and which comes next. Running batches in parallel, one peer orchestrator each, waits on better-planned helpers.
   + **Drafts wait; urgent notes come first.** A note marked draft is archived but not acted on; an urgent one is read before the rest.
   + **Check the data against his model before publishing,** as strictly as the build: every entry has an owner and, where he might act, a default; one origin per entry; parts and one pointer per task wherever an entry covers several; the urgent items carry `urgent`. A paraphrase of his model drops parts of it, so check against his words.
-  + **At every close,** the session appends the day's finished work to the diary (a closed fold on the All-Project dashboard, kept for later: resume dates, pricing work), recomputes what one page shows of another (counts carry an "as of" date, since one artifact can't read another's store), rewrites the Next session section, updates its project's data file in the hub, and republishes that Per-Project dashboard with `publish_files`. It also updates and republishes the All-Project dashboard. Push the hub with the other repos. Then the short last reply.
+  + **At every close,** the session appends the day's finished work to the diary (a closed fold on the All-Project dashboard, kept for later: resume dates, pricing work), recomputes what one page shows of another (counts carry an "as of" date, since one artifact can't read another's store), rewrites the Next session section, refreshes the strategies space from the newest search log (when each strategy last ran and what it found), updates its project's data file in the hub, and republishes that Per-Project dashboard with `publish_files`. It also updates and republishes the All-Project dashboard. Push the hub with the other repos. Then the short last reply.
   + **Mid-session,** a dashboard needn't be republished. Republish it when something is better said on the page than in chat.
   + **Check before publishing:**
     - headless at 1440 and 390, with no console errors and no sideways overflow;
@@ -164,6 +165,7 @@ When he states a preference about the pages, it goes into this doc as a rule.
 
 ## Changelog
 
+  - **v2.3.1** (2026-12-16): who-it's-for marks named where they're built (the work list and Agent queued); a tick is never his approval; the strategies space refreshed at every close.
   - **v2.3.0** (2026-12-16): his model applied as he wrote it: one shared space per entry, with highlights linking to the origin; progress, where checking every part completes the entry; one pointer per task; This week's keep toggle; who each entry is for; defaults on every entry he might act on; the data checked against his words before publishing; Section Specs as a list.
   - **v2.2.0** (2026-12-16): Entries and Spaces, Sean's vocabulary; Got it, More details, and Done on every item, with "Agent queued"; note fields that collapse, grow, keep their size, continue lists, and come several to an inbox with subject, urgent, and draft; folds closed on load but For you; one type style, color alone; board indicators and sorts; a strategies space with Focus; the diary; "as of" counts.
 
