@@ -11,6 +11,7 @@ Version numbers here track the protocol itself, not any project.
 **Why**: Sean found, on his first look, entries with several things to finish and no way to complete them, and one button for several tasks; a cold check found more parts of his dashboard model dropped by a paraphrase.
 
 - `protocol/DASHBOARDS.md` v2.3.0: one shared space per entry, with highlights linking to the origin; progress, where checking every part completes the entry; one pointer per task; This week's keep toggle; who each entry is for; the data checked against his words before publishing.
+- `protocol/DASHBOARDS.md` v2.3.1 to v2.3.3: approvals need his word, never a tick; the agent's own parts are read-only to him; the strategies space refreshed at every close.
 
 ## v6.10.0 — 2026-12-16 — The finished work is checked against his words
 

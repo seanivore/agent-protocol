@@ -1,6 +1,6 @@
 # Dashboards
 
-**Version**: v2.3.2 · **Last Updated**: 2026-12-16
+**Version**: v2.3.3 · **Last Updated**: 2026-12-16
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
@@ -61,10 +61,10 @@ Sean's vocabulary for what's on a page (12-16, his dashboard-feedback doc). Buil
     - Got it, which accepts the default or the note;
     - More details, which asks the agent for more;
     - Done, which any item can take;
-    - **progress:** an entry with several parts to complete. Each part has its own check box, and checking every part completes the entry, which then leaves its spaces like Done. The ticks save in the store, on the entry's record.
+    - **progress:** an entry with several parts to complete. Each part has its own check box, and checking every part completes the entry, which then leaves its spaces like Done. The ticks save in the store, on the entry's record. He ticks the parts of his entries and shared ones; on the agent's own entries the parts are read-only progress for him, and the agent ticks them.
   + **Pointer buttons: one for each task to complete or related item to find,** opening or downloading what it needs. An entry that covers several tasks never gets one button for all of them: it gets parts, each with its own pointer.
   + **Spaces** hold entries: a **list** holds items, a **board** holds tasks.
-    - A **shared** space is where an entry lives, its origin. **An entry is in one shared space at a time.** It can move between them by its tags, and finishing it removes it from all of them. A space with no conditions is isolated: its entries stay where they were made. Never add the same work twice in two spaces: keep one origin and pin it where else it needs to show.
+    - A **shared** space is where an entry lives, its origin. **An entry is in one shared space at a time.** It can move between them by its tags, and finishing it removes it from all of them. A space with no conditions is isolated: its entries stay where they were made. Never add the same work twice in two spaces: keep one origin and pin it where else it needs to show. Different work about the same thing (sending an application, outreach for it, a check-in) is separate entries; that isn't one entry in two spaces.
     - A **highlight** space pins entries from elsewhere without owning them: For you shows priority and urgent entries, This week shows dated ones. A pinned entry is a link, never a second copy: clicking it opens its origin, conditions applied. For you is also the origin of decisions that live only there.
   + **Tags move entries.** A `group` folds later work under a closed toggle (sprints, waves, "after X"). `priority` (from an optional date on) pins an entry into For you; `urgent` (also with an optional date) puts it on top of For you, marked. On an entry already in For you, the same tags set its order. A `date` pins it to This week.
   + **This week's toggle.** Finishing a dated entry clears it from This week, unless he turns on that entry's keep toggle; then it stays, struck through. The toggle saves in the store.
@@ -165,6 +165,7 @@ When he states a preference about the pages, it goes into this doc as a rule.
 
 ## Changelog
 
+  - **v2.3.3** (2026-12-16): the agent's own entries show their parts as read-only progress; different work about one thing is separate entries.
   - **v2.3.2** (2026-12-16): the urgent checklist gives an item that needs his word a link, never a checkbox, and its Got it and Done wait for his typed answer.
   - **v2.3.1** (2026-12-16): who-it's-for marks named where they're built (the work list and Agent queued); a tick is never his approval; the strategies space refreshed at every close.
   - **v2.3.0** (2026-12-16): his model applied as he wrote it: one shared space per entry, with highlights linking to the origin; progress, where checking every part completes the entry; one pointer per task; This week's keep toggle; who each entry is for; defaults on every entry he might act on; the data checked against his words before publishing; Section Specs as a list.
