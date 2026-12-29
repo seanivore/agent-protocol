@@ -6,6 +6,10 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.11.2 — 2026-12-29 — Notes written mid-run
+
+- `protocol/DASHBOARDS.md` v2.3.5: a delete uses the `ifVersion` of the archived read. A refused delete means he wrote since: re-read, archive, and treat it as new, never re-read and delete in one move.
+
 ## v6.11.1 — 2026-12-29 — One kickoff
 
 - `protocol/DASHBOARDS.md` v2.3.4: the last reply copies the kickoff from the project's `KICKOFF.md`, the same text the dashboards carry, never a hand-written one.
