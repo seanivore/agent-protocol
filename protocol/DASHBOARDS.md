@@ -1,6 +1,6 @@
 # Dashboards
 
-**Version**: v2.3.3 · **Last Updated**: 2026-12-16
+**Version**: v2.3.4 · **Last Updated**: 2026-12-29
 **Purpose**: how a project's dashboard is built, kept, and read, and how a session hands off through it. Each project on the session loop keeps a **Per-Project dashboard**; the hub keeps an **All-Project dashboard** across them. Both are private artifact pages. Session types are in `AGENTS.md` § V.
 
 A dashboard is where Sean follows a project, decides, and leaves notes, at a glance, between sessions. Formatted, grouped, visual pages read far faster than the same words as plain text. Sean, on why load control matters: it's "the human equivalent of keeping a clean context for an agent." For an agent, a dirty context causes mistakes. For a person, data overload stops progress or slows it to a crawl. And on what the pages replace: "It will improve my accuracy, speed, and responsiveness in a way that blocks of text and lists in terminal or app chat never could."
@@ -31,7 +31,7 @@ A session can end simply: the dashboards carry what used to be the closing roadm
     - the dashboard link or links;
     - a call-out of a few lines: what was added to the page, anything urgent for the next session (what it should start on, or what must happen before it can), and anything being waited on;
     - one line naming the next step;
-    - the compact note and the kickoff, in code blocks, since he pastes them.
+    - the compact note and the kickoff, in code blocks, since he pastes them. The kickoff is copied from the project's `KICKOFF.md` as it stands, the same text the dashboards carry, never written by hand (his note: a hand-written one drifted from the dashboard's). A project can script the check (get-paid: `dash/tools/close.py` fails while a dashboard's kickoff differs, and prints the text).
     The roadmap and the For you list aren't repeated in chat.
 
 ## What Goes on It
