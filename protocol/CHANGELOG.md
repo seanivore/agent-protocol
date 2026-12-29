@@ -6,6 +6,10 @@ Version numbers here track the protocol itself, not any project.
 
 ---
 
+## v6.11.1 — 2026-12-29 — One kickoff
+
+- `protocol/DASHBOARDS.md` v2.3.4: the last reply copies the kickoff from the project's `KICKOFF.md`, the same text the dashboards carry, never a hand-written one.
+
 ## v6.11.0 — 2026-12-16 — Dashboards built to his model, as he wrote it
 
 **Why**: Sean found, on his first look, entries with several things to finish and no way to complete them, and one button for several tasks; a cold check found more parts of his dashboard model dropped by a paraphrase.
